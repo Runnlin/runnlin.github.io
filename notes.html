@@ -754,10 +754,7 @@
     <div class="page-header">
       <p class="section-label">// notes</p>
       <h1>开发笔记 📝</h1>
-      <p>实时同步 Notion 公开笔记（通过 Cloudflare Workers 边缘缓存），同时兼容<a href="https://github.com/Runnlin/runnlin.github.io/tree/main/notes" target="_blank" rel="noopener">仓库 notes/</a>静态 Markdown。
-        <button id="notion-cfg-btn" type="button" style="margin-left:8px;padding:2px 8px;border-radius:6px;border:1px solid var(--border);background:var(--bg2);color:var(--amber);font-size:12px;cursor:pointer;">⚙ Notion 数据源</button>
-        <span id="notion-status-text" style="margin-left:6px;font-size:12px;color:var(--muted);"></span>
-      </p>
+      <p>自动从 Notion 公开笔记同步至静态 Markdown，支持站内搜索、标签筛选与本地预览。笔记保存在<a href="https://github.com/Runnlin/runnlin.github.io/tree/main/notes" target="_blank" rel="noopener">仓库 notes/ 目录</a>中。</p>
     </div>
 
     <!-- Toolbar -->
@@ -909,55 +906,9 @@
     }
 
     /* ────────────────────────────────────────────
-       Repo notes (notes/manifest.json) + Notion Worker Proxy
+       Repo notes (loaded from notes/manifest.json)
     ──────────────────────────────────────────── */
-    const DEFAULT_NOTION_WORKER_URL = '';
-    const NOTION_WORKER_KEY = 'runnlin_notion_worker_url';
     let repoNotes = [];
-    let notionNotes = [];
-
-    function getNotionWorkerUrl() {
-      const saved = (localStorage.getItem(NOTION_WORKER_KEY) || '').trim();
-      const raw = saved || DEFAULT_NOTION_WORKER_URL;
-      return raw.replace(/\/+$/, '');
-    }
-
-    async function loadNotionNotes(forceRefresh = false) {
-      const base = getNotionWorkerUrl();
-      const statusEl = document.getElementById('notion-status-text');
-      if (!base) {
-        if (statusEl) statusEl.textContent = '未配置 Worker（点击左侧配置）';
-        notionNotes = [];
-        return;
-      }
-      if (statusEl) statusEl.textContent = '正在同步 Notion...';
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 5000);
-      try {
-        const res = await fetch(`${base}/api/notes${forceRefresh ? '?refresh=1' : ''}`, { signal: ctrl.signal });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        const items = Array.isArray(data.notes) ? data.notes : [];
-        notionNotes = items.map(item => ({
-          id: `notion_${item.id}`,
-          notionId: item.id,
-          title: item.title || 'Untitled',
-          ext: 'md',
-          content: null,
-          preview: item.preview || '',
-          size: 'Notion',
-          createdAt: item.createdAt || new Date().toISOString(),
-          tags: item.tags || ['Notion'],
-          source: 'notion'
-        }));
-        if (statusEl) statusEl.textContent = `Notion 已连接 (${notionNotes.length} 篇)`;
-      } catch (err) {
-        notionNotes = [];
-        if (statusEl) statusEl.textContent = 'Notion 同步失败（已展示本地/静态笔记）';
-      } finally {
-        clearTimeout(timer);
-      }
-    }
 
     async function loadRepoNotes() {
       try {
@@ -983,7 +934,7 @@
 
     function getAllNotes() {
       const local = loadNotes().map(n => ({ tags: [], source: 'local', ...n }));
-      return [...notionNotes, ...repoNotes, ...local]
+      return [...repoNotes, ...local]
         .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
     }
 
@@ -1285,22 +1236,6 @@
       if (!note) return;
       currentNoteId = id;
 
-      // Lazy-load Notion note content
-      if (note.source === 'notion' && note.content === null) {
-        const base = getNotionWorkerUrl();
-        try {
-          const res = await fetch(`${base}/api/note?id=${encodeURIComponent(note.notionId)}`);
-          if (!res.ok) throw new Error('fetch failed');
-          const data = await res.json();
-          const md = data.markdown || '';
-          note.content = md;
-          const nn = notionNotes.find(n => n.id === id);
-          if (nn) nn.content = md;
-        } catch (_) {
-          note.content = '加载 Notion 笔记内容失败。';
-        }
-      }
-
       // Lazy-load repo note content
       if (note.source === 'repo' && note.content === null) {
         try {
@@ -1543,27 +1478,9 @@
     });
 
     /* ────────────────────────────────────────────
-       Init & Notion Worker Config
+       Init
     ──────────────────────────────────────────── */
-    const cfgBtn = document.getElementById('notion-cfg-btn');
-    if (cfgBtn) {
-      cfgBtn.addEventListener('click', async () => {
-        const cur = getNotionWorkerUrl();
-        const input = window.prompt('请输入你的 Cloudflare Worker URL（例如 https://notion-notes.xxx.workers.dev，留空则仅使用本地/静态笔记）：', cur);
-        if (input === null) return;
-        const cleaned = input.trim().replace(/\/+$/, '');
-        if (cleaned) {
-          localStorage.setItem(NOTION_WORKER_KEY, cleaned);
-        } else {
-          localStorage.removeItem(NOTION_WORKER_KEY);
-        }
-        await loadNotionNotes(true);
-        renderFiltered();
-      });
-    }
-
     loadRepoNotes().then(() => renderFiltered());
-    loadNotionNotes().then(() => renderFiltered());
   </script>
 
 </body>
