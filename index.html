@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Runnlin — Android & Systems Engineer</title>
-  <link rel="icon" href="https://github.com/Runnlin.png" type="image/png">
-  <meta name="description" content="Runnlin 的个人主页 — Android 系统工程师 · 多媒体专家 · 嵌入式 & 实时系统开发者">
+  <title>Runnlin — Android &amp; Automotive Systems Engineer</title>
+  <meta name="description" content="Runnlin 的个人主页 — Android 系统工程师 · 车载多媒体与计算机视觉标定 · 深入 Framework 底层与实时嵌入式系统">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161412'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23e8a045' font-family='monospace' font-size='18' font-weight='700'%3ER%3C/text%3E%3C/svg%3E" type="image/svg+xml">
   <script>
-    (function() {
+    (function () {
       var saved = localStorage.getItem('runnlin_theme');
       var theme = (saved === 'light' || saved === 'dark') ? saved
         : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
@@ -15,67 +15,76 @@
     })();
   </script>
   <style>
-    /* ── Reset & Variables ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:        #0d0c0b;
-      --bg2:       #161412;
-      --bg3:       #1e1c19;
-      --border:    #2a2723;
-      --text:      #ede9e3;
-      --muted:     #7a7265;
-      --orange:    #d4623a;
-      --amber:     #e8a045;
-      --green:     #5aac75;
-      --blue:      #5b9bd5;
-      --radius:    8px;
-      --font-mono: "SF Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-      --transition: 0.2s ease;
-      --nav-bg:     rgba(13, 12, 11, 0.88);
+      --bg:          #0a0a0b;
+      --bg-elev:     #121110;
+      --bg-card:     rgba(24, 22, 20, 0.72);
+      --bg-card-hov: rgba(32, 29, 26, 0.92);
+      --border:      rgba(255, 255, 255, 0.08);
+      --border-hov:  rgba(232, 160, 69, 0.42);
+      --text:        #f2eee8;
+      --text-sec:    #b4aba0;
+      --muted:       #7c7469;
+      --orange:      #d96b43;
+      --amber:       #e8a045;
+      --green:       #56b87b;
+      --blue:        #5b9bd5;
+      --nav-bg:      rgba(10, 10, 11, 0.78);
+      --glow-1:      rgba(217, 107, 67, 0.14);
+      --glow-2:      rgba(91, 155, 213, 0.10);
+      --grid-line:   rgba(255, 255, 255, 0.028);
+      --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+      --radius:      14px;
+      --radius-sm:   8px;
+      --font-mono:   "SF Mono", "JetBrains Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
+      --font-sans:   -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --ease:        cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     [data-theme="light"] {
-      --bg:         #faf9f7;
-      --bg2:        #f0ede8;
-      --bg3:        #e5e1db;
-      --border:     #d0ccc5;
-      --text:       #1a1917;
-      --muted:      #7a7265;
-      --nav-bg:     rgba(250, 249, 247, 0.88);
-    }
-
-    @media (prefers-color-scheme: light) {
-      :root:not([data-theme="dark"]) {
-        --bg:         #faf9f7;
-        --bg2:        #f0ede8;
-        --bg3:        #e5e1db;
-        --border:     #d0ccc5;
-        --text:       #1a1917;
-        --muted:      #7a7265;
-        --nav-bg:     rgba(250, 249, 247, 0.88);
-      }
+      --bg:          #faf8f5;
+      --bg-elev:     #f2efe9;
+      --bg-card:     rgba(255, 255, 255, 0.84);
+      --bg-card-hov: rgba(255, 255, 255, 0.98);
+      --border:      rgba(26, 25, 23, 0.10);
+      --border-hov:  rgba(217, 107, 67, 0.45);
+      --text:        #181715;
+      --text-sec:    #4c4740;
+      --muted:       #7a7267;
+      --nav-bg:      rgba(250, 248, 245, 0.82);
+      --glow-1:      rgba(217, 107, 67, 0.10);
+      --glow-2:      rgba(91, 155, 213, 0.08);
+      --grid-line:   rgba(24, 23, 21, 0.035);
+      --shadow-card: 0 10px 30px -12px rgba(24, 23, 21, 0.10);
     }
 
     html { scroll-behavior: smooth; }
 
     body {
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
       font-family: var(--font-sans);
-      font-size: 16px;
+      font-size: 15px;
       line-height: 1.65;
       min-height: 100vh;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      background-image:
+        radial-gradient(ellipse 65% 45% at 15% -5%, var(--glow-1), transparent 70%),
+        radial-gradient(ellipse 55% 40% at 88% 8%, var(--glow-2), transparent 65%),
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      background-attachment: fixed;
     }
 
-    a { color: var(--amber); text-decoration: none; transition: color var(--transition); }
+    a { color: var(--amber); text-decoration: none; transition: color 0.18s ease; }
     a:hover { color: var(--orange); }
 
-    /* ── Layout ── */
     .container {
-      max-width: 760px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -84,10 +93,10 @@
     nav {
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 40;
       background: var(--nav-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -95,257 +104,606 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 56px;
-      max-width: 760px;
+      height: 60px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 0 24px;
+      gap: 16px;
     }
 
     .logo {
       font-family: var(--font-mono);
-      font-size: 14px;
-      color: var(--orange);
-      letter-spacing: 0.02em;
-    }
-
-    .logo span { color: var(--muted); }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 28px;
-    }
-
-    nav ul a {
-      font-size: 13px;
-      color: var(--muted);
-      letter-spacing: 0.03em;
-      transition: color var(--transition);
-    }
-
-    nav ul a:hover { color: var(--text); }
-
-    /* ── Hero ── */
-    .hero {
-      padding: 96px 0 80px;
-    }
-
-    .hero-prompt {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--green);
-      margin-bottom: 20px;
-      display: flex;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      display: inline-flex;
       align-items: center;
       gap: 8px;
     }
 
-    .hero-prompt::before {
-      content: "›";
-      color: var(--orange);
-      font-size: 18px;
-      line-height: 1;
+    .logo-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+
+    .logo span.tld { color: var(--orange); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav ul a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      transition: color 0.18s ease;
+    }
+
+    nav ul a:hover { color: var(--text); }
+
+    .theme-toggle {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text-sec);
+      font-size: 14px;
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle:hover { border-color: var(--amber); transform: translateY(-1px); }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 72px 0 56px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-sec);
+      margin-bottom: 20px;
+    }
+
+    .status-pill .pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      position: relative;
+    }
+
+    .status-pill .pulse::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 1.5px solid var(--green);
+      opacity: 0.5;
+      animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes ping {
+      75%, 100% { transform: scale(1.9); opacity: 0; }
     }
 
     .hero h1 {
-      font-size: clamp(2.2rem, 6vw, 3.4rem);
-      font-weight: 700;
+      font-size: clamp(34px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 1.12;
       letter-spacing: -0.03em;
-      line-height: 1.1;
       margin-bottom: 16px;
     }
 
-    .hero h1 .name-accent {
-      background: linear-gradient(135deg, var(--orange) 0%, var(--amber) 100%);
+    .name-gradient {
+      background: linear-gradient(120deg, var(--amber) 0%, var(--orange) 55%, #f07d52 100%);
       -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
       background-clip: text;
+      color: transparent;
     }
 
-    .hero .tagline {
-      font-size: 1.15rem;
-      color: var(--muted);
+    .cursor {
+      display: inline-block;
+      width: 3px;
+      height: 0.9em;
+      background: var(--orange);
+      vertical-align: -0.08em;
+      margin-left: 4px;
+      border-radius: 2px;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    .tagline {
+      font-size: 16px;
+      color: var(--text-sec);
       max-width: 520px;
-      margin-bottom: 40px;
+      margin-bottom: 28px;
     }
 
     .cta-row {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      align-items: center;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 9px 20px;
-      border-radius: var(--radius);
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 10px;
       font-size: 14px;
-      font-weight: 500;
-      transition: all var(--transition);
+      font-weight: 600;
+      transition: all 0.2s var(--ease);
       cursor: pointer;
-      border: none;
     }
 
     .btn-primary {
-      background: var(--orange);
-      color: #fff;
+      background: linear-gradient(135deg, var(--orange), var(--amber));
+      color: #110f0d;
+      border: 1px solid transparent;
+      box-shadow: 0 8px 22px -8px rgba(217, 107, 67, 0.55);
     }
 
     .btn-primary:hover {
-      background: var(--amber);
-      color: #fff;
-      transform: translateY(-1px);
+      color: #110f0d;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -8px rgba(217, 107, 67, 0.72);
     }
 
     .btn-ghost {
-      background: transparent;
+      background: var(--bg-card);
+      color: var(--text);
       border: 1px solid var(--border);
-      color: var(--muted);
     }
 
     .btn-ghost:hover {
-      border-color: var(--muted);
       color: var(--text);
-      transform: translateY(-1px);
+      border-color: var(--border-hov);
+      background: var(--bg-card-hov);
+      transform: translateY(-2px);
     }
 
-    /* ── Section ── */
-    section {
-      padding: 72px 0;
+    /* ── Interactive Terminal Card ── */
+    .terminal-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+    }
+
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.025);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .terminal-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .terminal-dots i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .terminal-dots i:nth-child(1) { background: #e06c75; }
+    .terminal-dots i:nth-child(2) { background: #e5c07b; }
+    .terminal-dots i:nth-child(3) { background: #98c379; }
+
+    .terminal-title {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .terminal-body {
+      padding: 16px;
+      line-height: 1.75;
+      color: var(--text-sec);
+    }
+
+    .t-cmd { color: var(--green); }
+    .t-key { color: var(--blue); }
+    .t-val { color: var(--amber); }
+    .t-dim { color: var(--muted); }
+
+    .t-tabs {
+      display: flex;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      flex-wrap: wrap;
+    }
+
+    .t-tab {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .t-tab.active, .t-tab:hover {
+      color: var(--text);
+      border-color: var(--amber);
+      background: rgba(232, 160, 69, 0.12);
+    }
+
+    /* ── Focus Pillars (4-col Bento Strip) ── */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 64px;
+    }
+
+    .pillar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      transition: border-color 0.2s ease, transform 0.2s var(--ease);
+    }
+
+    .pillar:hover {
+      border-color: var(--border-hov);
+      transform: translateY(-2px);
+    }
+
+    .pillar-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--orange);
+      margin-bottom: 6px;
+    }
+
+    .pillar-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .pillar-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* ── Section Commons ── */
+    section.block {
+      padding: 56px 0;
       border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
     }
 
     .section-label {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 12px;
       color: var(--orange);
-      letter-spacing: 0.12em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      margin-bottom: 12px;
+      margin-bottom: 6px;
     }
 
     h2 {
-      font-size: 1.6rem;
-      font-weight: 600;
+      font-size: 24px;
+      font-weight: 700;
       letter-spacing: -0.02em;
-      margin-bottom: 28px;
     }
 
-    /* ── About ── */
-    .about-text {
-      color: var(--muted);
-      font-size: 1rem;
-      max-width: 600px;
+    .section-more {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text-sec);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
-    .about-text p + p { margin-top: 14px; }
+    /* ── About Bento ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+    }
 
-    .about-text strong { color: var(--text); }
+    .about-card, .focus-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
 
-    /* ── Skills ── */
+    .about-card p {
+      color: var(--text-sec);
+      margin-bottom: 12px;
+    }
+
+    .about-card p:last-child { margin-bottom: 0; }
+    .about-card strong { color: var(--text); font-weight: 600; }
+
+    .focus-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .focus-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--text-sec);
+    }
+
+    .focus-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(90, 172, 117, 0.14);
+      color: var(--green);
+      border: 1px solid rgba(90, 172, 117, 0.28);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ── Skills Grid ── */
     .skills-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
     }
 
     .skill-card {
-      background: var(--bg2);
+      background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px 20px;
-      transition: border-color var(--transition), transform var(--transition);
+      padding: 20px;
+      transition: all 0.2s var(--ease);
     }
 
     .skill-card:hover {
-      border-color: var(--orange);
+      border-color: var(--border-hov);
+      background: var(--bg-card-hov);
       transform: translateY(-2px);
     }
 
+    .skill-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
     .skill-icon {
-      font-size: 22px;
-      margin-bottom: 10px;
-    }
-
-    .skill-name {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-
-    .skill-tags {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted);
-      line-height: 1.8;
-    }
-
-    /* ── Projects ── */
-    .project-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .project-card {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px 24px;
-      display: flex;
-      align-items: flex-start;
-      gap: 20px;
-      transition: border-color var(--transition);
-    }
-
-    .project-card:hover { border-color: var(--orange); }
-
-    .project-dot {
-      width: 8px;
-      height: 8px;
-      background: var(--orange);
-      border-radius: 50%;
-      margin-top: 6px;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(232, 160, 69, 0.12);
+      color: var(--amber);
+      font-size: 17px;
       flex-shrink: 0;
     }
 
-    .project-content { flex: 1; }
+    .skill-name { font-size: 15px; font-weight: 650; }
+
+    .tag-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text-sec);
+    }
+
+    /* ── Projects Grid ── */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: all 0.22s var(--ease);
+      color: inherit;
+    }
+
+    .project-card:hover {
+      color: inherit;
+      border-color: var(--border-hov);
+      background: var(--bg-card-hov);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .project-card.featured {
+      grid-column: span 2;
+      background: linear-gradient(135deg, rgba(217, 107, 67, 0.10), rgba(91, 155, 213, 0.06)), var(--bg-card);
+      border-color: rgba(232, 160, 69, 0.30);
+    }
 
     .project-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 6px;
+    }
+
+    .project-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .project-name {
+      font-family: var(--font-mono);
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text);
+    }
+
+    .project-star {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(232, 160, 69, 0.16);
+      color: var(--amber);
+      border: 1px solid rgba(232, 160, 69, 0.35);
     }
 
     .project-badge {
       font-family: var(--font-mono);
       font-size: 11px;
+      color: var(--blue);
+      background: rgba(91, 155, 213, 0.10);
+      border: 1px solid rgba(91, 155, 213, 0.22);
       padding: 2px 8px;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-      color: var(--muted);
+      border-radius: 6px;
     }
 
     .project-desc {
-      font-size: 14px;
+      font-size: 13.5px;
+      color: var(--text-sec);
+      line-height: 1.6;
+    }
+
+    .project-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
       color: var(--muted);
     }
 
+    /* ── Notes Preview ── */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .note-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      color: inherit;
+      transition: all 0.2s var(--ease);
+    }
+
+    .note-card:hover {
+      color: inherit;
+      border-color: var(--border-hov);
+      transform: translateY(-2px);
+    }
+
+    .note-title {
+      font-size: 14.5px;
+      font-weight: 650;
+      color: var(--text);
+    }
+
+    .note-preview {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .note-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--amber);
+    }
+
     /* ── Contact ── */
-    .contact-grid {
+    .contact-row {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
@@ -354,30 +712,27 @@
     .contact-link {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: var(--bg2);
+      gap: 10px;
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 10px 18px;
+      border-radius: 10px;
+      padding: 11px 18px;
       font-size: 14px;
-      color: var(--muted);
-      transition: all var(--transition);
+      color: var(--text-sec);
+      transition: all 0.18s ease;
     }
 
     .contact-link:hover {
       border-color: var(--orange);
       color: var(--text);
+      transform: translateY(-2px);
     }
 
-    .contact-link svg {
-      width: 16px;
-      height: 16px;
-      opacity: 0.7;
-    }
+    .contact-link svg { width: 16px; height: 16px; }
 
     /* ── Footer ── */
     footer {
-      padding: 32px 0;
+      padding: 28px 0 36px;
       border-top: 1px solid var(--border);
       text-align: center;
     }
@@ -390,260 +745,405 @@
 
     footer p span { color: var(--orange); }
 
-    /* ── Cursor blink ── */
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0; }
-    }
-
-    .cursor {
-      display: inline-block;
-      width: 2px;
-      height: 1em;
-      background: var(--orange);
-      vertical-align: text-bottom;
-      margin-left: 2px;
-      animation: blink 1s step-end infinite;
-    }
-
-    /* ── Theme toggle ── */
-    .theme-toggle {
-      background: transparent;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      color: var(--muted);
-      font-size: 15px;
-      width: 34px;
-      height: 34px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: border-color var(--transition), color var(--transition);
-      flex-shrink: 0;
-    }
-
-    .theme-toggle:hover { border-color: var(--amber); color: var(--amber); }
-
     /* ── Responsive ── */
-    @media (max-width: 600px) {
-      nav ul { gap: 16px; }
-      .hero { padding: 72px 0 60px; }
-      .skills-grid { grid-template-columns: 1fr 1fr; }
-      .project-card { padding: 18px 16px; }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 52px 0 40px; }
+      .pillars { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .notes-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      nav ul { gap: 14px; }
+      nav ul li.hide-sm { display: none; }
+      .pillars { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-card.featured { grid-column: span 1; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Navigation -->
   <nav>
     <div class="inner">
-      <span class="logo">runnlin<span>.dev</span></span>
-      <ul>
-        <li><a href="#about">关于</a></li>
-        <li><a href="#skills">技能</a></li>
-        <li><a href="#projects">项目</a></li>
-        <li><a href="notes.html">笔记</a></li>
-        <li><a href="#contact">联系</a></li>
-      </ul>
-      <button id="theme-toggle" class="theme-toggle" aria-label="切换深色/浅色模式" title="切换深色/浅色模式">🌙</button>
+      <a href="#" class="logo"><span class="logo-dot"></span>runnlin<span class="tld">.dev</span></a>
+      <div class="nav-right">
+        <ul>
+          <li class="hide-sm"><a href="#about">关于</a></li>
+          <li><a href="#skills">技术栈</a></li>
+          <li><a href="#projects">项目</a></li>
+          <li><a href="notes.html">笔记</a></li>
+          <li><a href="#contact">联系</a></li>
+        </ul>
+        <button id="theme-toggle" class="theme-toggle" aria-label="切换深色/浅色模式" title="切换深色/浅色模式">☀️</button>
+      </div>
     </div>
   </nav>
 
-  <!-- Hero -->
   <div class="container">
-    <section class="hero" style="border-top: none; padding-top: 96px;">
-      <p class="hero-prompt">whoami</p>
-      <h1>Hi, I'm <span class="name-accent">Runnlin</span><span class="cursor"></span></h1>
-      <p class="tagline">Android 系统工程师 · 车载多媒体专家 · 深入 Framework 底层与实时嵌入式系统</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#projects">查看项目</a>
-        <a class="btn btn-ghost" href="#contact">联系我</a>
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="status-pill"><span class="pulse"></span> Automotive Systems · Android &amp; QNX</div>
+        <h1>Hi, I'm <span class="name-gradient">Runnlin</span><span class="cursor"></span></h1>
+        <p class="tagline">Android 系统工程师 · 车载多媒体与计算机视觉标定开发者 · 专注 Framework 底层架构与实时嵌入式系统。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#projects">探索项目</a>
+          <a class="btn btn-ghost" href="notes.html">阅读技术笔记</a>
+          <a class="btn btn-ghost" href="https://github.com/Runnlin" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+
+      <div class="terminal-card" aria-label="工程师概览终端">
+        <div class="terminal-bar">
+          <div class="terminal-dots"><i></i><i></i><i></i></div>
+          <span class="terminal-title">runnlin@automotive: ~</span>
+        </div>
+        <div class="terminal-body">
+          <div><span class="t-cmd">$</span> cat profile.json</div>
+          <div id="term-output">
+            <div>{</div>
+            <div>&nbsp;&nbsp;<span class="t-key">"role"</span>: <span class="t-val">"Android &amp; Embedded Systems Engineer"</span>,</div>
+            <div>&nbsp;&nbsp;<span class="t-key">"company"</span>: <span class="t-val">"DesaySV (Automotive Electronics)"</span>,</div>
+            <div>&nbsp;&nbsp;<span class="t-key">"focus"</span>: [<span class="t-val">"Framework/Binder"</span>, <span class="t-val">"QNX RTOS"</span>, <span class="t-val">"RVC Vision"</span>],</div>
+            <div>&nbsp;&nbsp;<span class="t-key">"motto"</span>: <span class="t-val">"深入一层，方能稳固上层"</span></div>
+            <div>}</div>
+          </div>
+          <div class="t-tabs">
+            <button class="t-tab active" data-pane="profile">profile.json</button>
+            <button class="t-tab" data-pane="stack">stack.toml</button>
+            <button class="t-tab" data-pane="rvc">rvc_calib.py</button>
+          </div>
+        </div>
       </div>
     </section>
 
+    <!-- 4 Engineering Pillars -->
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-kicker">01 / ANDROID</div>
+        <div class="pillar-title">Framework &amp; IPC</div>
+        <div class="pillar-sub">Binder 驱动、AIDL 跨进程与 JNI / HAL 架构设计</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-kicker">02 / MEDIA</div>
+        <div class="pillar-title">音视频全链路</div>
+        <div class="pillar-sub">MediaCodec、FFmpeg 软解与 OpenGL ES 渲染同步</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-kicker">03 / RTOS</div>
+        <div class="pillar-title">QNX &amp; Linux 内核</div>
+        <div class="pillar-sub">车规级实时消息通信、内存管理与高可靠部署</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-kicker">04 / VISION</div>
+        <div class="pillar-title">RVC 标定与轨迹</div>
+        <div class="pillar-sub">OpenCV 鱼眼内外参标定与倒车辅助轨迹线生成</div>
+      </div>
+    </div>
+
     <!-- About -->
-    <section id="about">
-      <p class="section-label">// about</p>
-      <h2>关于我</h2>
-      <div class="about-text">
-        <p>我是 <strong>Runnlin</strong>，来自广东，就职于头部汽车电子企业 <strong>德赛西威（DesaySv）</strong>，专注于 <strong>Android 系统底层与车载多媒体</strong> 方向的工程研发。</p>
-        <p>在 Android 领域，我深入研究 <strong>Android Framework 内核机制</strong>，包括 Binder IPC 架构、AIDL 跨进程通信、JNI 层接口设计，以及 MediaCodec 硬编解码与音视频同步等核心技术。同时具备 <strong>FFmpeg + OpenGL ES</strong> 软解方案的完整实战经验。</p>
-        <p>系统编程领域，我掌握 <strong>Linux 内核内存管理</strong>（虚拟地址空间、伙伴系统、Slab 分配器）以及 <strong>QNX Neutrino RTOS</strong> 的消息传递 IPC 机制，擅长面向车规级软件的实时性与可靠性设计。</p>
-        <p>此外，我具备 <strong>Spring + Vue 全栈</strong> 开发能力，正在系统学习 <strong>Rust</strong> 以提升系统级编程的安全性与性能边界。相信 <strong>深入一层，方能稳固上层</strong> — 越接近底层，越能写出真正可靠的软件。</p>
+    <section id="about" class="block">
+      <div class="section-head">
+        <div>
+          <p class="section-label">// about</p>
+          <h2>关于我</h2>
+        </div>
+      </div>
+      <div class="about-grid">
+        <div class="about-card">
+          <p>我是 <strong>Runnlin</strong>，来自广东，现就职于汽车电子头部企业 <strong>德赛西威（DesaySV）</strong>，专注 <strong>Android 系统底层、QNX 车载软件与多媒体视觉</strong> 研发。</p>
+          <p>在 Android 平台，深入研究 <strong>Framework 内核机制</strong>（Binder IPC、AIDL、JNI 接口与 HAL 层）、<strong>MediaCodec</strong> 硬编解码以及 <strong>FFmpeg + OpenGL ES</strong> 渲染链路。</p>
+          <p>在嵌入式与系统编程领域，熟悉 <strong>Linux 内存管理</strong>（虚拟地址、伙伴系统、Slab 分配器）与 <strong>QNX Neutrino RTOS</strong> 同步消息机制，并开发车载 <strong>RVC 鱼眼标定与轨迹生成工具链</strong>。</p>
+        </div>
+        <div class="focus-card">
+          <div class="pillar-kicker">// CURRENT FOCUS</div>
+          <h3 style="font-size:16px;font-weight:700;">当前技术重心</h3>
+          <ul class="focus-list">
+            <li><span class="focus-badge">AUTO</span><span>车载 HMI / QNX / Android 跨平台媒体与视觉标定工程</span></li>
+            <li><span class="focus-badge">CV</span><span>基于 OpenCV 的鱼眼畸变矫正、9 点地面外参求解与轨迹投影</span></li>
+            <li><span class="focus-badge">RUST</span><span>系统级内存安全与高性能底层工具开发探索</span></li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <!-- Skills -->
-    <section id="skills">
-      <p class="section-label">// skills</p>
-      <h2>技术栈</h2>
+    <section id="skills" class="block">
+      <div class="section-head">
+        <div>
+          <p class="section-label">// skills</p>
+          <h2>技术栈</h2>
+        </div>
+      </div>
       <div class="skills-grid">
         <div class="skill-card">
-          <div class="skill-icon">🤖</div>
-          <div class="skill-name">Android 系统</div>
-          <div class="skill-tags">Android Framework · Binder · AIDL · JNI · HAL</div>
+          <div class="skill-top">
+            <div class="skill-icon">🤖</div>
+            <div class="skill-name">Android 系统</div>
+          </div>
+          <div class="tag-wrap">
+            <span class="tag">Framework</span><span class="tag">Binder</span><span class="tag">AIDL</span><span class="tag">JNI</span><span class="tag">HAL</span>
+          </div>
         </div>
         <div class="skill-card">
-          <div class="skill-icon">🎬</div>
-          <div class="skill-name">多媒体 & 音视频</div>
-          <div class="skill-tags">FFmpeg · OpenGL ES · MediaCodec · OpenSL ES · VLC</div>
+          <div class="skill-top">
+            <div class="skill-icon">🎬</div>
+            <div class="skill-name">多媒体 &amp; 视觉</div>
+          </div>
+          <div class="tag-wrap">
+            <span class="tag">FFmpeg</span><span class="tag">OpenGL ES</span><span class="tag">MediaCodec</span><span class="tag">OpenCV</span><span class="tag">OpenSL ES</span>
+          </div>
         </div>
         <div class="skill-card">
-          <div class="skill-icon">⚙️</div>
-          <div class="skill-name">系统 & 嵌入式</div>
-          <div class="skill-tags">C · C++ · Linux 内核 · QNX RTOS · Rust</div>
+          <div class="skill-top">
+            <div class="skill-icon">⚙️</div>
+            <div class="skill-name">系统 &amp; 嵌入式</div>
+          </div>
+          <div class="tag-wrap">
+            <span class="tag">C / C++</span><span class="tag">QNX RTOS</span><span class="tag">Linux Kernel</span><span class="tag">Qt / QML</span><span class="tag">Rust</span>
+          </div>
         </div>
         <div class="skill-card">
-          <div class="skill-icon">📱</div>
-          <div class="skill-name">移动开发</div>
-          <div class="skill-tags">Kotlin · Java · Swift · Room · Jetpack</div>
+          <div class="skill-top">
+            <div class="skill-icon">📱</div>
+            <div class="skill-name">移动应用</div>
+          </div>
+          <div class="tag-wrap">
+            <span class="tag">Kotlin</span><span class="tag">Java</span><span class="tag">Jetpack</span><span class="tag">Room</span><span class="tag">Swift</span>
+          </div>
         </div>
         <div class="skill-card">
-          <div class="skill-icon">🌐</div>
-          <div class="skill-name">全栈 & 后端</div>
-          <div class="skill-tags">Spring Boot · Vue · Go · Python · JavaScript</div>
+          <div class="skill-top">
+            <div class="skill-icon">🌐</div>
+            <div class="skill-name">全栈 &amp; 工具</div>
+          </div>
+          <div class="tag-wrap">
+            <span class="tag">Python</span><span class="tag">TypeScript</span><span class="tag">Spring Boot</span><span class="tag">Vue</span><span class="tag">Go</span>
+          </div>
         </div>
         <div class="skill-card">
-          <div class="skill-icon">🐧</div>
-          <div class="skill-name">DevOps & 工具链</div>
-          <div class="skill-tags">Docker · Git · CI/CD · Linux · Shell</div>
+          <div class="skill-top">
+            <div class="skill-icon">🚀</div>
+            <div class="skill-name">工程化 &amp; CI/CD</div>
+          </div>
+          <div class="tag-wrap">
+            <span class="tag">GitHub Actions</span><span class="tag">Docker</span><span class="tag">CMake</span><span class="tag">Git</span><span class="tag">Shell</span>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Projects -->
-    <section id="projects">
-      <p class="section-label">// projects</p>
-      <h2>近期项目</h2>
-      <div class="project-list">
-        <div class="project-card">
-          <div class="project-dot"></div>
-          <div class="project-content">
+    <section id="projects" class="block">
+      <div class="section-head">
+        <div>
+          <p class="section-label">// projects</p>
+          <h2>精选项目</h2>
+        </div>
+        <a class="section-more" href="https://github.com/Runnlin?tab=repositories" target="_blank" rel="noopener">查看全部仓库 →</a>
+      </div>
+      <div class="project-grid">
+        <a class="project-card featured" href="https://github.com/Runnlin/rvc-calibration-app" target="_blank" rel="noopener">
+          <div>
+            <div class="project-header">
+              <div class="project-title-wrap">
+                <span class="project-name">rvc-calibration-app</span>
+                <span class="project-star">NEW · RELEASE</span>
+              </div>
+              <span class="project-badge">Python · OpenCV · TypeScript</span>
+            </div>
+            <p class="project-desc" style="margin-top:10px;">
+              车载 RVC 鱼眼摄像头标定与倒车轨迹线生成一体化工具。集成 OpenCV 后端（`findChessboardCornersSB` 多尺度角点检测、`fisheye.calibrate` 多初值择优标定、`solvePnP + LM` 地面 9 点外参求解与实时像素→世界坐标反算），并提供 Windows 一键自动部署启动脚本与 GitHub Actions 自动发布流水线。
+            </p>
+          </div>
+          <div class="project-foot">
+            <span>github.com/Runnlin/rvc-calibration-app</span>
+            <span>查看源码 &amp; Release →</span>
+          </div>
+        </a>
+
+        <a class="project-card" href="https://github.com/Runnlin/vlc-android" target="_blank" rel="noopener">
+          <div>
             <div class="project-header">
               <span class="project-name">vlc-android</span>
               <span class="project-badge">Kotlin · C++</span>
             </div>
-            <p class="project-desc">基于 VLC 开源播放器进行深度定制，研究 libvlc 底层解码流程与 Android MediaPlayer 的集成架构，实现车载场景下的高兼容性多媒体播放。</p>
+            <p class="project-desc" style="margin-top:10px;">基于 VLC 开源播放器深度定制，研究 libvlc 底层解码流程与 Android MediaPlayer 集成架构，实现车载高兼容性播放。</p>
           </div>
-        </div>
-        <div class="project-card">
-          <div class="project-dot"></div>
-          <div class="project-content">
+          <div class="project-foot"><span>多媒体播放器</span><span>GitHub →</span></div>
+        </a>
+
+        <a class="project-card" href="https://github.com/Runnlin/LearningVideo" target="_blank" rel="noopener">
+          <div>
             <div class="project-header">
               <span class="project-name">LearningVideo</span>
               <span class="project-badge">Kotlin · FFmpeg · OpenGL ES</span>
             </div>
-            <p class="project-desc">Android 音视频全栈学习工程，覆盖硬解码（MediaCodec）、FFmpeg 软解、OpenGL ES 渲染、OpenSL ES 音频播放与音视频同步等核心环节。</p>
+            <p class="project-desc" style="margin-top:10px;">Android 音视频全栈工程，覆盖 MediaCodec 硬解、FFmpeg 软解、OpenGL ES 渲染、OpenSL ES 音频与音视频同步。</p>
           </div>
-        </div>
-        <div class="project-card">
-          <div class="project-dot"></div>
-          <div class="project-content">
-            <div class="project-header">
-              <span class="project-name">RunLocalmedia</span>
-              <span class="project-badge">Kotlin · Android</span>
-            </div>
-            <p class="project-desc">本地媒体播放器 App，支持视频列表管理与自定义播放器，深入实践 Android Jetpack 组件与 Room 数据库设计。</p>
-          </div>
-        </div>
-        <div class="project-card">
-          <div class="project-dot"></div>
-          <div class="project-content">
+          <div class="project-foot"><span>音视频引擎</span><span>GitHub →</span></div>
+        </a>
+
+        <a class="project-card" href="https://github.com/Runnlin/myAIDL" target="_blank" rel="noopener">
+          <div>
             <div class="project-header">
               <span class="project-name">myAIDL</span>
               <span class="project-badge">Kotlin · AIDL · Binder</span>
             </div>
-            <p class="project-desc">Android Binder IPC 完整 Demo，演示 AIDL 接口定义、跨进程服务绑定、IBinder 对象传递与死亡通知（linkToDeath）等核心机制。</p>
+            <p class="project-desc" style="margin-top:10px;">Android Binder IPC 实战工程，演示 AIDL 接口定义、跨进程服务绑定、IBinder 传递与死亡通知（linkToDeath）。</p>
           </div>
-        </div>
-        <div class="project-card">
-          <div class="project-dot"></div>
-          <div class="project-content">
+          <div class="project-foot"><span>系统 IPC</span><span>GitHub →</span></div>
+        </a>
+
+        <a class="project-card" href="https://github.com/Runnlin/RunLocalmedia" target="_blank" rel="noopener">
+          <div>
             <div class="project-header">
-              <span class="project-name">TriShop</span>
-              <span class="project-badge">Java · Spring · Vue</span>
+              <span class="project-name">RunLocalmedia</span>
+              <span class="project-badge">Kotlin · Jetpack · Room</span>
             </div>
-            <p class="project-desc">全栈电商平台，后端基于 Spring Boot 构建 RESTful API，前端使用 Vue 实现响应式 SPA，覆盖商品管理、购物车与订单全流程。</p>
+            <p class="project-desc" style="margin-top:10px;">本地媒体播放器应用，支持视频列表管理与自定义播放控制，实践 Jetpack 组件与 Room 持久化架构。</p>
           </div>
+          <div class="project-foot"><span>移动应用</span><span>GitHub →</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Notes Preview -->
+    <section id="notes" class="block">
+      <div class="section-head">
+        <div>
+          <p class="section-label">// notes</p>
+          <h2>技术笔记</h2>
         </div>
-        <div class="project-card">
-          <div class="project-dot"></div>
-          <div class="project-content">
-            <div class="project-header">
-              <span class="project-name">runnlin.github.io</span>
-              <span class="project-badge">HTML · CSS</span>
-            </div>
-            <p class="project-desc">这个个人主页 — 极简、快速、零依赖的静态网站，支持明暗主题切换与开发笔记管理系统。</p>
-          </div>
-        </div>
+        <a class="section-more" href="notes.html">进入笔记空间 →</a>
+      </div>
+      <div class="notes-grid">
+        <a class="note-card" href="notes.html">
+          <div class="note-title">QNX IPC 进程间通信</div>
+          <div class="note-preview">QNX Neutrino RTOS 使用消息传递（Message Passing）作为主要的 IPC 机制，所有进程通过内核进行同步消息传递。</div>
+          <div class="note-meta">QNX · IPC · 系统编程</div>
+        </a>
+        <a class="note-card" href="notes.html">
+          <div class="note-title">Android Binder IPC 机制</div>
+          <div class="note-preview">Binder 通过共享内存和驱动层实现高效跨进程通信，避免传统 Unix IPC 的多次数据拷贝。</div>
+          <div class="note-meta">Android · Binder · 驱动</div>
+        </a>
+        <a class="note-card" href="notes.html">
+          <div class="note-title">Linux 内存管理基础</div>
+          <div class="note-preview">Linux 内核内存管理系统负责虚拟内存、伙伴系统、Slab 分配器与页面置换等核心机制。</div>
+          <div class="note-meta">Linux · 内存管理 · 内核</div>
+        </a>
       </div>
     </section>
 
     <!-- Contact -->
-    <section id="contact">
-      <p class="section-label">// contact</p>
-      <h2>联系我</h2>
-      <div class="contact-grid">
+    <section id="contact" class="block">
+      <div class="section-head">
+        <div>
+          <p class="section-label">// contact</p>
+          <h2>联系我</h2>
+        </div>
+      </div>
+      <div class="contact-row">
         <a class="contact-link" href="https://github.com/Runnlin" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
           </svg>
-          GitHub
+          GitHub · @Runnlin
         </a>
         <a class="contact-link" href="mailto:hi@runnlin.dev">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="2" y="4" width="20" height="16" rx="2"/>
             <path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/>
           </svg>
-          Email
+          hi@runnlin.dev
+        </a>
+        <a class="contact-link" href="notes.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          技术笔记库
         </a>
       </div>
     </section>
   </div>
 
-  <!-- Footer -->
   <footer>
     <div class="container">
-      <p>built with <span>♥</span> by runnlin — no frameworks, just html &amp; css</p>
+      <p>built with <span>♥</span> by runnlin — zero external assets, instant load</p>
     </div>
   </footer>
 
   <script>
-    /* ── Theme management ── */
-    const THEME_KEY = 'runnlin_theme';
-
-    function getEffectiveTheme() {
-      const saved = localStorage.getItem(THEME_KEY);
-      if (saved === 'light' || saved === 'dark') return saved;
-      return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-    }
-
-    function applyTheme(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      const btn = document.getElementById('theme-toggle');
-      if (btn) {
-        btn.textContent = theme === 'light' ? '🌙' : '☀️';
-        btn.setAttribute('aria-label', theme === 'light' ? '切换到深色模式' : '切换到浅色模式');
-        btn.setAttribute('title', theme === 'light' ? '切换到深色模式' : '切换到浅色模式');
+    (function () {
+      const THEME_KEY = 'runnlin_theme';
+      function getEffectiveTheme() {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === 'light' || saved === 'dark') return saved;
+        return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
       }
-    }
-
-    applyTheme(getEffectiveTheme());
-
-    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', function(e) {
-      if (!localStorage.getItem(THEME_KEY)) {
-        applyTheme(e.matches ? 'light' : 'dark');
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        const btn = document.getElementById('theme-toggle');
+        if (btn) {
+          btn.textContent = theme === 'light' ? '🌙' : '☀️';
+          btn.title = theme === 'light' ? '切换到深色模式' : '切换到浅色模式';
+        }
       }
-    });
+      applyTheme(getEffectiveTheme());
+      window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', function (e) {
+        if (!localStorage.getItem(THEME_KEY)) applyTheme(e.matches ? 'light' : 'dark');
+      });
+      document.getElementById('theme-toggle').addEventListener('click', function () {
+        const current = document.documentElement.getAttribute('data-theme') || 'dark';
+        const next = current === 'dark' ? 'light' : 'dark';
+        localStorage.setItem(THEME_KEY, next);
+        applyTheme(next);
+      });
 
-    document.getElementById('theme-toggle').addEventListener('click', function() {
-      const current = document.documentElement.getAttribute('data-theme') || 'dark';
-      const next = current === 'dark' ? 'light' : 'dark';
-      localStorage.setItem(THEME_KEY, next);
-      applyTheme(next);
-    });
+      const panes = {
+        profile: [
+          '<div><span class="t-cmd">$</span> cat profile.json</div>',
+          '<div>{</div>',
+          '<div>&nbsp;&nbsp;<span class="t-key">"role"</span>: <span class="t-val">"Android &amp; Embedded Systems Engineer"</span>,</div>',
+          '<div>&nbsp;&nbsp;<span class="t-key">"company"</span>: <span class="t-val">"DesaySV (Automotive Electronics)"</span>,</div>',
+          '<div>&nbsp;&nbsp;<span class="t-key">"focus"</span>: [<span class="t-val">"Framework/Binder"</span>, <span class="t-val">"QNX RTOS"</span>, <span class="t-val">"RVC Vision"</span>],</div>',
+          '<div>&nbsp;&nbsp;<span class="t-key">"motto"</span>: <span class="t-val">"深入一层，方能稳固上层"</span></div>',
+          '<div>}</div>'
+        ].join(''),
+        stack: [
+          '<div><span class="t-cmd">$</span> cat stack.toml</div>',
+          '<div><span class="t-key">[systems]</span> <span class="t-val">Android Framework · QNX Neutrino · Linux</span></div>',
+          '<div><span class="t-key">[media]</span>&nbsp;&nbsp;&nbsp;<span class="t-val">FFmpeg · OpenGL ES · MediaCodec · OpenCV</span></div>',
+          '<div><span class="t-key">[langs]</span>&nbsp;&nbsp;&nbsp;<span class="t-val">C++ · Kotlin · Python · TypeScript · Rust</span></div>',
+          '<div><span class="t-key">[ui]</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-val">Qt / QML · Vue · Zero-dep Web</span></div>'
+        ].join(''),
+        rvc: [
+          '<div><span class="t-cmd">$</span> python3 backend/server.py</div>',
+          '<div><span class="t-dim">[RVC] OpenCV 4.13 · findChessboardCornersSB</span></div>',
+          '<div><span class="t-key">intrinsic</span>: <span class="t-val">fisheye.calibrate (RMS &lt; 0.15 px)</span></div>',
+          '<div><span class="t-key">extrinsic</span>: <span class="t-val">solvePnP + LM 9-point ground map</span></div>',
+          '<div><span class="t-key">release</span>:&nbsp;&nbsp;&nbsp;<span class="t-val">github.com/Runnlin/rvc-calibration-app</span></div>'
+        ].join('')
+      };
+
+      const out = document.getElementById('term-output');
+      document.querySelectorAll('.t-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          document.querySelectorAll('.t-tab').forEach(function (t) { t.classList.remove('active'); });
+          tab.classList.add('active');
+          const key = tab.getAttribute('data-pane');
+          if (out && panes[key]) {
+            out.innerHTML = panes[key].replace(/^<div><span class="t-cmd">\$<\/span>[^<]*<\/div>/, '');
+            out.previousElementSibling.innerHTML = panes[key].match(/^<div><span class="t-cmd">\$<\/span>[^<]*<\/div>/)[0].replace(/^<div>|<\/div>$/g, '');
+          }
+        });
+      });
+    })();
   </script>
 </body>
 </html>
