@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Runnlin — Android &amp; Automotive Systems Engineer</title>
-  <meta name="description" content="Runnlin 的个人主页 — Android 系统工程师 · 车载多媒体与计算机视觉标定 · 深入 Framework 底层与实时嵌入式系统">
+  <title>Runnlin — 汽车软件工程师 · 功能安全 HMI 与 AI 工程化</title>
+  <meta name="description" content="Runnlin 的个人主页 — 汽车软件工程师，专注功能安全仪表 HMI、显示完整性与 AI 工程化。AI 加速实现，工程判断决定交付。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161412'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23e8a045' font-family='monospace' font-size='18' font-weight='700'%3ER%3C/text%3E%3C/svg%3E" type="image/svg+xml">
   <script>
     (function () {
@@ -768,11 +768,12 @@
 
   <nav>
     <div class="inner">
-      <a href="#" class="logo"><span class="logo-dot"></span>runnlin<span class="tld">.dev</span></a>
+      <a href="#" class="logo"><span class="logo-dot"></span>runnlin<span class="tld">.win</span></a>
       <div class="nav-right">
         <ul>
           <li class="hide-sm"><a href="#about">关于</a></li>
-          <li><a href="#skills">技术栈</a></li>
+          <li><a href="#skills">能力</a></li>
+          <li class="hide-sm"><a href="#ai">AI 协作</a></li>
           <li><a href="#projects">项目</a></li>
           <li><a href="notes.html">笔记</a></li>
           <li><a href="#contact">联系</a></li>
@@ -786,9 +787,9 @@
     <!-- Hero -->
     <section class="hero">
       <div>
-        <div class="status-pill"><span class="pulse"></span> Automotive Systems · Android &amp; QNX</div>
+        <div class="status-pill"><span class="pulse"></span> Safety-Critical HMI · QNX / Android · AI Engineering</div>
         <h1>Hi, I'm <span class="name-gradient">Runnlin</span><span class="cursor"></span></h1>
-        <p class="tagline">Android 系统工程师 · 车载多媒体与计算机视觉标定开发者 · 专注 Framework 底层架构与实时嵌入式系统。</p>
+        <p class="tagline">汽车软件工程师，专注<strong>功能安全仪表 HMI</strong> 与显示完整性。在 QNX / Android 车载平台上，用 AI Agent 加速实现与验证——但架构、接口和证据由我负责。<br><em>AI 加速实现，工程判断决定交付。</em></p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#projects">探索项目</a>
           <a class="btn btn-ghost" href="notes.html">阅读技术笔记</a>
@@ -805,10 +806,10 @@
           <div><span class="t-cmd">$</span> cat profile.json</div>
           <div id="term-output">
             <div>{</div>
-            <div>&nbsp;&nbsp;<span class="t-key">"role"</span>: <span class="t-val">"Android &amp; Embedded Systems Engineer"</span>,</div>
+            <div>&nbsp;&nbsp;<span class="t-key">"role"</span>: <span class="t-val">"Automotive Software Engineer"</span>,</div>
             <div>&nbsp;&nbsp;<span class="t-key">"company"</span>: <span class="t-val">"DesaySV (Automotive Electronics)"</span>,</div>
-            <div>&nbsp;&nbsp;<span class="t-key">"focus"</span>: [<span class="t-val">"Framework/Binder"</span>, <span class="t-val">"QNX RTOS"</span>, <span class="t-val">"RVC Vision"</span>],</div>
-            <div>&nbsp;&nbsp;<span class="t-key">"motto"</span>: <span class="t-val">"深入一层，方能稳固上层"</span></div>
+            <div>&nbsp;&nbsp;<span class="t-key">"focus"</span>: [<span class="t-val">"Safety HMI"</span>, <span class="t-val">"Display Integrity"</span>, <span class="t-val">"AI Workflows"</span>],</div>
+            <div>&nbsp;&nbsp;<span class="t-key">"motto"</span>: <span class="t-val">"AI 加速实现，工程判断决定交付"</span></div>
             <div>}</div>
           </div>
           <div class="t-tabs">
@@ -823,24 +824,24 @@
     <!-- 4 Engineering Pillars -->
     <div class="pillars">
       <div class="pillar">
-        <div class="pillar-kicker">01 / ANDROID</div>
-        <div class="pillar-title">Framework &amp; IPC</div>
-        <div class="pillar-sub">Binder 驱动、AIDL 跨进程与 JNI / HAL 架构设计</div>
+        <div class="pillar-kicker">01 / SAFETY HMI</div>
+        <div class="pillar-title">功能安全仪表显示</div>
+        <div class="pillar-sub">TT 灯、报警弹窗与提示音的量产 HMI 应用开发</div>
       </div>
       <div class="pillar">
-        <div class="pillar-kicker">02 / MEDIA</div>
-        <div class="pillar-title">音视频全链路</div>
-        <div class="pillar-sub">MediaCodec、FFmpeg 软解与 OpenGL ES 渲染同步</div>
+        <div class="pillar-kicker">02 / INTEGRITY</div>
+        <div class="pillar-title">显示完整性链路</div>
+        <div class="pillar-sub">OpenGL 绘制、ROI 汇总与硬件 CRC 校验的接口契约</div>
       </div>
       <div class="pillar">
-        <div class="pillar-kicker">03 / RTOS</div>
-        <div class="pillar-title">QNX &amp; Linux 内核</div>
-        <div class="pillar-sub">车规级实时消息通信、内存管理与高可靠部署</div>
+        <div class="pillar-kicker">03 / AI WORKFLOW</div>
+        <div class="pillar-title">AI 工程化</div>
+        <div class="pillar-sub">用 Agent / MCP 加速文档、追溯与一致性审计</div>
       </div>
       <div class="pillar">
-        <div class="pillar-kicker">04 / VISION</div>
-        <div class="pillar-title">RVC 标定与轨迹</div>
-        <div class="pillar-sub">OpenCV 鱼眼内外参标定与倒车辅助轨迹线生成</div>
+        <div class="pillar-kicker">04 / SYSTEMS</div>
+        <div class="pillar-title">跨层系统理解</div>
+        <div class="pillar-sub">QNX / Android、Binder IPC、多媒体与视觉标定</div>
       </div>
     </div>
 
@@ -854,17 +855,17 @@
       </div>
       <div class="about-grid">
         <div class="about-card">
-          <p>我是 <strong>Runnlin</strong>，来自广东，现就职于汽车电子头部企业 <strong>德赛西威（DesaySV）</strong>，专注 <strong>Android 系统底层、QNX 车载软件与多媒体视觉</strong> 研发。</p>
-          <p>在 Android 平台，深入研究 <strong>Framework 内核机制</strong>（Binder IPC、AIDL、JNI 接口与 HAL 层）、<strong>MediaCodec</strong> 硬编解码以及 <strong>FFmpeg + OpenGL ES</strong> 渲染链路。</p>
-          <p>在嵌入式与系统编程领域，熟悉 <strong>Linux 内存管理</strong>（虚拟地址、伙伴系统、Slab 分配器）与 <strong>QNX Neutrino RTOS</strong> 同步消息机制，并开发车载 <strong>RVC 鱼眼标定与轨迹生成工具链</strong>。</p>
+          <p>我是 <strong>庄润林（Runnlin）</strong>，来自广东，现就职于 <strong>德赛西威（DesaySV）</strong>，从事车载仪表 HMI 应用开发，负责功能安全相关的 TT 灯、报警弹窗与提示音等模块。</p>
+          <p>我的工作横跨应用与系统层：QNX / Qt 仪表应用、OpenGL 直接绘制、WFD 显示通路、与 AUTOSAR MCU 的通信，以及硬件 ROI/CRC 显示校验。理解整条链路，才能在接口边界上做出正确取舍。</p>
+          <p>AI 正在改变软件工程的分工：代码、文档和测试枚举可以交给模型，但<strong>问题定义、接口语义、验证标准和证据可信度</strong>不能。我把 AI 当作加速器，把判断留给自己——深入一层，方能稳固上层。</p>
         </div>
         <div class="focus-card">
           <div class="pillar-kicker">// CURRENT FOCUS</div>
           <h3 style="font-size:16px;font-weight:700;">当前技术重心</h3>
           <ul class="focus-list">
-            <li><span class="focus-badge">AUTO</span><span>车载 HMI / QNX / Android 跨平台媒体与视觉标定工程</span></li>
-            <li><span class="focus-badge">CV</span><span>基于 OpenCV 的鱼眼畸变矫正、9 点地面外参求解与轨迹投影</span></li>
-            <li><span class="focus-badge">RUST</span><span>系统级内存安全与高性能底层工具开发探索</span></li>
+            <li><span class="focus-badge">SAFETY</span><span>功能安全 TT 灯渲染模块化：声明式接口、帧同步与 ROI 契约</span></li>
+            <li><span class="focus-badge">AI</span><span>Agent / MCP 工作流：ASPICE 文档、追溯矩阵与一致性审计</span></li>
+            <li><span class="focus-badge">CV</span><span>车载 RVC 鱼眼标定与倒车轨迹生成工具链</span></li>
           </ul>
         </div>
       </div>
@@ -875,10 +876,37 @@
       <div class="section-head">
         <div>
           <p class="section-label">// skills</p>
-          <h2>技术栈</h2>
+          <h2>能力分层</h2>
         </div>
       </div>
       <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-top">
+            <div class="skill-icon">🚗</div>
+            <div class="skill-name">量产系统</div>
+          </div>
+          <div class="tag-wrap">
+            <span class="tag">QNX</span><span class="tag">Qt / QML</span><span class="tag">C / C++</span><span class="tag">AUTOSAR 通信</span><span class="tag">Linux</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-top">
+            <div class="skill-icon">🖥️</div>
+            <div class="skill-name">显示与视觉</div>
+          </div>
+          <div class="tag-wrap">
+            <span class="tag">OpenGL ES</span><span class="tag">WFD</span><span class="tag">ROI / CRC</span><span class="tag">FFmpeg</span><span class="tag">OpenCV</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-top">
+            <div class="skill-icon">🛡️</div>
+            <div class="skill-name">验证与安全</div>
+          </div>
+          <div class="tag-wrap">
+            <span class="tag">ASPICE</span><span class="tag">VectorCAST</span><span class="tag">追溯矩阵</span><span class="tag">故障注入</span><span class="tag">E2E</span>
+          </div>
+        </div>
         <div class="skill-card">
           <div class="skill-top">
             <div class="skill-icon">🤖</div>
@@ -890,48 +918,53 @@
         </div>
         <div class="skill-card">
           <div class="skill-top">
-            <div class="skill-icon">🎬</div>
-            <div class="skill-name">多媒体 &amp; 视觉</div>
+            <div class="skill-icon">🧠</div>
+            <div class="skill-name">AI 工程（在建）</div>
           </div>
           <div class="tag-wrap">
-            <span class="tag">FFmpeg</span><span class="tag">OpenGL ES</span><span class="tag">MediaCodec</span><span class="tag">OpenCV</span><span class="tag">OpenSL ES</span>
-          </div>
-        </div>
-        <div class="skill-card">
-          <div class="skill-top">
-            <div class="skill-icon">⚙️</div>
-            <div class="skill-name">系统 &amp; 嵌入式</div>
-          </div>
-          <div class="tag-wrap">
-            <span class="tag">C / C++</span><span class="tag">QNX RTOS</span><span class="tag">Linux Kernel</span><span class="tag">Qt / QML</span><span class="tag">Rust</span>
-          </div>
-        </div>
-        <div class="skill-card">
-          <div class="skill-top">
-            <div class="skill-icon">📱</div>
-            <div class="skill-name">移动应用</div>
-          </div>
-          <div class="tag-wrap">
-            <span class="tag">Kotlin</span><span class="tag">Java</span><span class="tag">Jetpack</span><span class="tag">Room</span><span class="tag">Swift</span>
-          </div>
-        </div>
-        <div class="skill-card">
-          <div class="skill-top">
-            <div class="skill-icon">🌐</div>
-            <div class="skill-name">全栈 &amp; 工具</div>
-          </div>
-          <div class="tag-wrap">
-            <span class="tag">Python</span><span class="tag">TypeScript</span><span class="tag">Spring Boot</span><span class="tag">Vue</span><span class="tag">Go</span>
+            <span class="tag">Python asyncio</span><span class="tag">MCP</span><span class="tag">Agent</span><span class="tag">RAG</span><span class="tag">LLM 部署</span>
           </div>
         </div>
         <div class="skill-card">
           <div class="skill-top">
             <div class="skill-icon">🚀</div>
-            <div class="skill-name">工程化 &amp; CI/CD</div>
+            <div class="skill-name">工程化</div>
           </div>
           <div class="tag-wrap">
             <span class="tag">GitHub Actions</span><span class="tag">Docker</span><span class="tag">CMake</span><span class="tag">Git</span><span class="tag">Shell</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Collaboration -->
+    <section id="ai" class="block">
+      <div class="section-head">
+        <div>
+          <p class="section-label">// ai-collaboration</p>
+          <h2>我如何与 AI 协作</h2>
+        </div>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-kicker">DELEGATE</div>
+          <div class="pillar-title">交给 AI 的</div>
+          <div class="pillar-sub">代码初稿、文档生成、测试枚举、配置与重复性检查</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-kicker">OWN</div>
+          <div class="pillar-title">留给自己的</div>
+          <div class="pillar-sub">问题定义、架构与接口语义、验证标准、最终判断</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-kicker">VERIFY</div>
+          <div class="pillar-title">证据优先</div>
+          <div class="pillar-sub">结论必须有可追溯的证据支撑；证据不够，就主动弱化表述</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-kicker">EXAMPLE</div>
+          <div class="pillar-title">一个例子</div>
+          <div class="pillar-sub">用 AI 审计追溯文档时发现部分结论超出测试证据，于是修正措辞而非掩盖缺口</div>
         </div>
       </div>
     </section>
@@ -946,7 +979,26 @@
         <a class="section-more" href="https://github.com/Runnlin?tab=repositories" target="_blank" rel="noopener">查看全部仓库 →</a>
       </div>
       <div class="project-grid">
-        <a class="project-card featured" href="https://github.com/Runnlin/rvc-calibration-app" target="_blank" rel="noopener">
+        <article class="project-card featured">
+          <div>
+            <div class="project-header">
+              <div class="project-title-wrap">
+                <span class="project-name">Safety TT Render Module</span>
+                <span class="project-star">量产 · 脱敏案例</span>
+              </div>
+              <span class="project-badge">C · OpenGL ES · QNX</span>
+            </div>
+            <p class="project-desc" style="margin-top:10px;">
+              功能安全 TT 灯不走 Kanzi/Cocos 的属性刷新，而是由应用层用 OpenGL 直接绘制。我把它收敛为声明式组件：调用方只传图标、位置、尺寸并设置灯状态（含闪烁频率）；资源在初始化时一次性加载校验、运行时零 IO；每帧输出带 frame_id 的 ROI 汇总，供独立的硬件 CRC 模块比对并丢弃错帧。线程模型与闪烁相位语义在接口层明确定义。
+            </p>
+          </div>
+          <div class="project-foot">
+            <span>问题 / 接口判断 / 验证契约</span>
+            <span>DesaySV 量产项目</span>
+          </div>
+        </article>
+
+        <a class="project-card" href="https://github.com/Runnlin/rvc-calibration-app" target="_blank" rel="noopener">
           <div>
             <div class="project-header">
               <div class="project-title-wrap">
@@ -998,15 +1050,15 @@
           <div class="project-foot"><span>系统 IPC</span><span>GitHub →</span></div>
         </a>
 
-        <a class="project-card" href="https://github.com/Runnlin/RunLocalmedia" target="_blank" rel="noopener">
+        <a class="project-card" href="https://github.com/Runnlin/lark-coding-agent-bridge" target="_blank" rel="noopener">
           <div>
             <div class="project-header">
-              <span class="project-name">RunLocalmedia</span>
-              <span class="project-badge">Kotlin · Jetpack · Room</span>
+              <span class="project-name">lark-coding-agent-bridge</span>
+              <span class="project-badge">TypeScript · Agent</span>
             </div>
-            <p class="project-desc" style="margin-top:10px;">本地媒体播放器应用，支持视频列表管理与自定义播放控制，实践 Jetpack 组件与 Room 持久化架构。</p>
+            <p class="project-desc" style="margin-top:10px;">把飞书/Lark 消息桥接到本地 Coding Agent（Claude Code / Codex CLI）：流式卡片、按会话隔离、多工作区。把 AI 协作做成可日常使用的工程工具，而不只是聊天窗口。</p>
           </div>
-          <div class="project-foot"><span>移动应用</span><span>GitHub →</span></div>
+          <div class="project-foot"><span>AI 工具链</span><span>GitHub →</span></div>
         </a>
       </div>
     </section>
@@ -1054,12 +1106,12 @@
           </svg>
           GitHub · @Runnlin
         </a>
-        <a class="contact-link" href="mailto:hi@runnlin.dev">
+        <a class="contact-link" href="https://me.runlin.win">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="2" y="4" width="20" height="16" rx="2"/>
             <path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/>
           </svg>
-          hi@runnlin.dev
+          me.runlin.win
         </a>
         <a class="contact-link" href="notes.html">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1109,18 +1161,18 @@
         profile: [
           '<div><span class="t-cmd">$</span> cat profile.json</div>',
           '<div>{</div>',
-          '<div>&nbsp;&nbsp;<span class="t-key">"role"</span>: <span class="t-val">"Android &amp; Embedded Systems Engineer"</span>,</div>',
+          '<div>&nbsp;&nbsp;<span class="t-key">"role"</span>: <span class="t-val">"Automotive Software Engineer"</span>,</div>',
           '<div>&nbsp;&nbsp;<span class="t-key">"company"</span>: <span class="t-val">"DesaySV (Automotive Electronics)"</span>,</div>',
-          '<div>&nbsp;&nbsp;<span class="t-key">"focus"</span>: [<span class="t-val">"Framework/Binder"</span>, <span class="t-val">"QNX RTOS"</span>, <span class="t-val">"RVC Vision"</span>],</div>',
-          '<div>&nbsp;&nbsp;<span class="t-key">"motto"</span>: <span class="t-val">"深入一层，方能稳固上层"</span></div>',
+          '<div>&nbsp;&nbsp;<span class="t-key">"focus"</span>: [<span class="t-val">"Safety HMI"</span>, <span class="t-val">"Display Integrity"</span>, <span class="t-val">"AI Workflows"</span>],</div>',
+          '<div>&nbsp;&nbsp;<span class="t-key">"motto"</span>: <span class="t-val">"AI 加速实现，工程判断决定交付"</span></div>',
           '<div>}</div>'
         ].join(''),
         stack: [
           '<div><span class="t-cmd">$</span> cat stack.toml</div>',
-          '<div><span class="t-key">[systems]</span> <span class="t-val">Android Framework · QNX Neutrino · Linux</span></div>',
-          '<div><span class="t-key">[media]</span>&nbsp;&nbsp;&nbsp;<span class="t-val">FFmpeg · OpenGL ES · MediaCodec · OpenCV</span></div>',
-          '<div><span class="t-key">[langs]</span>&nbsp;&nbsp;&nbsp;<span class="t-val">C++ · Kotlin · Python · TypeScript · Rust</span></div>',
-          '<div><span class="t-key">[ui]</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-val">Qt / QML · Vue · Zero-dep Web</span></div>'
+          '<div><span class="t-key">[systems]</span> <span class="t-val">QNX · Qt/QML · Android · Linux</span></div>',
+          '<div><span class="t-key">[media]</span>&nbsp;&nbsp;&nbsp;<span class="t-val">OpenGL ES · WFD · FFmpeg · OpenCV</span></div>',
+          '<div><span class="t-key">[langs]</span>&nbsp;&nbsp;&nbsp;<span class="t-val">C/C++ · Python · Kotlin · TypeScript</span></div>',
+          '<div><span class="t-key">[ai]</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-val">Agents · MCP · RAG (building)</span></div>'
         ].join(''),
         rvc: [
           '<div><span class="t-cmd">$</span> python3 backend/server.py</div>',
