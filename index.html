@@ -1,20 +1,11 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Runnlin — 汽车软件工程师 · 功能安全 HMI 与 AI 工程化</title>
-  <meta name="description" content="Runnlin 的个人主页 — 汽车软件工程师，专注功能安全仪表 HMI、显示完整性与 AI 工程化。AI 加速实现，工程判断决定交付。">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161412'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23e8a045' font-family='monospace' font-size='18' font-weight='700'%3ER%3C/text%3E%3C/svg%3E" type="image/svg+xml">
-  <script>
-    (function () {
-      var saved = localStorage.getItem('runnlin_theme');
-      var theme = (saved === 'light' || saved === 'dark') ? saved
-        : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-      document.documentElement.setAttribute('data-theme', theme);
-    })();
-  </script>
-  <style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Runnlin — Automotive Software Engineer</title>
+<meta name="description" content="庄润林 Runnlin — 功能安全仪表 HMI 与 AI 工程。AI 加速实现，工程判断决定交付。">
+<style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
@@ -734,88 +725,87 @@
       .project-grid { grid-template-columns: 1fr; }
       .project-card.featured { grid-column: span 1; }
     }
-  </style>
+  
+  /* ── Minimal shell: hero + secondary menu ── */
+  html,body{height:100%}
+  body{overflow:hidden}
+  #gpu-bg{position:fixed;inset:0;width:100%;height:100%;display:block}
+  .vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 30%,rgba(2,4,10,.55) 78%,rgba(2,4,10,.9))}
+  .topbar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,4vw,44px)}
+  .logo{font-family:var(--font-mono);font-size:15px;color:var(--text);letter-spacing:.02em}
+  .logo .tld{color:var(--orange)}
+  .menu-btn{display:inline-flex;align-items:center;gap:10px;font:inherit;font-size:13.5px;color:var(--text);background:rgba(10,14,24,.45);border:1px solid rgba(148,163,184,.35);border-radius:999px;padding:9px 18px;cursor:pointer;backdrop-filter:blur(12px);transition:all .2s ease}
+  .menu-btn:hover{border-color:var(--orange);transform:translateY(-1px)}
+  .menu-btn .bars{display:inline-flex;flex-direction:column;gap:4px}
+  .menu-btn .bars i{display:block;width:16px;height:2px;background:currentColor;border-radius:2px}
+  .hero-min{position:relative;z-index:10;height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(22px,7vw,110px);max-width:1100px}
+  .hero-kicker{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.32em;color:#7dd3fc;text-transform:uppercase;margin-bottom:22px}
+  .hero-name{font-size:clamp(56px,11vw,132px);line-height:.98;font-weight:800;letter-spacing:-.03em;color:#f8fafc}
+  .hero-name .grad{background:linear-gradient(92deg,#38bdf8,#818cf8 45%,#fb923c);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-role{margin-top:26px;font-size:clamp(16px,2.4vw,21px);color:#cbd5e1;line-height:1.75;max-width:640px}
+  .hero-role em{color:#f8fafc;font-style:normal;border-bottom:2px solid var(--orange)}
+  .hero-meta{margin-top:38px;display:flex;flex-wrap:wrap;gap:10px;font-family:var(--font-mono);font-size:12px;color:#94a3b8}
+  .hero-meta span{border:1px solid rgba(148,163,184,.3);border-radius:999px;padding:6px 13px;background:rgba(8,12,20,.4);backdrop-filter:blur(8px)}
+  .gpu-tag{position:fixed;left:clamp(20px,4vw,44px);bottom:22px;z-index:20;font-family:var(--font-mono);font-size:11.5px;color:#64748b}
+  .gpu-tag b{color:#7dd3fc;font-weight:600}
+  .drawer{position:fixed;top:0;right:0;height:100dvh;width:min(360px,88vw);z-index:60;background:rgba(7,10,17,.86);backdrop-filter:blur(22px);border-left:1px solid rgba(148,163,184,.22);transform:translateX(105%);transition:transform .45s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;padding:26px 30px}
+  .drawer.open{transform:none}
+  .drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
+  .drawer-head span{font-family:var(--font-mono);font-size:12px;letter-spacing:.28em;color:#64748b}
+  .icon-btn{background:none;border:1px solid rgba(148,163,184,.35);color:var(--text);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:15px}
+  .drawer nav{display:flex;flex-direction:column;gap:4px}
+  .drawer nav button{display:flex;justify-content:space-between;align-items:baseline;font:inherit;text-align:left;background:none;border:none;border-bottom:1px solid rgba(148,163,184,.14);color:#e2e8f0;font-size:21px;font-weight:650;padding:16px 2px;cursor:pointer;transition:all .18s ease}
+  .drawer nav button small{font-family:var(--font-mono);font-size:11px;color:#64748b;letter-spacing:.14em}
+  .drawer nav button:hover{color:#fff;padding-left:10px}
+  .drawer nav button:hover small{color:var(--orange)}
+  .drawer-foot{margin-top:auto;font-family:var(--font-mono);font-size:11.5px;color:#475569;line-height:1.8}
+  .scrim{position:fixed;inset:0;z-index:50;background:rgba(2,4,10,.55);opacity:0;pointer-events:none;transition:opacity .35s ease}
+  .scrim.show{opacity:1;pointer-events:auto}
+  .panel{position:fixed;inset:0;z-index:70;background:rgba(5,8,14,.92);backdrop-filter:blur(18px);overflow-y:auto;opacity:0;pointer-events:none;transform:translateY(14px);transition:all .4s cubic-bezier(.22,1,.36,1)}
+  .panel.open{opacity:1;pointer-events:auto;transform:none}
+  .panel-inner{max-width:980px;margin:0 auto;padding:96px clamp(20px,5vw,48px) 80px}
+  .panel .block{padding:0}
+  .panel-close{position:fixed;top:20px;right:clamp(20px,4vw,44px);z-index:80}
+  @media (max-width:640px){.hero-role{font-size:15.5px}.gpu-tag{display:none}}
+</style>
 </head>
 <body>
+<canvas id="gpu-bg" aria-hidden="true"></canvas>
+<div class="vignette"></div>
 
+<header class="topbar">
+  <span class="logo">runnlin<span class="tld">.win</span></span>
+  <button class="menu-btn" id="menu-open" aria-haspopup="true"><span class="bars"><i></i><i></i></span>菜单</button>
+</header>
+
+<main class="hero-min">
+  <p class="hero-kicker">Automotive Software Engineer</p>
+  <h1 class="hero-name">Hi, I'm<br><span class="grad">Runnlin</span></h1>
+  <p class="hero-role">汽车软件工程师，专注功能安全仪表 HMI 与显示完整性。在车载平台上用 AI Agent 加速实现与验证——<em>AI 加速实现，工程判断决定交付。</em></p>
+  <div class="hero-meta"><span>庄润林</span><span>DesaySV</span><span>Huizhou, Guangdong</span><span>Safety HMI · AI Engineering</span></div>
+</main>
+<p class="gpu-tag">background rendered live by <b id="gpu-name">WebGPU</b> · move your mouse</p>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="二级菜单">
+  <div class="drawer-head"><span>MENU</span><button class="icon-btn" id="menu-close" aria-label="关闭菜单">✕</button></div>
   <nav>
-    <div class="inner">
-      <a href="#" class="logo"><span class="logo-dot"></span>runnlin<span class="tld">.win</span></a>
-      <div class="nav-right">
-        <ul>
-          <li class="hide-sm"><a href="#about">关于</a></li>
-          <li><a href="#skills">能力</a></li>
-          <li class="hide-sm"><a href="#ai">AI 协作</a></li>
-          <li><a href="#projects">项目</a></li>
-          <li><a href="#simulator">模拟器</a></li>
-          <li><a href="#contact">联系</a></li>
-        </ul>
-        <button id="theme-toggle" class="theme-toggle" aria-label="切换深色/浅色模式" title="切换深色/浅色模式">☀️</button>
-      </div>
-    </div>
+    <button data-panel="about">关于我<small>ABOUT</small></button>
+    <button data-panel="skills">能力分层<small>SKILLS</small></button>
+    <button data-panel="ai">AI 协作<small>AI WORKFLOW</small></button>
+    <button data-panel="projects">精选项目<small>PROJECTS</small></button>
+    <button data-panel="simulator">仪表模拟器<small>OPENGL DEMO</small></button>
+    <button data-panel="contact">联系我<small>CONTACT</small></button>
   </nav>
+  <p class="drawer-foot">me.runlin.win<br>zero external assets · instant load</p>
+</aside>
 
-  <div class="container">
-    <!-- Hero -->
-    <section class="hero">
-      <div>
-        <div class="status-pill"><span class="pulse"></span> Safety-Critical HMI · QNX / Android · AI Engineering</div>
-        <h1>Hi, I'm <span class="name-gradient">Runnlin</span><span class="cursor"></span></h1>
-        <p class="tagline">汽车软件工程师，专注<strong>功能安全仪表 HMI</strong> 与显示完整性。在 QNX / Android 车载平台上，用 AI Agent 加速实现与验证——但架构、接口和证据由我负责。<br><em>AI 加速实现，工程判断决定交付。</em></p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#projects">探索项目</a>
-          <a class="btn btn-ghost" href="https://github.com/Runnlin" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </div>
+<div class="panel" id="panel" role="dialog" aria-modal="true">
+  <button class="icon-btn panel-close" id="panel-close" aria-label="关闭">✕</button>
+  <div class="panel-inner" id="panel-inner"></div>
+</div>
 
-      <div class="terminal-card" aria-label="工程师概览终端">
-        <div class="terminal-bar">
-          <div class="terminal-dots"><i></i><i></i><i></i></div>
-          <span class="terminal-title">runnlin@automotive: ~</span>
-        </div>
-        <div class="terminal-body">
-          <div><span class="t-cmd">$</span> cat profile.json</div>
-          <div id="term-output">
-            <div>{</div>
-            <div>&nbsp;&nbsp;<span class="t-key">"role"</span>: <span class="t-val">"Automotive Software Engineer"</span>,</div>
-            <div>&nbsp;&nbsp;<span class="t-key">"company"</span>: <span class="t-val">"DesaySV (Automotive Electronics)"</span>,</div>
-            <div>&nbsp;&nbsp;<span class="t-key">"focus"</span>: [<span class="t-val">"Safety HMI"</span>, <span class="t-val">"Display Integrity"</span>, <span class="t-val">"AI Workflows"</span>],</div>
-            <div>&nbsp;&nbsp;<span class="t-key">"motto"</span>: <span class="t-val">"AI 加速实现，工程判断决定交付"</span></div>
-            <div>}</div>
-          </div>
-          <div class="t-tabs">
-            <button class="t-tab active" data-pane="profile">profile.json</button>
-            <button class="t-tab" data-pane="stack">stack.toml</button>
-            <button class="t-tab" data-pane="rvc">rvc_calib.py</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4 Engineering Pillars -->
-    <div class="pillars">
-      <div class="pillar">
-        <div class="pillar-kicker">01 / SAFETY HMI</div>
-        <div class="pillar-title">功能安全仪表显示</div>
-        <div class="pillar-sub">TT 灯、报警弹窗与提示音的量产 HMI 应用开发</div>
-      </div>
-      <div class="pillar">
-        <div class="pillar-kicker">02 / INTEGRITY</div>
-        <div class="pillar-title">显示完整性链路</div>
-        <div class="pillar-sub">OpenGL 绘制、ROI 汇总与硬件 CRC 校验的接口契约</div>
-      </div>
-      <div class="pillar">
-        <div class="pillar-kicker">03 / AI WORKFLOW</div>
-        <div class="pillar-title">AI 工程化</div>
-        <div class="pillar-sub">用 Agent / MCP 加速文档、追溯与一致性审计</div>
-      </div>
-      <div class="pillar">
-        <div class="pillar-kicker">04 / SYSTEMS</div>
-        <div class="pillar-title">跨层系统理解</div>
-        <div class="pillar-sub">QNX / Android、Binder IPC、多媒体与视觉标定</div>
-      </div>
-    </div>
-
+<template id="sections-template">
     <!-- About -->
     <section id="about" class="block">
       <div class="section-head">
@@ -1090,81 +1080,141 @@
         </a>
       </div>
     </section>
-  </div>
 
-  <footer>
-    <div class="container">
-      <p>built with <span>♥</span> by runnlin — zero external assets, instant load</p>
-    </div>
-  </footer>
+</template>
 
-  <script>
-    (function () {
-      const THEME_KEY = 'runnlin_theme';
-      function getEffectiveTheme() {
-        const saved = localStorage.getItem(THEME_KEY);
-        if (saved === 'light' || saved === 'dark') return saved;
-        return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-      }
-      function applyTheme(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-        const btn = document.getElementById('theme-toggle');
-        if (btn) {
-          btn.textContent = theme === 'light' ? '🌙' : '☀️';
-          btn.title = theme === 'light' ? '切换到深色模式' : '切换到浅色模式';
-        }
-      }
-      applyTheme(getEffectiveTheme());
-      window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', function (e) {
-        if (!localStorage.getItem(THEME_KEY)) applyTheme(e.matches ? 'light' : 'dark');
-      });
-      document.getElementById('theme-toggle').addEventListener('click', function () {
-        const current = document.documentElement.getAttribute('data-theme') || 'dark';
-        const next = current === 'dark' ? 'light' : 'dark';
-        localStorage.setItem(THEME_KEY, next);
-        applyTheme(next);
-      });
-
-      const panes = {
-        profile: [
-          '<div><span class="t-cmd">$</span> cat profile.json</div>',
-          '<div>{</div>',
-          '<div>&nbsp;&nbsp;<span class="t-key">"role"</span>: <span class="t-val">"Automotive Software Engineer"</span>,</div>',
-          '<div>&nbsp;&nbsp;<span class="t-key">"company"</span>: <span class="t-val">"DesaySV (Automotive Electronics)"</span>,</div>',
-          '<div>&nbsp;&nbsp;<span class="t-key">"focus"</span>: [<span class="t-val">"Safety HMI"</span>, <span class="t-val">"Display Integrity"</span>, <span class="t-val">"AI Workflows"</span>],</div>',
-          '<div>&nbsp;&nbsp;<span class="t-key">"motto"</span>: <span class="t-val">"AI 加速实现，工程判断决定交付"</span></div>',
-          '<div>}</div>'
-        ].join(''),
-        stack: [
-          '<div><span class="t-cmd">$</span> cat stack.toml</div>',
-          '<div><span class="t-key">[systems]</span> <span class="t-val">QNX · Qt/QML · Android · Linux</span></div>',
-          '<div><span class="t-key">[media]</span>&nbsp;&nbsp;&nbsp;<span class="t-val">OpenGL ES · WFD · FFmpeg · OpenCV</span></div>',
-          '<div><span class="t-key">[langs]</span>&nbsp;&nbsp;&nbsp;<span class="t-val">C/C++ · Python · Kotlin · TypeScript</span></div>',
-          '<div><span class="t-key">[ai]</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-val">Agents · MCP · RAG (building)</span></div>'
-        ].join(''),
-        rvc: [
-          '<div><span class="t-cmd">$</span> python3 backend/server.py</div>',
-          '<div><span class="t-dim">[RVC] OpenCV 4.13 · findChessboardCornersSB</span></div>',
-          '<div><span class="t-key">intrinsic</span>: <span class="t-val">fisheye.calibrate (RMS &lt; 0.15 px)</span></div>',
-          '<div><span class="t-key">extrinsic</span>: <span class="t-val">solvePnP + LM 9-point ground map</span></div>',
-          '<div><span class="t-key">release</span>:&nbsp;&nbsp;&nbsp;<span class="t-val">github.com/Runnlin/rvc-calibration-app</span></div>'
-        ].join('')
-      };
-
-      const out = document.getElementById('term-output');
-      document.querySelectorAll('.t-tab').forEach(function (tab) {
-        tab.addEventListener('click', function () {
-          document.querySelectorAll('.t-tab').forEach(function (t) { t.classList.remove('active'); });
-          tab.classList.add('active');
-          const key = tab.getAttribute('data-pane');
-          if (out && panes[key]) {
-            out.innerHTML = panes[key].replace(/^<div><span class="t-cmd">\$<\/span>[^<]*<\/div>/, '');
-            out.previousElementSibling.innerHTML = panes[key].match(/^<div><span class="t-cmd">\$<\/span>[^<]*<\/div>/)[0].replace(/^<div>|<\/div>$/g, '');
-          }
-        });
-      });
-    })();
-
+<script>
+(function(){
+  /* Secondary menu + panels */
+  const drawer=document.getElementById('drawer'),scrim=document.getElementById('scrim'),
+        panel=document.getElementById('panel'),inner=document.getElementById('panel-inner'),
+        tpl=document.getElementById('sections-template');
+  const openMenu=()=>{drawer.classList.add('open');scrim.classList.add('show');};
+  const closeMenu=()=>{drawer.classList.remove('open');scrim.classList.remove('show');};
+  document.getElementById('menu-open').addEventListener('click',openMenu);
+  document.getElementById('menu-close').addEventListener('click',closeMenu);
+  scrim.addEventListener('click',closeMenu);
+  function openPanel(id){
+    const sec=tpl.content.querySelector('#'+id); if(!sec) return;
+    inner.innerHTML=''; inner.appendChild(sec.cloneNode(true));
+    closeMenu(); panel.classList.add('open'); panel.scrollTop=0;
+    history.replaceState(null,'','#'+id);
+    if(id==='simulator' && window.__initSim) window.__initSim();
+  }
+  drawer.querySelectorAll('[data-panel]').forEach(b=>b.addEventListener('click',()=>openPanel(b.dataset.panel)));
+  const closePanel=()=>{panel.classList.remove('open');history.replaceState(null,'',' ');};
+  document.getElementById('panel-close').addEventListener('click',closePanel);
+  addEventListener('keydown',e=>{if(e.key==='Escape'){closePanel();closeMenu();}});
+  const start=location.hash.slice(1);
+  if(start && tpl.content.querySelector('#'+start)) openPanel(start);
+})();
+</script>
+<script>
+/* WebGPU hero background: compute-free fragment field, WebGL2 fallback */
+(async function(){
+  const canvas=document.getElementById('gpu-bg'), tag=document.getElementById('gpu-name');
+  let mx=.5,my=.5,tx=.5,ty=.5;
+  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth;ty=1-e.clientY/innerHeight;});
+  const wgsl2=`
+    struct U{t:f32,mx:f32,my:f32,pad:f32,res:vec2f}
+    @group(0) @binding(0) var<uniform> u:U;
+    @vertex fn vs(@builtin(vertex_index) i:u32)->@builtin(position) vec4f{
+      var p=array(vec2f(-1.,-1.),vec2f(3.,-1.),vec2f(-1.,3.)); return vec4f(p[i],0.,1.);}
+    fn hash(p:vec2f)->f32{return fract(sin(dot(p,vec2f(127.1,311.7)))*43758.5453);}
+    fn noise(p:vec2f)->f32{let i=floor(p);let f=fract(p);let s=f*f*(3.-2.*f);
+      return mix(mix(hash(i),hash(i+vec2f(1.,0.)),s.x),mix(hash(i+vec2f(0.,1.)),hash(i+vec2f(1.,1.)),s.x),s.y);}
+    fn fbm(p:vec2f)->f32{var v=0.;var a=.5;var q=p;
+      for(var i=0;i<5;i++){v+=a*noise(q);q=q*2.03+vec2f(17.3,9.1);a*=.5;}return v;}
+    @fragment fn fs(@builtin(position) fc:vec4f)->@location(0) vec4f{
+      var uv=fc.xy/u.res; uv.y=1.-uv.y;
+      let asp=u.res.x/u.res.y;
+      var p=(uv-.5)*vec2f(asp,1.);
+      let m=(vec2f(u.mx,u.my)-.5)*vec2f(asp,1.);
+      let t=u.t*.05;
+      var q=vec2f(fbm(p*1.6+t),fbm(p*1.6+vec2f(5.2,1.3)-t));
+      var r=vec2f(fbm(p*1.6+2.2*q+vec2f(1.7,9.2)+.18*t),fbm(p*1.6+2.2*q+vec2f(8.3,2.8)-.14*t));
+      let f=fbm(p*1.6+2.4*r);
+      var col=mix(vec3f(.008,.014,.035),vec3f(.02,.10,.22),clamp(f*1.7,0.,1.));
+      col=mix(col,vec3f(.10,.28,.62),clamp(length(q)*.85,0.,1.)*.55);
+      col=mix(col,vec3f(.85,.38,.10),clamp(length(r)*.7,0.,1.)*.28);
+      col+=vec3f(.15,.45,.85)*exp(-length(p-m)*2.6)*.35;
+      let stars=step(.9985,hash(floor(fc.xy/2.)));
+      col+=vec3f(.7,.85,1.)*stars*.5;
+      return vec4f(col,1.);}`;
+  async function webgpu(){
+    if(!navigator.gpu) return false;
+    const adapter=await navigator.gpu.requestAdapter(); if(!adapter) return false;
+    const device=await adapter.requestDevice();
+    const ctx=canvas.getContext('webgpu'); if(!ctx) return false;
+    const format=navigator.gpu.getPreferredCanvasFormat();
+    const module=device.createShaderModule({code:wgsl2});
+    const pipeline=device.createRenderPipeline({layout:'auto',
+      vertex:{module,entryPoint:'vs'},fragment:{module,entryPoint:'fs',targets:[{format}]},
+      primitive:{topology:'triangle-list'}});
+    const ubuf=device.createBuffer({size:32,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST});
+    const bind=device.createBindGroup({layout:pipeline.getBindGroupLayout(0),
+      entries:[{binding:0,resource:{buffer:ubuf}}]});
+    const t0=performance.now();
+    function frame(now){
+      const dpr=Math.min(devicePixelRatio||1,1.75);
+      const w=Math.floor(innerWidth*dpr),h=Math.floor(innerHeight*dpr);
+      if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;
+        ctx.configure({device,format,alphaMode:'opaque'});}
+      mx+=(tx-mx)*.04; my+=(ty-my)*.04;
+      device.queue.writeBuffer(ubuf,0,new Float32Array([(now-t0)/1000,mx,my,0,w,h,0,0]));
+      const enc=device.createCommandEncoder();
+      const pass=enc.beginRenderPass({colorAttachments:[{view:ctx.getCurrentTexture().createView(),
+        loadOp:'clear',storeOp:'store',clearValue:{r:0,g:0,b:0,a:1}}]});
+      pass.setPipeline(pipeline); pass.setBindGroup(0,bind); pass.draw(3); pass.end();
+      device.queue.submit([enc.finish()]);
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+    return true;
+  }
+  let ok=false;
+  try{ ok=await webgpu(); }catch(e){ ok=false; }
+  if(!ok){ tag.textContent='WebGL2 (OpenGL ES 3.0)';
+    const gl=canvas.getContext('webgl2');
+    if(gl){
+      const vs=`#version 300 es
+        layout(location=0) in vec2 p; void main(){gl_Position=vec4(p,0.,1.);}`;
+      const fs=`#version 300 es
+        precision highp float; out vec4 o; uniform float t; uniform vec2 m,res;
+        float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+        float noise(vec2 p){vec2 i=floor(p),f=fract(p),s=f*f*(3.-2.*f);
+          return mix(mix(hash(i),hash(i+vec2(1,0)),s.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),s.x),s.y);}
+        float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*noise(p);p=p*2.03+vec2(17.3,9.1);a*=.5;}return v;}
+        void main(){vec2 uv=gl_FragCoord.xy/res; float asp=res.x/res.y;
+          vec2 p=(uv-.5)*vec2(asp,1.); vec2 mm=(m-.5)*vec2(asp,1.); float tt=t*.05;
+          vec2 q=vec2(fbm(p*1.6+tt),fbm(p*1.6+vec2(5.2,1.3)-tt));
+          vec2 r=vec2(fbm(p*1.6+2.2*q+vec2(1.7,9.2)+.18*tt),fbm(p*1.6+2.2*q+vec2(8.3,2.8)-.14*tt));
+          float f=fbm(p*1.6+2.4*r);
+          vec3 col=mix(vec3(.008,.014,.035),vec3(.02,.10,.22),clamp(f*1.7,0.,1.));
+          col=mix(col,vec3(.10,.28,.62),clamp(length(q)*.85,0.,1.)*.55);
+          col=mix(col,vec3(.85,.38,.10),clamp(length(r)*.7,0.,1.)*.28);
+          col+=vec3(.15,.45,.85)*exp(-length(p-mm)*2.6)*.35;
+          o=vec4(col,1.);}`;
+      function sh(ty,src){const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);return s;}
+      const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));
+      gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+      const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
+      gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+      const U=n=>gl.getUniformLocation(pr,n),t0=performance.now();
+      (function frame(now){const dpr=Math.min(devicePixelRatio||1,1.75);
+        canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;
+        gl.viewport(0,0,canvas.width,canvas.height);
+        mx+=(tx-mx)*.04;my+=(ty-my)*.04;
+        gl.uniform1f(U('t'),(now-t0)/1000);gl.uniform2f(U('m'),mx,my);
+        gl.uniform2f(U('res'),canvas.width,canvas.height);
+        gl.drawArrays(gl.TRIANGLES,0,3);requestAnimationFrame(frame);})(t0);
+    }
+  }
+})();
+</script>
+<script>
+window.__initSim=function(){ if(window.__simStarted) return; window.__simStarted=true;
     /* ── Functional Safety Cluster Simulator (OpenGL ES 3.0 / WebGL2) ── */
     (function () {
       const canvas = document.getElementById('cluster-canvas');
@@ -1341,6 +1391,8 @@
       requestAnimationFrame(draw);
     })();
 
-  </script>
+
+};
+</script>
 </body>
 </html>
