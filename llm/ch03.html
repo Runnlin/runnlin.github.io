@@ -222,6 +222,7 @@ footer{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 clamp
       <div class="sent" id="multi-sent"></div>
       <div id="multi-bars"></div>
       <p class="hint" style="margin-top:12px" id="multi-note"></p>
+      <p class="hint" style="margin-top:10px"><strong style="color:var(--amber)">两个“它”的 id 相同，怎么区分？</strong>id 相同意味着查表拿到的初始词向量相同，但有两处不同：① 位置向量不同（2.8 节的座位号），相加后输入向量已经不一样；② 每一层注意力融合的上下文不同，向量越往后分化越大。id 是“词的种类”，位置上的向量才是“这一次出现的它”——像同一型号的电阻装在电路不同节点，阻值相同，节点电压完全不同。</p>
     </div>
         <div class="analogy"><b>嵌入式类比：</b>这像 CAN 总线上的报文过滤——每个节点收到所有报文，但只按 ID 相关性决定处理哪几帧、忽略哪几帧。区别是注意力的“过滤器”是软的：不是收/不收二选一，而是每帧给一个 0 到 1 的权重。</div>
   </section>
@@ -444,7 +445,7 @@ MULTI.forEach((w,i)=>{
     bars(document.getElementById('multi-bars'),multiW[i],MULTI);
     document.getElementById('multi-note').textContent=i===4
       ?'第一个“它”（位置4）权重最高的是“猫”——它指猫。注意它看不到后面的“狗”（因果掩码）。'
-      :'第二个“它”（位置12）权重最高的是“狗”——同是“它”这个词，位置不同、上下文不同，算出的权重完全不同。';
+      :'第二个“它”（位置12）权重最高的是“狗”——同是“它”这个词、同一个 id，位置不同、上下文不同，算出的权重完全不同。';
   });
   multiBox.appendChild(d);
 });
