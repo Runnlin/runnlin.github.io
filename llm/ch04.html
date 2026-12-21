@@ -219,7 +219,7 @@ canvas.plot{width:100%;height:240px;background:#0b101c;border:1px solid var(--li
       </div>
       <p class="near-list" id="arch-note">点任意一块看说明。</p>
     </div>
-    <p>书里实现的是 GPT-2 规模的配置（约 1.24 亿参数）。现代大模型结构大同小异，主要是把层数、维度、词表放大几十上百倍，再换几个零件的变体（如 RMSNorm、RoPE、SwiGLU），骨架没变。</p>
+    <p>书里实现的是 GPT-2 规模的配置（约 1.23 亿参数）。现代大模型结构大同小异，主要是把层数、维度、词表放大几十上百倍，再换几个零件的变体（如 RMSNorm、RoPE、SwiGLU），骨架没变。</p>
   </section>
 
   <section id="s42">
@@ -249,7 +249,7 @@ canvas.plot{width:100%;height:240px;background:#0b101c;border:1px solid var(--li
         <label>输入 x <input type="range" id="gelu-x" min="-3" max="3" step="0.05" value="-1"><span id="gelu-x-v" class="mono">-1.00</span></label>
         <span class="hint" id="gelu-note"></span>
       </div>
-      <p class="hint">蓝线 GELU，灰线是老式 ReLU（负数直接清零、拐点生硬）。GELU 的平滑过渡让梯度更顺，训练更稳——这是它取代 ReLU 的原因。</p>
+      <p class="hint">输入 x 只是探针，用来观察函数形状，不是模型参数。蓝线 GELU，灰线是老式 ReLU（负数直接清零、拐点生硬）。GELU 的平滑过渡让梯度更顺，训练更稳——这是它取代 ReLU 的原因。</p>
     </div>
   </section>
 
@@ -296,10 +296,10 @@ canvas.plot{width:100%;height:240px;background:#0b101c;border:1px solid var(--li
         <label>向量维度 d <span class="mono" id="cfg-d-v">768</span><input type="range" id="cfg-d" min="256" max="4096" step="256" value="768"></label>
         <label>层数 <span class="mono" id="cfg-l-v">12</span><input type="range" id="cfg-l" min="4" max="48" step="2" value="12"></label>
         <label>注意力头数 <span class="mono" id="cfg-h-v">12</span><input type="range" id="cfg-h" min="4" max="32" step="4" value="12"></label>
-        <label>词表大小 <span class="mono" id="cfg-v-v">50257</span><input type="range" id="cfg-v" min="10000" max="150000" step="10000" value="50000"></label>
+        <label>词表大小 <span class="mono" id="cfg-v-v">50000</span><input type="range" id="cfg-v" min="10000" max="150000" step="10000" value="50000"></label>
       </div>
       <p class="near-list" id="cfg-note"></p>
-      <p class="hint">估算公式：嵌入表 词表×d；每层注意力约 4d²（Q/K/V/输出四个矩阵）；每层 FFN 约 8d²（扩 4 倍再压回）。头数不改变参数总量，只是把 d 切成几份并行。书里配置约 1.24 亿参数；把维度拉到 3584、层数 28，就是 7B 量级的体型了。</p>
+      <p class="hint">估算公式：嵌入表 词表×d；每层注意力约 4d²（Q/K/V/输出四个矩阵）；每层 FFN 约 8d²（扩 4 倍再压回）。头数不改变参数总量，只是把 d 切成几份并行。书里配置约 1.23 亿参数（本估算未计位置嵌入、偏置和归一化参数，上下文长度主要影响位置表大小）。把维度拉到 3584、层数 28，按本页简化公式约 4.5B；真实 7B 模型还靠更大的词表、更宽的 FFN 中间维等补足参数，不能只看层数和维度。</p>
     </div>
   </section>
 
@@ -324,7 +324,7 @@ canvas.plot{width:100%;height:240px;background:#0b101c;border:1px solid var(--li
   <section id="summary">
     <div class="sec-head"><span class="sec-num">总结</span><h2>本章回顾</h2></div>
     <ul>
-      <li><strong>架构</strong>：嵌入 → N 块 Transformer → 归一化 → 词表分数，骨架几十年没大变，变的只是规模和零件变体。</li>
+      <li><strong>架构</strong>：嵌入 → N 块 Transformer → 归一化 → 词表分数，骨架自 2017 年 Transformer 以来基本没大变，变的只是规模和零件变体。</li>
       <li><strong>LayerNorm</strong>：每层前把向量数值拉回稳定范围，缩放平移可学习。</li>
       <li><strong>GELU</strong>：平滑的非线性弯曲，没有它深层网络退化成一层。</li>
       <li><strong>残差连接</strong>：输出 = 输入 + 增量，梯度有直达通道，深网才训得动。</li>
@@ -415,7 +415,7 @@ document.getElementById('ln-run').addEventListener('click',()=>{
   const sd=Math.sqrt(lnVec.reduce((a,b)=>a+(b-mean)**2,0)/lnVec.length);
   const norm=lnVec.map(v=>(v-mean)/sd);
   renderVec(document.getElementById('ln-after'),norm);
-  document.getElementById('ln-note').textContent='归一化后：均值 0、标准差 1。相对大小关系保留，整体尺度统一。之后再乘可学习缩放 γ、加平移 β（示意省略）。';
+  document.getElementById('ln-note').textContent='归一化后：均值 0、标准差 1。蓝柱为正、橙柱为负，柱高是绝对值。相对大小关系保留，整体尺度统一。之后再乘可学习缩放 γ、加平移 β（示意省略）。';
 });
 document.getElementById('ln-reset').addEventListener('click',()=>{lnSeed+=13;newLnVec();});
 newLnVec();
@@ -451,8 +451,8 @@ function renderRes(withRes){
   for(let i=0;i<layers;i++)vals.push(withRes?Math.max(0.55,1-i*0.008):Math.pow(0.88,i));
   renderVec(document.getElementById('res-vec'),vals);
   document.getElementById('res-note').textContent=withRes
-    ?'有残差：梯度有直达通道，穿过 30 层后信号仍保留大半，前面的层学得动。'
-    :'无残差：每层衰减约 12%，30 层后只剩约 2%——前面的层几乎收不到学习信号。';
+    ?'有残差（示意）：梯度有直达通道，穿过 30 层后信号仍保留大半，前面的层学得动。衰减曲线是示意假设，不是某个真实模型的参数。'
+    :'无残差（示意）：假设每层衰减约 12%，30 层后只剩约 2%——前面的层几乎收不到学习信号。这个 12% 是示意假设，不是真实模型参数。';
   document.getElementById('res-off').classList.toggle('ghost',withRes);
   document.getElementById('res-on').classList.toggle('ghost',!withRes);
 }
@@ -488,7 +488,7 @@ function renderCfg(){
   document.getElementById('cfg-v-v').textContent=v;
   const emb=v*d,perLayer=12*d*d,total=emb+l*perLayer;
   const fmt=n=>n>=1e9?(n/1e9).toFixed(2)+' B':(n/1e6).toFixed(0)+' M';
-  document.getElementById('cfg-note').innerHTML='总参数约 <b>'+fmt(total)+'</b>：嵌入表 '+fmt(emb)+'，每层 '+fmt(perLayer)+'（注意力 '+fmt(4*d*d)+' + FFN '+fmt(8*d*d)+'），共 '+l+' 层。每个头分到 '+(d/h)+' 维。';
+  document.getElementById('cfg-note').innerHTML='总参数约 <b>'+fmt(total)+'</b>：嵌入表 '+fmt(emb)+'，每层 '+fmt(perLayer)+'（注意力 '+fmt(4*d*d)+' + FFN '+fmt(8*d*d)+'），共 '+l+' 层。'+(d%h===0?'每个头分到 '+(d/h)+' 维。':'⚠ d 不能被头数整除，真实模型不会这样配（每头维度必须是整数）。');
 }
 ['cfg-d','cfg-l','cfg-h','cfg-v'].forEach(id=>document.getElementById(id).addEventListener('input',renderCfg));
 renderCfg();

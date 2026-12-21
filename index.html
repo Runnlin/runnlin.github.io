@@ -1215,7 +1215,11 @@
 })();
 </script>
 <script>
-window.__initSim=function(){ if(window.__simStarted) return; window.__simStarted=true;
+window.__initSim=function(){
+    const __canvas=document.getElementById('cluster-canvas'); if(!__canvas) return;
+    if(window.__simCanvas===__canvas){ if(window.__resumeSim) window.__resumeSim(); return; }
+    window.__simCanvas=__canvas;
+    const __gen=(window.__simGen=(window.__simGen||0)+1);
     /* ── Functional Safety Cluster Simulator (OpenGL ES 3.0 / WebGL2) ── */
     (function () {
       const canvas = document.getElementById('cluster-canvas');
@@ -1366,8 +1370,11 @@ window.__initSim=function(){ if(window.__simStarted) return; window.__simStarted
 
       const frameEl = document.getElementById('sim-frame'), crcEl = document.getElementById('sim-crc');
       const t0 = performance.now();
+      let rafId=null;
+      const schedule=()=>{ if(rafId===null) rafId=requestAnimationFrame(ts=>{ rafId=null; draw(ts); }); };
+      window.__resumeSim=()=>{ if(__gen===window.__simGen && !window.__simPaused) schedule(); };
       function draw(now){
-        if(window.__simPaused){ requestAnimationFrame(draw); return; }
+        if(__gen!==window.__simGen || window.__simPaused) return;
         state.frame++;
         gl.viewport(0,0,canvas.width,canvas.height);
         gl.uniform1f(U('uTime'), (now-t0)/1000);
@@ -1388,9 +1395,9 @@ window.__initSim=function(){ if(window.__simStarted) return; window.__simStarted
           statusEl.textContent = ok ? '● DISPLAY INTEGRITY OK' : '● CRC MISMATCH — DTC B2000 显示完整性故障';
           statusEl.className = ok ? 'ok' : 'bad';
         }
-        requestAnimationFrame(draw);
+        schedule();
       }
-      requestAnimationFrame(draw);
+      schedule();
     })();
 
 
