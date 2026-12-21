@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第4章 从零实现 GPT · 大模型陪读 — Runnlin</title>
+<meta name="description" content="用图文和交互动画理解 LayerNorm、GELU、残差连接、Transformer 块与文本生成：把零件拼成完整的 GPT。">
+<style>
+:root{--bg:#070a11;--panel:rgba(15,20,32,.78);--panel2:rgba(20,27,43,.9);--line:rgba(148,163,184,.18);--text:#e8edf5;--sec:#a9b4c6;--muted:#718096;--orange:#e0784a;--amber:#e8a045;--blue:#5b9bd5;--green:#56b87b;--violet:#9b8cf2;--mono:"SF Mono","JetBrains Mono",Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.75;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(900px 520px at 12% -5%,rgba(91,155,213,.16),transparent 60%),radial-gradient(800px 500px at 92% 8%,rgba(224,120,74,.13),transparent 60%),radial-gradient(700px 700px at 50% 110%,rgba(155,140,242,.10),transparent 60%);pointer-events:none;z-index:0}
+a{color:var(--amber);text-decoration:none}a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(18px,4vw,44px);background:rgba(7,10,17,.78);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.topbar .brand{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--sec)}
+.topbar nav{display:flex;gap:18px;font-size:13.5px}.topbar nav a{color:var(--sec)}.topbar nav a:hover{color:#fff;text-decoration:none}
+.progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--violet),var(--orange));width:0;z-index:60}
+main{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 clamp(18px,4vw,40px) 90px}
+.hero{padding:72px 0 30px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.3em;color:var(--orange);margin-bottom:16px}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.15;font-weight:800;letter-spacing:-.01em}
+h1 .grad{background:linear-gradient(92deg,#7db8ec,#b3a6f5 55%,#eda06a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{margin-top:20px;font-size:17px;color:var(--sec);max-width:680px}
+.lede strong{color:var(--text)}
+.pipe{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:38px 0 8px}
+.pipe .node{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13.5px;animation:pulse 3.6s ease-in-out infinite}
+.pipe .node b{display:block;font-size:15px}
+.pipe .node span{color:var(--muted);font-size:12px;font-family:var(--mono)}
+.pipe .arr{color:var(--orange);font-family:var(--mono);animation:nudge 1.8s ease-in-out infinite}
+.pipe .node:nth-child(3){animation-delay:.45s}.pipe .node:nth-child(5){animation-delay:.9s}.pipe .node:nth-child(7){animation-delay:1.35s}.pipe .node:nth-child(9){animation-delay:1.8s}
+@keyframes pulse{0%,100%{border-color:var(--line);transform:translateY(0)}50%{border-color:rgba(232,160,69,.65);transform:translateY(-3px)}}
+@keyframes nudge{0%,100%{transform:translateX(0);opacity:.55}50%{transform:translateX(3px);opacity:1}}
+section{margin-top:64px;scroll-margin-top:84px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:14px}
+.sec-num{font-family:var(--mono);font-size:13px;color:var(--orange);border:1px solid rgba(224,120,74,.45);border-radius:999px;padding:2px 11px;white-space:nowrap}
+h2{font-size:clamp(23px,3.6vw,30px);font-weight:750}
+p{color:var(--sec);margin:12px 0;font-size:16px}
+p strong,li strong{color:var(--text);font-weight:650}
+ul{color:var(--sec);margin:10px 0 10px 22px;font-size:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px clamp(16px,3vw,28px);margin:22px 0;backdrop-filter:blur(10px)}
+.card h3{font-size:16px;margin-bottom:12px}
+.card .hint{font-size:13px;color:var(--muted)}
+.term{color:#f0c48c;border-bottom:1px dashed rgba(232,160,69,.75);cursor:help;position:relative;white-space:nowrap}
+.term::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);width:max-content;max-width:min(300px,78vw);white-space:normal;background:#131b2c;border:1px solid rgba(232,160,69,.4);border-radius:12px;padding:10px 13px;font-size:13px;line-height:1.6;color:#e8edf5;box-shadow:0 16px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:all .18s ease;z-index:40;font-weight:400}
+.term:hover::after,.term:focus::after,.term.show::after{opacity:1;transform:translate(-50%,0)}
+.analogy{border-left:3px solid var(--amber);background:rgba(232,160,69,.07);border-radius:0 12px 12px 0;padding:13px 18px;margin:18px 0;color:var(--sec);font-size:15px}
+.analogy b{color:var(--amber)}
+input[type=text]{width:100%;background:#0b101c;border:1px solid var(--line);border-radius:12px;color:var(--text);font:inherit;font-size:16px;padding:13px 16px;outline:none}
+input[type=text]:focus{border-color:var(--amber)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;min-height:44px}
+.chip{font-family:var(--mono);font-size:14px;background:rgba(91,155,213,.14);border:1px solid rgba(91,155,213,.45);border-radius:10px;padding:7px 12px;animation:pop .35s cubic-bezier(.22,1,.36,1) both}
+.chip small{display:block;color:var(--muted);font-size:11px;text-align:center}
+.chip.special{background:rgba(155,140,242,.15);border-color:rgba(155,140,242,.55)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.92)}to{opacity:1;transform:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;background:rgba(224,120,74,.14);border:1px solid rgba(224,120,74,.55);color:#f3c3ab;font:inherit;font-size:14px;border-radius:999px;padding:9px 20px;cursor:pointer;transition:all .18s}
+.btn:hover{background:rgba(224,120,74,.26);transform:translateY(-1px)}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+.btn.ghost{background:none;border-color:var(--line);color:var(--sec)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.controls label{font-size:13.5px;color:var(--sec);display:flex;align-items:center;gap:8px}
+input[type=range]{accent-color:var(--orange);width:130px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:14px 0}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;color:var(--sec)}
+th{color:var(--text);font-weight:650}
+td.mono,th.mono{font-family:var(--mono)}
+.scatter{position:relative;height:260px;overflow:visible;background:radial-gradient(circle at 30% 35%,rgba(86,184,123,.08),transparent 45%),radial-gradient(circle at 74% 68%,rgba(91,155,213,.09),transparent 45%),#0b101c;border:1px solid var(--line);border-radius:14px}
+.dot{position:absolute;transform:translate(-50%,-50%);font-size:13px;background:rgba(20,27,43,.92);border:1px solid var(--line);border-radius:999px;padding:3px 11px;cursor:default;transition:all .2s}
+.dot:hover{border-color:var(--amber);transform:translate(-50%,-50%) scale(1.12);z-index:2}
+.dot.g1{color:#9fe0b8}.dot.g2{color:#a8cdf0}.dot.g3{color:#f3c3ab}
+.bpe-row{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.bpe-tok{font-family:var(--mono);font-size:15px;background:#0b101c;border:1px solid var(--line);border-radius:9px;padding:7px 11px;transition:all .3s}
+.bpe-tok.merging{border-color:var(--amber);background:rgba(232,160,69,.18);transform:translateY(-3px)}
+.bpe-tok.merged{border-color:rgba(86,184,123,.6);background:rgba(86,184,123,.13)}
+.seq{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.seq .t{font-family:var(--mono);font-size:14px;border:1px solid var(--line);border-radius:9px;padding:7px 10px;color:var(--muted);transition:all .3s;background:#0b101c}
+.seq .t.in{color:#cfe5fa;border-color:rgba(91,155,213,.7);background:rgba(91,155,213,.16)}
+.seq .t.tg{color:#ffe1c2;border-color:rgba(232,160,69,.85);background:rgba(232,160,69,.18)}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--sec)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.matrix{display:grid;gap:5px;margin:16px 0;overflow-x:auto;padding-bottom:6px}
+.mrow{display:grid;grid-template-columns:92px repeat(8,44px);gap:5px;align-items:center;min-width:480px}
+.mrow .lab{font-family:var(--mono);font-size:12.5px;white-space:nowrap;color:var(--sec);cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:6px 8px;text-align:center;background:#0b101c;transition:all .2s}
+.mrow .lab:hover{border-color:var(--amber);color:#fff}
+.mrow.sel .lab{border-color:var(--amber);color:#ffd9a8;background:rgba(232,160,69,.14)}
+.cell{height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.85);transition:all .3s;opacity:.45}
+.mrow.sel .cell{opacity:1;transform:scale(1.06)}
+.vec{display:flex;gap:5px;align-items:flex-end;height:92px;margin-top:14px}
+.vec .bar{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--blue),rgba(91,155,213,.35));transition:height .5s cubic-bezier(.22,1,.36,1);position:relative;min-height:4px}
+.vec .bar.pos{background:linear-gradient(180deg,var(--violet),rgba(155,140,242,.35))}
+.vec .bar.sum{background:linear-gradient(180deg,var(--orange),rgba(224,120,74,.35))}
+.quiz .q{margin:20px 0}
+.quiz .opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.quiz .opt{text-align:left;background:#0b101c;border:1px solid var(--line);color:var(--sec);font:inherit;font-size:15px;border-radius:12px;padding:11px 16px;cursor:pointer;transition:all .18s}
+.quiz .opt:hover{border-color:var(--amber);color:var(--text)}
+.quiz .opt.right{border-color:var(--green);background:rgba(86,184,123,.13);color:#c9efd6}
+.quiz .opt.wrong{border-color:#e05a4a;background:rgba(224,90,74,.12);color:#f6c9c2}
+.quiz .why{display:none;font-size:14px;color:var(--muted);margin-top:8px}
+.quiz .why.show{display:block}
+.next{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:70px;border-top:1px solid var(--line);padding-top:28px}
+footer{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 clamp(18px,4vw,40px) 50px;color:var(--muted);font-size:13px;line-height:1.8}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.toc a{font-size:13px;color:var(--sec);border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:rgba(15,20,32,.6)}
+.toc a:hover{color:#fff;border-color:var(--amber);text-decoration:none}
+
+.scatter{cursor:crosshair}
+.radius-circle{position:absolute;border:1.5px dashed rgba(232,160,69,.85);background:rgba(232,160,69,.07);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;transition:width .15s,height .15s;z-index:1}
+.dot{z-index:2}
+.dot.near{border-color:var(--amber);background:rgba(232,160,69,.22);color:#ffe1c2;transform:translate(-50%,-50%) scale(1.14);box-shadow:0 0 0 4px rgba(232,160,69,.14)}
+.dot.far{opacity:.32}
+.near-list{font-size:14px;color:var(--sec);min-height:26px;margin-top:12px}
+.near-list b{color:#ffd9a8}
+.lanes{display:grid;gap:8px;margin:16px 0;overflow-x:auto;padding-bottom:6px}
+.lane{display:grid;grid-auto-flow:column;grid-auto-columns:52px;gap:6px;align-items:center;min-width:560px}
+.lane .lane-lab{grid-column:1/3;font-size:13px;color:var(--sec);font-family:var(--mono)}
+.lane .slot{height:44px;border:1px dashed rgba(148,163,184,.22);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:15px;color:var(--muted);background:rgba(11,16,28,.5);transition:all .35s;position:relative}
+.lane .slot.in{color:#cfe5fa;border:1px solid rgba(91,155,213,.75);background:rgba(91,155,213,.17)}
+.lane .slot.tg{color:#ffe1c2;border:1px solid rgba(232,160,69,.85);background:rgba(232,160,69,.18)}
+.lane .slot.both{color:#fff;border:1px solid rgba(155,140,242,.9);background:linear-gradient(135deg,rgba(91,155,213,.35) 0 50%,rgba(232,160,69,.35) 50% 100%)}
+.lane .slot small{position:absolute;bottom:2px;right:5px;font-size:9px;color:rgba(255,255,255,.65)}
+.sim-row{display:grid;grid-template-columns:110px 1fr 52px;gap:12px;align-items:center;font-size:14px;color:var(--sec);margin:9px 0}
+.sim-track{height:10px;background:#0b101c;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.sim-fill{height:100%;width:0;border-radius:999px;transition:width .6s cubic-bezier(.22,1,.36,1)}
+.seats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.seat{background:#0b101c;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center;transition:all .35s}
+.seat .seat-no{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:var(--muted)}
+.seat .seat-tok{font-size:30px;font-weight:800;margin:6px 0 2px}
+.seat .seat-role{font-size:13px;color:var(--amber);min-height:22px}
+.seat.hl{border-color:rgba(232,160,69,.75);box-shadow:0 0 0 4px rgba(232,160,69,.10)}
+.mini-vec{display:flex;gap:3px;align-items:flex-end;height:38px;margin-top:8px}
+.mini-vec i{flex:1;border-radius:3px 3px 0 0;min-height:3px;transition:height .45s}
+.eq{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.9}
+.eq b{color:var(--text)}
+@media(max-width:640px){.seats{grid-template-columns:1fr}}
+@media(max-width:640px){.pipe .arr{display:none}.mrow{grid-template-columns:78px repeat(8,40px)}}
+
+.heat{display:grid;gap:4px;margin:16px 0;overflow-x:auto;padding-bottom:6px}
+.hrow{display:grid;grid-auto-flow:column;grid-auto-columns:56px;gap:4px;align-items:center;min-width:520px}
+.hrow .hlab{font-family:var(--mono);font-size:13px;color:var(--sec);text-align:right;padding-right:8px;cursor:pointer}
+.hrow .hlab:hover{color:#fff}
+.hcell{height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11.5px;color:rgba(255,255,255,.9);transition:all .3s}
+.hcell.masked{background:rgba(148,163,184,.07)!important;color:var(--muted)}
+.hrow.sel .hcell{outline:1px solid rgba(232,160,69,.7)}
+.formula{font-family:var(--mono);background:#0b101c;border:1px solid var(--line);border-radius:14px;padding:18px 22px;font-size:15.5px;text-align:center;margin:18px 0;color:var(--text);overflow-x:auto;white-space:nowrap}
+.formula .hl{color:var(--amber)}
+.sent{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.sent .w{font-size:17px;border:1px solid var(--line);border-radius:11px;padding:8px 14px;background:#0b101c;cursor:pointer;transition:all .25s}
+.sent .w:hover{border-color:var(--amber)}
+.sent .w.sel{border-color:var(--amber);background:rgba(232,160,69,.16);color:#ffe1c2}
+.sent .w.att{border-color:rgba(91,155,213,.8);background:rgba(91,155,213,.18)}
+.qkv{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.qkv .box{background:#0b101c;border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.qkv .box .big{font-family:var(--mono);font-size:30px;font-weight:800}
+.qkv .box p{font-size:14px;margin:6px 0 0}
+@media(max-width:640px){.qkv{grid-template-columns:1fr}}
+
+.arch{display:flex;flex-direction:column;align-items:center;gap:0;margin:20px 0}
+.arch .blk{width:min(460px,92%);text-align:center;border:1px solid var(--line);background:var(--panel2);border-radius:14px;padding:13px 16px;cursor:pointer;transition:all .2s}
+.arch .blk:hover,.arch .blk.sel{border-color:var(--amber);transform:translateY(-2px)}
+.arch .blk b{display:block;font-size:16px}.arch .blk span{font-size:12.5px;color:var(--muted);font-family:var(--mono)}
+.arch .down{color:var(--orange);font-family:var(--mono);padding:3px 0}
+.arch .repeat{border:1.5px dashed rgba(155,140,242,.55);border-radius:18px;padding:14px;width:min(500px,96%);display:flex;flex-direction:column;align-items:center}
+.arch .repeat .tag{font-family:var(--mono);font-size:11.5px;color:var(--violet);letter-spacing:.14em;margin-bottom:8px}
+canvas.plot{width:100%;height:240px;background:#0b101c;border:1px solid var(--line);border-radius:14px}
+.cfg{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin:16px 0}
+.cfg label{font-size:14px;color:var(--sec);display:flex;flex-direction:column;gap:6px}
+.cfg input[type=range]{width:100%}
+@media(max-width:640px){.cfg{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <span class="brand">RUNNLIN · LLM 陪读</span>
+  <nav><a href="../">主页</a><a href="./">章节目录</a><a href="https://github.com/MLNLP-World/LLMs-from-scratch-CN" target="_blank" rel="noopener">原仓库</a></nav>
+</header>
+<main>
+  <div class="hero">
+    <p class="kicker">BUILD A LARGE LANGUAGE MODEL (FROM SCRATCH) · CHAPTER 4</p>
+    <h1>第4章 从零实现 GPT<br><span class="grad">把零件拼成整机</span></h1>
+    <p class="lede">前两章备好了零件：向量（第2章）和注意力（第3章）。这一章补上三个小零件——<strong>归一化、激活函数、残差连接</strong>——然后把它们拼成 Transformer 块，堆叠成完整的 GPT，最后让它开口生成文本。</p>
+    <div class="pipe" aria-label="本章流水线">
+      <div class="node"><b>词+位置向量</b><span>embedding</span></div><span class="arr">→</span>
+      <div class="node"><b>Transformer 块 ×N</b><span>attention + FFN</span></div><span class="arr">→</span>
+      <div class="node"><b>归一化</b><span>final norm</span></div><span class="arr">→</span>
+      <div class="node"><b>输出分数</b><span>logits</span></div><span class="arr">→</span>
+      <div class="node"><b>采样下一个词</b><span>generate</span></div>
+    </div>
+    <nav class="toc">
+      <a href="#s41">4.1 整体架构</a><a href="#s42">4.2 LayerNorm</a><a href="#s43">4.3 GELU</a><a href="#s44">4.4 残差连接</a><a href="#s45">4.5 Transformer 块</a><a href="#s46">4.6 GPT 配置</a><a href="#s47">4.7 文本生成</a><a href="#quiz">小测验</a>
+    </nav>
+    <p class="hint" style="color:var(--muted);font-size:13px;margin-top:18px">带虚线下划线的词是专有名词，鼠标悬停（手机上点一下）看人话解释。</p>
+  </div>
+
+  <section id="s41">
+    <div class="sec-head"><span class="sec-num">4.1</span><h2>整体架构：一张图看懂 GPT</h2></div>
+    <p>GPT 的结构其实很规整：输入向量进入一摞完全相同的 Transformer 块，每块做两件事——注意力（词与词交流）加前馈网络（每个词独立加工）——最后把向量映射回词表分数，预测下一个词。点图里的每一块看它干什么：</p>
+    <div class="card">
+      <div class="arch" id="arch">
+        <div class="blk" data-note="输入：token 查表得到的词向量 + 位置向量（第2章）。"><b>词向量 + 位置向量</b><span>token + positional embedding</span></div>
+        <div class="down">↓</div>
+        <div class="repeat"><span class="tag">TRANSFORMER BLOCK × N 层</span>
+          <div class="blk" data-note="归一化：把向量数值拉回稳定范围，防止越算越大或越小（4.2 节）。"><b>LayerNorm</b><span>normalize</span></div>
+          <div class="down">↓</div>
+          <div class="blk" data-note="多头因果注意力：每个词从前面的词收集信息（第3章）。"><b>多头注意力</b><span>multi-head attention</span></div>
+          <div class="down">↓</div>
+          <div class="blk" data-note="残差连接：把这一小层的输入直接加到输出上，保底不丢信息（4.4 节）。"><b>+ 残差</b><span>residual</span></div>
+          <div class="down">↓</div>
+          <div class="blk" data-note="归一化：再稳一次数值。"><b>LayerNorm</b><span>normalize</span></div>
+          <div class="down">↓</div>
+          <div class="blk" data-note="前馈网络：每个词独立过两层全连接，先扩维再压回，负责加工和存储知识（4.5 节）。"><b>前馈网络 FFN</b><span>feed-forward + GELU</span></div>
+          <div class="down">↓</div>
+          <div class="blk" data-note="残差连接：同样保底。"><b>+ 残差</b><span>residual</span></div>
+        </div>
+        <div class="down">↓</div>
+        <div class="blk" data-note="最后归一化一次，让输出数值稳定。"><b>LayerNorm</b><span>final norm</span></div>
+        <div class="down">↓</div>
+        <div class="blk" data-note="输出层：把向量映射成词表大小的分数（logits），每个词一个分，最高分就是最可能的下一个词。"><b>输出层 → 词表分数</b><span>logits</span></div>
+      </div>
+      <p class="near-list" id="arch-note">点任意一块看说明。</p>
+    </div>
+    <p>书里实现的是 GPT-2 规模的配置（约 1.24 亿参数）。现代大模型结构大同小异，主要是把层数、维度、词表放大几十上百倍，再换几个零件的变体（如 RMSNorm、RoPE、SwiGLU），骨架没变。</p>
+  </section>
+
+  <section id="s42">
+    <div class="sec-head"><span class="sec-num">4.2</span><h2>LayerNorm：给向量做“数值体检”</h2></div>
+    <p>向量在几十层里反复运算，数值容易越滚越大或缩到接近 0，训练就会不稳定。<span class="term" tabindex="0" data-tip="LayerNorm（层归一化）：把一个向量减去均值、除以标准差，拉回均值0、方差1，再乘可学习的缩放 γ、加平移 β。">LayerNorm</span> 在每个子层前把向量“体检”一遍：先减均值、除以<span class="term" tabindex="0" data-tip="标准差：衡量一组数字离均值有多分散。方差是它的平方。">标准差</span>，让它均值为 0、分散程度为 1；再乘一个可学习的缩放、加一个可学习的平移，让模型保留表达自由。</p>
+    <div class="card">
+      <h3>动手试：看一个向量被归一化</h3>
+      <div class="vec" id="ln-before"></div>
+      <p class="hint" id="ln-stats" style="margin-top:10px"></p>
+      <div class="controls">
+        <button class="btn" id="ln-run">执行 LayerNorm</button>
+        <button class="btn ghost" id="ln-reset">换一个向量</button>
+      </div>
+      <div class="vec" id="ln-after"></div>
+      <p class="hint" style="margin-top:10px" id="ln-note">上方是原始向量（数值大小参差），点按钮看归一化后的样子。</p>
+    </div>
+    <div class="analogy"><b>嵌入式类比：</b>这像传感器数据进算法前的标定归一化——先把量程拉到统一刻度，后面的计算才不会因为某个通道数值过大而失真。区别是这里的缩放和平移是训练学出来的，不是人工标定的。</div>
+  </section>
+
+  <section id="s43">
+    <div class="sec-head"><span class="sec-num">4.3</span><h2>GELU：给网络加一点“弯曲”</h2></div>
+    <p>如果每层都只是矩阵乘法，叠多少层等价于一层——线性变换的复合还是线性的，表达不了复杂关系。所以中间要插入<span class="term" tabindex="0" data-tip="激活函数：对每个数值单独做的非线性变换。没有它，深层网络退化成一层，学不了复杂规律。">激活函数</span>制造弯曲。GPT 用的是 <span class="term" tabindex="0" data-tip="GELU：平滑版的 ReLU。负数不直接清零，而是按概率平滑压小；正数近似原样通过。">GELU</span>：正数近似原样通过，负数平滑地压向 0，中间过渡柔和。</p>
+    <div class="card">
+      <h3>动手试：拖动输入，看 GELU 怎么变换</h3>
+      <canvas class="plot" id="gelu-plot" width="860" height="240"></canvas>
+      <div class="controls">
+        <label>输入 x <input type="range" id="gelu-x" min="-3" max="3" step="0.05" value="-1"><span id="gelu-x-v" class="mono">-1.00</span></label>
+        <span class="hint" id="gelu-note"></span>
+      </div>
+      <p class="hint">蓝线 GELU，灰线是老式 ReLU（负数直接清零、拐点生硬）。GELU 的平滑过渡让梯度更顺，训练更稳——这是它取代 ReLU 的原因。</p>
+    </div>
+  </section>
+
+  <section id="s44">
+    <div class="sec-head"><span class="sec-num">4.4</span><h2>残差连接：给梯度修一条高速公路</h2></div>
+    <p>层数一深，训练信号（<span class="term" tabindex="0" data-tip="梯度：损失对每个参数的敏感度，告诉参数往哪改、改多少。反向传播时逐层往回传。">梯度</span>）要穿过几十层才能传回前面，每穿一层就衰减一点，传到前面几乎为 0——前面的层学不动，这叫<span class="term" tabindex="0" data-tip="梯度消失：梯度逐层衰减到接近 0，深层网络前面的层几乎收不到学习信号。">梯度消失</span>。</p>
+    <p><span class="term" tabindex="0" data-tip="残差连接（shortcut）：输出 = 输入 + 子层变换。梯度可以绕过子层直接回传，信号不再逐层衰减。">残差连接</span>的解法简单粗暴：每个子层的输出 = 输入 + 子层算出的增量。梯度回传时有一条直达通道，不必穿过子层。再深的网络也能训。</p>
+    <div class="card">
+      <h3>动手试：信号穿过 30 层还剩多少</h3>
+      <div class="controls" style="margin-top:0">
+        <button class="btn" id="res-off">无残差</button>
+        <button class="btn ghost" id="res-on">有残差</button>
+      </div>
+      <div class="vec" id="res-vec" style="height:110px"></div>
+      <p class="hint" style="margin-top:12px" id="res-note"></p>
+    </div>
+    <p>残差还有个附带好处：每个子层只需学“增量修正”，学不好时增量接近 0，至少不破坏原有信息——像给系统打补丁，补丁无效也不至于把系统搞崩。</p>
+  </section>
+
+  <section id="s45">
+    <div class="sec-head"><span class="sec-num">4.5</span><h2>Transformer 块：注意力负责交流，FFN 负责思考</h2></div>
+    <p>一块 Transformer 由两个子层组成，分工明确：</p>
+    <ul>
+      <li><strong>注意力子层</strong>：词与词之间交流信息（第3章）。这是唯一让 token 之间发生信息交换的地方。</li>
+      <li><strong>前馈子层（FFN）</strong>：每个词独立加工。先把维度扩大 4 倍，过 GELU，再压回原维度。扩大的中间层像一个“知识仓库”——大量事实性知识就存在这两层矩阵里。</li>
+    </ul>
+    <div class="card">
+      <h3>动手试：一个 token 穿过一块 Transformer</h3>
+      <div class="bpe-row" id="blk-row"></div>
+      <p id="blk-note" style="font-size:15px;min-height:52px"></p>
+      <div class="controls">
+        <button class="btn" id="blk-next">下一步</button>
+        <button class="btn ghost" id="blk-reset">重置</button>
+      </div>
+    </div>
+    <p>记住这个分工，后面很多概念都挂在它上面：比如微调时常说“注意力组参数”和“前馈组参数”，指的就是这两组矩阵。</p>
+  </section>
+
+  <section id="s46">
+    <div class="sec-head"><span class="sec-num">4.6</span><h2>GPT 配置：几个数字决定模型大小</h2></div>
+    <p>拼好的 GPT 由几个结构参数描述：词表大小、向量维度、层数、注意力头数、上下文长度。这些都是真实的结构参数——改它们就是在改模型本身。拖动看看参数量怎么变：</p>
+    <div class="card">
+      <div class="cfg">
+        <label>向量维度 d <span class="mono" id="cfg-d-v">768</span><input type="range" id="cfg-d" min="256" max="4096" step="256" value="768"></label>
+        <label>层数 <span class="mono" id="cfg-l-v">12</span><input type="range" id="cfg-l" min="4" max="48" step="2" value="12"></label>
+        <label>注意力头数 <span class="mono" id="cfg-h-v">12</span><input type="range" id="cfg-h" min="4" max="32" step="4" value="12"></label>
+        <label>词表大小 <span class="mono" id="cfg-v-v">50257</span><input type="range" id="cfg-v" min="10000" max="150000" step="10000" value="50000"></label>
+      </div>
+      <p class="near-list" id="cfg-note"></p>
+      <p class="hint">估算公式：嵌入表 词表×d；每层注意力约 4d²（Q/K/V/输出四个矩阵）；每层 FFN 约 8d²（扩 4 倍再压回）。头数不改变参数总量，只是把 d 切成几份并行。书里配置约 1.24 亿参数；把维度拉到 3584、层数 28，就是 7B 量级的体型了。</p>
+    </div>
+  </section>
+
+  <section id="s47">
+    <div class="sec-head"><span class="sec-num">4.7</span><h2>文本生成：一个词一个词往外蹦</h2></div>
+    <p>训练好的 GPT 生成文本的方式叫<span class="term" tabindex="0" data-tip="自回归生成：每次预测一个 token，把它拼到输入末尾，再预测下一个，循环往复。">自回归</span>：给一段开头，模型输出词表上每个词的分数，转成概率后选一个词拼上去，再把整段喂回去预测下一个。聊天时你看到的逐字输出，就是这个循环。</p>
+    <p>“选一个词”有讲究，两个真实的推理参数控制它：<span class="term" tabindex="0" data-tip="温度（temperature）：缩放分数再算概率。温度低→概率集中、输出保守确定；温度高→概率摊平、输出多样但容易胡说。">温度</span>控制随机程度，<span class="term" tabindex="0" data-tip="top-k 采样：只在概率最高的 k 个词里选，其余直接排除，防止选到离谱的词。">top-k</span> 把候选限制在最可能的 k 个词内。</p>
+    <div class="card">
+      <h3>动手试：调温度和 top-k，看概率分布怎么变</h3>
+      <p class="hint">句子开头：“猫在院子里追”，下一个词的候选概率：</p>
+      <div id="gen-bars"></div>
+      <div class="controls">
+        <label>温度 <input type="range" id="gen-t" min="0.2" max="2" step="0.1" value="1"><span id="gen-t-v" class="mono">1.0</span></label>
+        <label>top-k <input type="range" id="gen-k" min="1" max="6" step="1" value="6"><span id="gen-k-v" class="mono">6</span></label>
+        <button class="btn" id="gen-pick">采样一个词</button>
+      </div>
+      <p class="near-list" id="gen-note"></p>
+    </div>
+    <p>温度趋近 0 时几乎总选最高分（贪心），输出稳定但容易重复；温度高时冷门词也有机会，文本更活但可能跑偏。你调 API 时设的 temperature 参数，控制的就是这里。</p>
+  </section>
+
+  <section id="summary">
+    <div class="sec-head"><span class="sec-num">总结</span><h2>本章回顾</h2></div>
+    <ul>
+      <li><strong>架构</strong>：嵌入 → N 块 Transformer → 归一化 → 词表分数，骨架几十年没大变，变的只是规模和零件变体。</li>
+      <li><strong>LayerNorm</strong>：每层前把向量数值拉回稳定范围，缩放平移可学习。</li>
+      <li><strong>GELU</strong>：平滑的非线性弯曲，没有它深层网络退化成一层。</li>
+      <li><strong>残差连接</strong>：输出 = 输入 + 增量，梯度有直达通道，深网才训得动。</li>
+      <li><strong>分工</strong>：注意力负责词间交流，FFN 负责独立加工与存知识。</li>
+      <li><strong>生成</strong>：自回归逐词采样，温度和 top-k 控制随机程度。</li>
+    </ul>
+    <p>到这里 GPT 的“身体”拼完了，但参数还是随机数，生成的是胡话。下一章给它喂真实文本预训练，让参数从随机变成有知识。</p>
+  </section>
+
+  <section id="quiz" class="quiz">
+    <div class="sec-head"><span class="sec-num">测验</span><h2>三道题检验一下</h2></div>
+    <div class="card">
+      <div class="q" data-answer="1">
+        <p><strong>1. 残差连接主要解决什么问题？</strong></p>
+        <div class="opts">
+          <button class="opt">让模型能处理更长的句子</button>
+          <button class="opt">梯度逐层衰减消失，深层网络前面的层学不动</button>
+          <button class="opt">减少参数量</button>
+        </div>
+        <p class="why">对。输出=输入+增量，梯度有直达通道。</p>
+      </div>
+      <div class="q" data-answer="2">
+        <p><strong>2. 注意力和 FFN 的分工是？</strong></p>
+        <div class="opts">
+          <button class="opt">注意力存知识，FFN 交流信息</button>
+          <button class="opt">两者都在交流信息</button>
+          <button class="opt">注意力让词与词交流，FFN 让每个词独立加工</button>
+        </div>
+        <p class="why">对。FFN 不看其他词，只加工自己。</p>
+      </div>
+      <div class="q" data-answer="0">
+        <p><strong>3. 温度调高会发生什么？</strong></p>
+        <div class="opts">
+          <button class="opt">概率分布摊平，冷门词也有机会被选，输出更多样但更易跑偏</button>
+          <button class="opt">模型计算变快</button>
+          <button class="opt">输出更确定</button>
+        </div>
+        <p class="why">对。温度低才更确定，趋近 0 就是贪心选最高分。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="next">
+    <a class="btn ghost" href="ch03.html">← 第3章</a>
+    <span style="color:var(--muted);font-size:14px">第5章 预训练 · 陪读更新中</span>
+  </div>
+</main>
+<footer>
+  本页是个人学习笔记：概念顺序参考 Sebastian Raschka《Build a Large Language Model (From Scratch)》第4章，文字、图表与动画均为原创改写，不复制原书内容。原书代码与中文翻译见
+  <a href="https://github.com/MLNLP-World/LLMs-from-scratch-CN" target="_blank" rel="noopener">LLMs-from-scratch-CN</a>。
+</footer>
+<script>
+const prog=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+document.querySelectorAll('.term').forEach(t=>t.addEventListener('click',e=>{e.stopPropagation();document.querySelectorAll('.term.show').forEach(o=>{if(o!==t)o.classList.remove('show')});t.classList.toggle('show');}));
+document.addEventListener('click',()=>document.querySelectorAll('.term.show').forEach(o=>o.classList.remove('show')));
+function bars(el,weights,labels){
+  el.innerHTML=weights.map((v,i)=>'<div class="sim-row"><span>'+labels[i]+'</span><div class="sim-track"><div class="sim-fill" style="background:'+(v>0.3?'var(--green)':v>0.12?'var(--amber)':'var(--blue)')+';width:'+(v*100)+'%"></div></div><span class="mono">'+v.toFixed(2)+'</span></div>').join('');
+}
+function seededVec(seed,n){let s=seed;const v=[];for(let i=0;i<n;i++){s=(s*1103515245+12345)%2147483648;v.push((s/2147483648)*2-1);}return v;}
+function renderVec(el,vec){
+  el.innerHTML='';
+  const mx=Math.max(...vec.map(Math.abs),0.001);
+  vec.forEach(v=>{const b=document.createElement('div');b.className='bar';
+    b.style.height=Math.max(5,Math.abs(v)/mx*100)+'%';
+    b.style.background=v>=0?'linear-gradient(180deg,#5b9bd5,rgba(91,155,213,.35))':'linear-gradient(180deg,#e0784a,rgba(224,120,74,.35))';
+    b.title=v.toFixed(2);el.appendChild(b);});
+}
+// 4.1 架构图点击
+document.querySelectorAll('#arch .blk').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#arch .blk').forEach(x=>x.classList.remove('sel'));
+  b.classList.add('sel');
+  document.getElementById('arch-note').textContent=b.dataset.note;
+}));
+// 4.2 LayerNorm
+let lnSeed=7,lnVec=[];
+function newLnVec(){
+  lnVec=seededVec(lnSeed,12).map((v,i)=>v*(i%3===0?6:1.2)+2.5);
+  renderVec(document.getElementById('ln-before'),lnVec);
+  document.getElementById('ln-after').innerHTML='';
+  const mean=lnVec.reduce((a,b)=>a+b,0)/lnVec.length;
+  const sd=Math.sqrt(lnVec.reduce((a,b)=>a+(b-mean)**2,0)/lnVec.length);
+  document.getElementById('ln-stats').textContent='原始向量：均值 '+mean.toFixed(2)+'，标准差 '+sd.toFixed(2)+'（数值整体偏大且参差）';
+  document.getElementById('ln-note').textContent='上方是原始向量，点按钮看归一化后的样子。';
+}
+document.getElementById('ln-run').addEventListener('click',()=>{
+  const mean=lnVec.reduce((a,b)=>a+b,0)/lnVec.length;
+  const sd=Math.sqrt(lnVec.reduce((a,b)=>a+(b-mean)**2,0)/lnVec.length);
+  const norm=lnVec.map(v=>(v-mean)/sd);
+  renderVec(document.getElementById('ln-after'),norm);
+  document.getElementById('ln-note').textContent='归一化后：均值 0、标准差 1。相对大小关系保留，整体尺度统一。之后再乘可学习缩放 γ、加平移 β（示意省略）。';
+});
+document.getElementById('ln-reset').addEventListener('click',()=>{lnSeed+=13;newLnVec();});
+newLnVec();
+// 4.3 GELU 曲线
+function gelu(x){return 0.5*x*(1+Math.tanh(Math.sqrt(2/Math.PI)*(x+0.044715*x**3)));}
+const plot=document.getElementById('gelu-plot'),ctx=plot.getContext('2d');
+function drawGelu(cx){
+  const W=plot.width,H=plot.height;ctx.clearRect(0,0,W,H);
+  const X=x=>W/2+x*(W/7),Y=y=>H*0.72-y*(H/4.2);
+  ctx.strokeStyle='rgba(148,163,184,.3)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(0,Y(0));ctx.lineTo(W,Y(0));ctx.moveTo(X(0),0);ctx.lineTo(X(0),H);ctx.stroke();
+  ctx.strokeStyle='rgba(148,163,184,.55)';ctx.lineWidth=2;ctx.beginPath();
+  for(let x=-3.4;x<=3.4;x+=0.05){const y=Math.max(0,x);x===-3.4?ctx.moveTo(X(x),Y(y)):ctx.lineTo(X(x),Y(y));}
+  ctx.stroke();
+  ctx.strokeStyle='#5b9bd5';ctx.lineWidth=3;ctx.beginPath();
+  for(let x=-3.4;x<=3.4;x+=0.05){const y=gelu(x);x===-3.4?ctx.moveTo(X(x),Y(y)):ctx.lineTo(X(x),Y(y));}
+  ctx.stroke();
+  ctx.fillStyle='#e8a045';ctx.beginPath();ctx.arc(X(cx),Y(gelu(cx)),7,0,7);ctx.fill();
+  ctx.fillStyle='#a9b4c6';ctx.font='15px sans-serif';
+  ctx.fillText('GELU',X(1.9),Y(gelu(1.9))-14);ctx.fillText('ReLU',X(2.6),Y(2.6)+22);
+}
+const geluX=document.getElementById('gelu-x');
+function renderGelu(){
+  const x=+geluX.value;drawGelu(x);
+  document.getElementById('gelu-x-v').textContent=x.toFixed(2);
+  document.getElementById('gelu-note').textContent='GELU('+x.toFixed(2)+') = '+gelu(x).toFixed(3)
+    +(x<0?'（负数被平滑压小，没有直接清零，梯度还能流过）':'（正数近似原样通过）');
+}
+geluX.addEventListener('input',renderGelu);renderGelu();
+// 4.4 残差信号衰减
+function renderRes(withRes){
+  const layers=30,vals=[];
+  for(let i=0;i<layers;i++)vals.push(withRes?Math.max(0.55,1-i*0.008):Math.pow(0.88,i));
+  renderVec(document.getElementById('res-vec'),vals);
+  document.getElementById('res-note').textContent=withRes
+    ?'有残差：梯度有直达通道，穿过 30 层后信号仍保留大半，前面的层学得动。'
+    :'无残差：每层衰减约 12%，30 层后只剩约 2%——前面的层几乎收不到学习信号。';
+  document.getElementById('res-off').classList.toggle('ghost',withRes);
+  document.getElementById('res-on').classList.toggle('ghost',!withRes);
+}
+document.getElementById('res-off').addEventListener('click',()=>renderRes(false));
+document.getElementById('res-on').addEventListener('click',()=>renderRes(true));
+renderRes(false);
+// 4.5 Transformer 块步进
+const blkSteps=[
+ {toks:['输入向量 x'],note:'一个 token 的向量进入这一块。目标：让它融合上下文、加工知识，输出一个更“懂”的向量。'},
+ {toks:['LayerNorm','→ 多头注意力'],note:'先归一化，再做注意力：它从前面的词那里收集信息（第3章）。'},
+ {toks:['x + 注意力增量'],note:'残差相加：原向量保底，注意力收集到的信息作为增量叠上去。'},
+ {toks:['LayerNorm','→ FFN 扩4倍','→ GELU','→ 压回'],note:'再归一化，进前馈网络：维度扩到 4 倍、过 GELU 弯曲、压回原维度。这一步每个词独立完成，不看其他词。'},
+ {toks:['+ FFN 增量','→ 输出向量'],note:'再次残差相加，输出。维度与输入相同，所以可以一模一样地堆下一块——堆几十块就是 GPT。'}
+];
+let blkIdx=0;const blkRow=document.getElementById('blk-row'),blkNote=document.getElementById('blk-note'),blkNext=document.getElementById('blk-next');
+function renderBlk(){
+  const s=blkSteps[blkIdx];blkRow.innerHTML='';
+  s.toks.forEach(t=>{const d=document.createElement('span');d.className='bpe-tok merged';d.textContent=t;blkRow.appendChild(d);});
+  blkNote.textContent=s.note;
+  blkNext.disabled=blkIdx>=blkSteps.length-1;
+  blkNext.textContent=blkIdx>=blkSteps.length-1?'穿块完成':'下一步';
+}
+blkNext.addEventListener('click',()=>{if(blkIdx<blkSteps.length-1){blkIdx++;renderBlk();}});
+document.getElementById('blk-reset').addEventListener('click',()=>{blkIdx=0;renderBlk();});
+renderBlk();
+// 4.6 配置计算器
+function renderCfg(){
+  const d=+document.getElementById('cfg-d').value,l=+document.getElementById('cfg-l').value,
+        h=+document.getElementById('cfg-h').value,v=+document.getElementById('cfg-v').value;
+  document.getElementById('cfg-d-v').textContent=d;
+  document.getElementById('cfg-l-v').textContent=l;
+  document.getElementById('cfg-h-v').textContent=h;
+  document.getElementById('cfg-v-v').textContent=v;
+  const emb=v*d,perLayer=12*d*d,total=emb+l*perLayer;
+  const fmt=n=>n>=1e9?(n/1e9).toFixed(2)+' B':(n/1e6).toFixed(0)+' M';
+  document.getElementById('cfg-note').innerHTML='总参数约 <b>'+fmt(total)+'</b>：嵌入表 '+fmt(emb)+'，每层 '+fmt(perLayer)+'（注意力 '+fmt(4*d*d)+' + FFN '+fmt(8*d*d)+'），共 '+l+' 层。每个头分到 '+(d/h)+' 维。';
+}
+['cfg-d','cfg-l','cfg-h','cfg-v'].forEach(id=>document.getElementById(id).addEventListener('input',renderCfg));
+renderCfg();
+// 4.7 生成采样
+const cand=['蝴蝶','老鼠','毛线球','影子','尾巴','空气'];
+const logits=[3.2,2.4,1.8,1.2,0.6,0.1];
+function genProbs(){
+  const t=+document.getElementById('gen-t').value,k=+document.getElementById('gen-k').value;
+  document.getElementById('gen-t-v').textContent=t.toFixed(1);
+  document.getElementById('gen-k-v').textContent=k;
+  const scaled=logits.map((v,i)=>i<k?v/t:-Infinity);
+  const m=Math.max(...scaled.filter(isFinite));
+  const e=scaled.map(v=>isFinite(v)?Math.exp(v-m):0);
+  const s=e.reduce((a,b)=>a+b,0);
+  return e.map(v=>v/s);
+}
+function renderGen(){
+  bars(document.getElementById('gen-bars'),genProbs(),cand);
+}
+document.getElementById('gen-t').addEventListener('input',renderGen);
+document.getElementById('gen-k').addEventListener('input',renderGen);
+document.getElementById('gen-pick').addEventListener('click',()=>{
+  const p=genProbs();let r=Math.random(),pick=0;
+  for(let i=0;i<p.length;i++){r-=p[i];if(r<=0){pick=i;break;}}
+  document.getElementById('gen-note').innerHTML='采样结果：<b>“'+cand[pick]+'”</b>（概率 '+p[pick].toFixed(2)+'）。把它拼到句尾，整段再喂回模型，预测下一个——这就是自回归生成。';
+});
+renderGen();
+// 测验
+document.querySelectorAll('.quiz .q').forEach(q=>{
+  const ans=+q.dataset.answer;
+  q.querySelectorAll('.opt').forEach((o,i)=>o.addEventListener('click',()=>{
+    q.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));
+    o.classList.add(i===ans?'right':'wrong');
+    if(i===ans)q.querySelector('.why').classList.add('show');
+  }));
+});
+</script>
+</body>
+</html>
