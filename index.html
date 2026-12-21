@@ -1099,10 +1099,10 @@
     inner.innerHTML=''; inner.appendChild(sec.cloneNode(true));
     closeMenu(); panel.classList.add('open'); panel.scrollTop=0;
     history.replaceState(null,'','#'+id);
-    if(id==='simulator' && window.__initSim) window.__initSim();
+    if(id==='simulator'){ window.__simPaused=false; if(window.__initSim) window.__initSim(); }
   }
   drawer.querySelectorAll('[data-panel]').forEach(b=>b.addEventListener('click',()=>openPanel(b.dataset.panel)));
-  const closePanel=()=>{panel.classList.remove('open');history.replaceState(null,'',' ');};
+  const closePanel=()=>{window.__simPaused=true;panel.classList.remove('open');history.replaceState(null,'',' ');};
   document.getElementById('panel-close').addEventListener('click',closePanel);
   addEventListener('keydown',e=>{if(e.key==='Escape'){closePanel();closeMenu();}});
   const start=location.hash.slice(1);
@@ -1366,6 +1366,7 @@ window.__initSim=function(){ if(window.__simStarted) return; window.__simStarted
       const frameEl = document.getElementById('sim-frame'), crcEl = document.getElementById('sim-crc');
       const t0 = performance.now();
       function draw(now){
+        if(window.__simPaused){ requestAnimationFrame(draw); return; }
         state.frame++;
         gl.viewport(0,0,canvas.width,canvas.height);
         gl.uniform1f(U('uTime'), (now-t0)/1000);
