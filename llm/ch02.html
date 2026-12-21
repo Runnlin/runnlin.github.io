@@ -64,7 +64,7 @@ table{width:100%;border-collapse:collapse;font-size:14.5px;margin:14px 0}
 th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;color:var(--sec)}
 th{color:var(--text);font-weight:650}
 td.mono,th.mono{font-family:var(--mono)}
-.scatter{position:relative;height:260px;background:radial-gradient(circle at 30% 35%,rgba(86,184,123,.08),transparent 45%),radial-gradient(circle at 74% 68%,rgba(91,155,213,.09),transparent 45%),#0b101c;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.scatter{position:relative;height:260px;overflow:visible;background:radial-gradient(circle at 30% 35%,rgba(86,184,123,.08),transparent 45%),radial-gradient(circle at 74% 68%,rgba(91,155,213,.09),transparent 45%),#0b101c;border:1px solid var(--line);border-radius:14px}
 .dot{position:absolute;transform:translate(-50%,-50%);font-size:13px;background:rgba(20,27,43,.92);border:1px solid var(--line);border-radius:999px;padding:3px 11px;cursor:default;transition:all .2s}
 .dot:hover{border-color:var(--amber);transform:translate(-50%,-50%) scale(1.12);z-index:2}
 .dot.g1{color:#9fe0b8}.dot.g2{color:#a8cdf0}.dot.g3{color:#f3c3ab}
@@ -242,7 +242,7 @@ footer{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 clamp
     <p>模型训练的本质是“猜下一个 token”。怎么把一篇文章变成很多道练习题？用一个固定长度的窗口在 token 序列上滑动：窗口里的内容是<strong>输入</strong>，窗口整体右移一位就是<strong>标准答案</strong>——每个位置的答案，都是它后面的那个 token。</p>
     <div class="card">
       <h3>动手试：输入和答案是同一段文字错开一位</h3>
-      <p class="hint">注意中间紫色的部分：它们<strong>既是输入、又是答案</strong>——重叠是故意的。每个 token 在输入里负责提供上下文，在答案里是前一个位置要猜的目标。</p>
+      <p class="hint">注意中间蓝橙双色的部分：它们<strong>既是输入、又是答案</strong>——重叠是故意的。每个 token 在输入里负责提供上下文，在答案里是前一个位置要猜的目标。</p>
       <div class="lanes" id="win-lanes"></div>
       <div class="legend">
         <span><i style="background:rgba(91,155,213,.55)"></i>只在输入</span>
@@ -468,7 +468,7 @@ function renderWin(){
   const inp=seqToks.slice(winStart,winStart+winLen).join(' ');
   const tgt=seqToks.slice(winStart+1,winStart+winLen+1).join(' ');
   const overlap=seqToks.slice(winStart+1,winStart+winLen).join(' ');
-  winNote.textContent='当前样本：输入 ['+inp+'] → 答案 ['+tgt+']。紫色重叠部分 ['+overlap+'] 既是输入也是答案——答案只是把输入整体右移一位。';
+  winNote.textContent='当前样本：输入 ['+inp+'] → 答案 ['+tgt+']。蓝橙双色重叠部分 ['+overlap+'] 既是输入也是答案——答案只是把输入整体右移一位。';
 }
 document.getElementById('win-next').addEventListener('click',()=>{winStart=(winStart+1)%(seqToks.length-winLen);renderWin();});
 const winLenEl=document.getElementById('win-len');
@@ -501,7 +501,7 @@ renderVec(embVec,embData[0].vec);
 // 2.7 训练调整模拟：行向量向语义簇目标靠拢
 const embTargets={
   '猫':[0.85,0.75,-0.6,0.2,0.55,-0.35,0.65,0.1],
-  '狗':[0.8,0.7,-0.55,0.3,0.5,-0.3,0.6,0.15],
+  '狗':[0.72,0.62,-0.4,0.45,0.38,-0.18,0.52,0.3],
   '汽车':[-0.7,-0.5,0.85,-0.6,-0.45,0.7,-0.55,0.4],
   '代码':[-0.3,0.85,0.4,0.75,-0.65,-0.5,0.2,-0.7],
   '追':[0.15,-0.2,0.1,0.6,0.25,0.45,-0.15,0.55],
