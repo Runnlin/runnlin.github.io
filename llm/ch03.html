@@ -182,11 +182,12 @@ footer{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 clamp
   <section id="s31">
     <div class="sec-head"><span class="sec-num">3.1</span><h2>先看问题：长句子里，远处的信息怎么传过来</h2></div>
     <p>理解一句话经常要联系很远的词：“那只<strong>猫</strong>在院子里追了一下午蝴蝶，累得趴在地上，<strong>它</strong>很快就睡着了。”要知道“它”指谁，得回头看十几个词之前的“猫”。</p>
-    <p>注意力出现之前的主流做法是 <span class="term" tabindex="0" data-tip="RNN（循环神经网络）：逐个读 token，把信息压缩进一个不断更新的状态向量里。读得越远，早期信息被冲淡得越厉害。">RNN</span>：像传话游戏一样逐个读词，信息一站站往后传。传的站数越多，早期信息越模糊，而且必须串行、没法并行。</p>
+    <p>注意力出现之前的主流做法是 <span class="term" tabindex="0" data-tip="RNN（循环神经网络）：逐个读 token，把信息压缩进一个不断更新的状态向量里。读得越远，早期信息被冲淡得越厉害。">RNN</span>：从左到右逐个读词，手里只有一个不断更新的“记忆状态”。读“猫”时把猫的信息写进状态，读下一个词时把状态和新词混合再更新……<strong>信息只能向后传</strong>：后面的词想知道“猫”，靠的是状态被一站站接力带过来。接力站数越多，猫的信息被中间词冲淡得越厉害；而且必须串行读，没法并行。</p>
     <div class="card">
-      <h3>动手试：点任意词，看信息要走多远</h3>
+      <h3>动手试：点后面的词，看“猫”的信息要接力几站</h3>
       <div class="sent" id="dist-sent"></div>
-      <p class="near-list" id="dist-note">点一个词试试。</p>
+      <div class="bpe-row" id="dist-chain"></div>
+      <p class="near-list" id="dist-note">点一个词试试。注意方向：信息只从前向后传，前面的词不需要、也看不到后面的词。</p>
     </div>
     <p>注意力的解法：<strong>每个词直接和所有词打交道</strong>，距离多远都是一步。这就是它取代 RNN 的根本原因——长距离依赖一步直达，还能全并行计算（GPU 最喜欢）。</p>
   </section>
@@ -200,7 +201,22 @@ footer{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 clamp
       <div id="att-bars"></div>
       <p class="hint" style="margin-top:12px">示意权重。真实权重由下一节的计算产生，不是人工标注的——模型在训练中自己学会“它”该关注“猫”。</p>
     </div>
-    <div class="analogy"><b>嵌入式类比：</b>这像 CAN 总线上的报文过滤——每个节点收到所有报文，但只按 ID 相关性决定处理哪几帧、忽略哪几帧。区别是注意力的“过滤器”是软的：不是收/不收二选一，而是每帧给一个 0 到 1 的权重。</div>
+<p><strong>关注度什么时候调整？分两个阶段，别混在一起：</strong></p>
+    <ul>
+      <li><strong>使用时（推理）</strong>：权重每次现算。同一句话里点不同词、或换一句话，Q 和 K 不同，权重就不同——这不是“调整”，是公式算出来的结果。模型参数此时是冻结的。</li>
+      <li><strong>训练时</strong>：权重算错了要改的是背后的参数。流程是：算出权重 → 预测下一个词 → 和正确答案比，得到损失 → 梯度反向传播，微调 Wq、Wk、Wv → 下一次同样的输入，权重就会往更对的方向偏一点。没有人工规则告诉它“该关注猫”，是无数次猜错后被梯度一点点纠正出来的。</li>
+    </ul>
+    <div class="card">
+      <h3>动手试：模拟训练中“它→猫”的权重怎么长出来</h3>
+      <div id="train-bars"></div>
+      <p class="near-list" id="train-note"></p>
+      <div class="controls">
+        <button class="btn" id="train-next">训练一步（算损失 → 反向传播 → 微调参数）</button>
+        <button class="btn ghost" id="train-reset">重置</button>
+      </div>
+      <p class="hint">示意数值。真实训练里这一步要在几十亿条文本上重复，权重分布才慢慢稳定成 3.2 上面那样的样子。</p>
+    </div>
+        <div class="analogy"><b>嵌入式类比：</b>这像 CAN 总线上的报文过滤——每个节点收到所有报文，但只按 ID 相关性决定处理哪几帧、忽略哪几帧。区别是注意力的“过滤器”是软的：不是收/不收二选一，而是每帧给一个 0 到 1 的权重。</div>
   </section>
 
   <section id="s33">
@@ -228,11 +244,20 @@ footer{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 clamp
       <div class="box"><div class="big" style="color:var(--green)">V</div><p><strong>Value 值</strong><br>“如果关注我，你能拿到什么内容？”</p></div>
     </div>
     <p>计算分三步：我的 Q 和每个词的 K 做点积得到相关分 → softmax 变成权重 → 按权重汇总每个词的 V。三个矩阵 <span class="mono">Wq、Wk、Wv</span> 是训练出来的参数，模型由此学会“代词的 Q 该去匹配名词的 K”这类规则。</p>
+    <p><strong>为什么要拆成三个，而不是直接用词向量？</strong>因为一个词在不同角色下需要不同的面孔：“猫”作为被查找对象时要亮出“我是名词”的标签（K），被关注后要提供“猫的语义内容”（V）；“它”作为查找者要表达“我在找名词”（Q）。如果只用同一个向量，这三种职责挤在一起，模型学不出灵活的匹配规则。拆开后，匹配（Q·K）和内容传递（V）互不干扰。</p>
+    <p>下面用一组<strong>具体数字</strong>走一遍。假设向量只有 2 维（真实是几十到几百维，算法完全一样）：</p>
+    <table>
+      <tr><th>词</th><th class="mono">K（标签）</th><th class="mono">V（内容）</th></tr>
+      <tr><td>猫</td><td class="mono">[2, 0]</td><td class="mono">[10, 0]</td></tr>
+      <tr><td>院子</td><td class="mono">[0.5, 1]</td><td class="mono">[0, 4]</td></tr>
+      <tr><td>追</td><td class="mono">[0, 2]</td><td class="mono">[2, 2]</td></tr>
+    </table>
+    <p>“它”的 Q 是 <span class="mono">[1, 0]</span>，意思是“我在找第一维强的词”。逐个点积：和猫 = 1×2+0×0 = <strong>2</strong>；和院子 = 1×0.5+0×1 = <strong>0.5</strong>；和追 = 1×0+0×2 = <strong>0</strong>。softmax 后权重约 <strong>猫 0.74、院子 0.16、追 0.10</strong>。最后汇总 V：0.74×[10,0] + 0.16×[0,4] + 0.10×[2,2] = <strong>[7.6, 0.84]</strong>——这个新向量主要装着“猫”的内容。“它”就这样知道了自己指谁。</p>
     <div class="formula">Attention(Q,K,V) = softmax( <span class="hl">Q·K<sup>T</sup> / √d<sub>k</sub></span> ) · V</div>
     <p>公式里除以 <span class="mono">√d<sub>k</sub></span>（向量维度的平方根）叫<span class="term" tabindex="0" data-tip="缩放点积注意力：维度越大点积数值越大，softmax 会被推到极端（一家独大、梯度消失）。除以 √d 把分数拉回合理范围。">缩放</span>：维度高时点积会变得很大，softmax 输出会极端到只剩一个词有权重、梯度也传不动。除一下，把分数压回温和区间。</p>
     <div class="card">
       <h3>动手试：一步步走完一次注意力计算</h3>
-      <p class="hint">以“它”为例，看它怎样找到“猫”：</p>
+      <p class="hint">以“它”为例，用上面那组数字一步步算：</p>
       <div class="bpe-row" id="qkv-row"></div>
       <p id="qkv-note" style="font-size:15px;min-height:52px"></p>
       <div class="controls">
@@ -347,13 +372,26 @@ function sentEl(id,onClick){
 function bars(el,weights,labels){
   el.innerHTML=weights.map((v,i)=>'<div class="sim-row"><span>'+labels[i]+'</span><div class="sim-track"><div class="sim-fill" style="background:'+(v>0.3?'var(--green)':v>0.12?'var(--amber)':'var(--blue)')+';width:'+(v*100)+'%"></div></div><span class="mono">'+v.toFixed(2)+'</span></div>').join('');
 }
-// 3.1 距离演示
-const distNote=document.getElementById('dist-note');
-sentEl('dist-sent',(i,box)=>{
-  [...box.children].forEach((c,j)=>c.classList.toggle('sel',j===i));
-  const far=Math.max(i,SENT.length-1-i);
-  distNote.innerHTML='「'+SENT[i]+'」想联系最远的词：RNN 要传 <b>'+far+' 站</b>（信息逐站稀释），注意力只需 <b>1 步</b>直达。';
-});
+// 3.1 接力演示：信息只向后传，源头固定为“猫”（下标1）
+const distNote=document.getElementById('dist-note'),distChain=document.getElementById('dist-chain');
+function showDist(i,box){
+  [...box.children].forEach((c,j)=>{
+    c.classList.toggle('sel',j===i);
+    c.classList.toggle('att',j>1&&j<i);
+  });
+  if(i<=1){
+    distChain.innerHTML='';
+    distNote.innerHTML='「'+SENT[i]+'」在句首附近，它前面没什么信息需要传过来——RNN 在这里不吃亏。吃亏的是后面的词：点「它」看看。';
+    return;
+  }
+  const steps=i-1;
+  distChain.innerHTML=SENT.slice(1,i+1).map((w,j)=>
+    (j>0?'<span class="arr" style="color:var(--orange)">→</span>':'')
+    +'<span class="bpe-tok'+(j===0||j===steps?' merged':'')+'">'+w+(j>0&&j<steps?'（状态被改写）':'')+'</span>'
+  ).join('');
+  distNote.innerHTML='「'+SENT[i]+'」想知道主语是“猫”：RNN 里猫的信息要被中间 '+steps+' 个词逐站接力、每站都被新词改写一遍，传到时已经很模糊；注意力里「'+SENT[i]+'」直接回头看“猫”，<b>1 步</b>。越靠后的词，接力站数越多——这就是长距离问题。';
+}
+const distBox=sentEl('dist-sent',showDist);showDist(9,distBox);
 // 3.2 注意力权重示意
 const attW={
  9:[0.02,0.55,0.03,0.05,0.01,0.08,0.04,0.06,0.10,0.04,0.01,0.01],
@@ -368,6 +406,23 @@ function showAtt(i,box){
   bars(attBars,w,SENT);
 }
 const attBox=sentEl('att-sent',showAtt);showAtt(9,attBox);
+// 3.2 训练模拟：权重被梯度纠正
+const trainStages=[
+ {w:[0.10,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.05,0.04],loss:4.6,note:'训练刚开始：参数是随机的，“它”对每个词的关注几乎平均，预测基本靠猜，损失很高。'},
+ {w:[0.06,0.18,0.05,0.08,0.04,0.09,0.08,0.08,0.10,0.08,0.08,0.08],loss:3.1,note:'猜错了几次后，梯度发现：多关注“猫”时预测更准，于是微调 Wq/Wk，让“它”的 Q 和“猫”的 K 更对得上。'},
+ {w:[0.04,0.34,0.04,0.06,0.02,0.07,0.05,0.07,0.12,0.06,0.07,0.06],loss:1.8,note:'继续纠正：权重向“猫”集中，损失下降。注意没人写规则，是损失在指挥参数往哪改。'},
+ {w:[0.02,0.55,0.03,0.05,0.01,0.08,0.04,0.06,0.10,0.04,0.01,0.01],loss:0.9,note:'训练成熟：“它”稳定地主要关注“猫”。之后推理时参数冻结，每次输入现算权重。'}
+];
+let trainIdx=0;
+function renderTrain(){
+  const st=trainStages[trainIdx];
+  bars(document.getElementById('train-bars'),st.w,SENT);
+  document.getElementById('train-note').innerHTML='第 '+trainIdx+' 阶段 · 损失 <b>'+st.loss.toFixed(1)+'</b>。'+st.note;
+  document.getElementById('train-next').disabled=trainIdx>=trainStages.length-1;
+}
+document.getElementById('train-next').addEventListener('click',()=>{if(trainIdx<trainStages.length-1){trainIdx++;renderTrain();}});
+document.getElementById('train-reset').addEventListener('click',()=>{trainIdx=0;renderTrain();});
+renderTrain();
 // 3.3 简化版自注意力：真实点积+softmax 计算（示意向量）
 const vec={'那只':[0.2,0.8,0.1],'猫':[0.9,0.7,0.2],'在':[0.1,0.2,0.6],'院子':[0.3,0.1,0.9],'里':[0.1,0.3,0.7],'追':[0.8,0.2,0.3],'蝴蝶':[0.7,0.6,0.4],'累得':[0.5,0.4,0.2],'趴下':[0.6,0.5,0.3],'它':[0.85,0.65,0.15],'睡着':[0.55,0.45,0.25],'了':[0.15,0.25,0.35]};
 function softmax(a){const m=Math.max(...a);const e=a.map(v=>Math.exp(v-m));const s=e.reduce((x,y)=>x+y,0);return e.map(v=>v/s);}
@@ -384,11 +439,11 @@ function showSimple(i,box){
 const simpleBox=sentEl('simple-sent',showSimple);showSimple(9,simpleBox);
 // 3.4 QKV 步进
 const qkvSteps=[
- {toks:['它 的向量','× Wq','→ Q「找名词」'],note:'第1步：生成查询。“它”的向量乘矩阵 Wq，得到 Q——可以理解为它在说：我在找一个名词来指代。'},
- {toks:['每个词 × Wk','→ K 标签','猫:K=名词','追:K=动词','院子:K=地点'],note:'第2步：每个词生成自己的 K 标签。“猫”的 K 是“名词”类型，正好对上“它”的查询。'},
- {toks:['Q·K 猫 = 8.2','Q·K 追 = 1.1','Q·K 院子 = 2.4','÷ √d 缩放'],note:'第3步：Q 与每个 K 做点积算相关分，再除以 √d 缩放，防止分数过大。'},
- {toks:['softmax','猫 0.62','院子 0.14','追 0.05','其余…'],note:'第4步：softmax 把分数变成权重，加起来等于 1。“猫”拿走大头。'},
- {toks:['0.62×V猫','+0.14×V院子','+0.05×V追','→ 新向量'],note:'第5步：按权重汇总每个词的 V 内容。“它”的新向量里装进了“猫”的信息——指代关系就这样建立了。'}
+ {toks:['它 的 Q = [1, 0]','含义：找第一维强的词'],note:'第1步：生成查询。“它”的向量乘 Wq 得到 Q=[1,0]。先记住这个数字，后面每一步都用它。'},
+ {toks:['猫 K=[2,0]','院子 K=[0.5,1]','追 K=[0,2]'],note:'第2步：每个候选词亮出 K 标签。猫的 K 第一维最强——正对“它”的查询。'},
+ {toks:['它·猫 = 2','它·院子 = 0.5','它·追 = 0'],note:'第3步：点积算相关分。1×2+0×0=2（猫），1×0.5+0×1=0.5（院子），1×0+0×2=0（追）。真实模型还会除以 √d 缩放，这里维度小省略。'},
+ {toks:['softmax','猫 0.74','院子 0.16','追 0.10'],note:'第4步：softmax 把分数变成权重，总和为 1。分数差距被放大，猫拿走约四分之三。'},
+ {toks:['0.74×[10,0]','+0.16×[0,4]','+0.10×[2,2]','= [7.6, 0.84]'],note:'第5步：按权重汇总 V 内容，得到“它”的新向量 [7.6, 0.84]，主要成分是猫的 V。指代关系建立完成。'}
 ];
 let qkvIdx=0;const qkvRow=document.getElementById('qkv-row'),qkvNote=document.getElementById('qkv-note'),qkvNext=document.getElementById('qkv-next');
 function renderQkv(){
