@@ -166,11 +166,9 @@ footer{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 clamp
     <div class="card">
       <h3>词的“地图”（二维示意）</h3>
       <div class="scatter" id="scatter"><div class="radius-circle" id="radius-circle"></div></div>
-      <div class="controls">
-        <label>关联范围半径 <input type="range" id="radius" min="55" max="190" value="115"><span id="radius-v" class="mono">115px</span></label>
-      </div>
       <p class="near-list" id="near-list">把鼠标移进图里试试。</p>
       <p class="hint">动物聚成一团、交通工具聚成一团、编程词聚成一团。模型就是靠这种“距离”感知语义的——它没见过猫，但知道“猫”和“狗”在很多句子里出现在相似位置，于是把它们放得很近。圈外变暗的词，就是和圆心不相干的词。</p>
+      <p class="hint" style="margin-top:10px"><strong style="color:var(--amber)">说明：这个圆圈只是看图用的辅助线，不是模型里的参数。</strong>真实模型中没有“关联半径”这个可调量，词与词的关联是连续的距离（或余弦相似度），没有一条硬边界说“圈内相关、圈外无关”。距离长什么样，由训练数据和训练过程决定（2.7 节会看到它怎么被调出来）；人能选的只有事后怎么用，比如检索时取最近的 k 个词（top-k）或设一个相似度阈值，那是应用层的选择，不是训练参数。所以这里的圆圈大小固定、不可调，避免误导。</p>
     </div>
     <div class="analogy"><b>嵌入式类比：</b>这就像你给报警灯编的 ID 表——只不过 ID 是随便编的，embedding 的每个数字都有含义，而且是训练出来的，不是人工指定的。</div>
     <p>本章的终点，就是把每个 token 变成这样一组坐标，再告诉模型每个 token 排在第几位。中间要经过切分、编号、查表三步。</p>
@@ -363,15 +361,15 @@ document.addEventListener('click',()=>document.querySelectorAll('.term.show').fo
 // 2.1 词地图：鼠标控制关联范围圆圈
 const words=[['猫',22,30,'g1'],['狗',30,42,'g1'],['老虎',16,48,'g1'],['兔子',34,24,'g1'],['汽车',70,62,'g2'],['火车',80,74,'g2'],['飞机',64,78,'g2'],['轮船',84,56,'g2'],['代码',46,82,'g3'],['编译',56,90,'g3'],['调试',38,90,'g3']];
 const sc=document.getElementById('scatter'),circle=document.getElementById('radius-circle'),
-      radiusEl=document.getElementById('radius'),nearList=document.getElementById('near-list');
+      nearList=document.getElementById('near-list');
+const RADIUS=115; // 固定辅助线半径，非模型参数
 const dotEls=words.map(([w,x,y,g])=>{
   const d=document.createElement('span');d.className='dot '+g;d.textContent=w;
   d.style.left=x+'%';d.style.top=y+'%';d.dataset.word=w;sc.appendChild(d);return d;
 });
 let center=null; // {x,y,word}
 function updateRadius(){
-  const r=+radiusEl.value;
-  document.getElementById('radius-v').textContent=r+'px';
+  const r=RADIUS;
   circle.style.width=circle.style.height=(r*2)+'px';
   if(!center){circle.style.opacity=0;return;}
   circle.style.opacity=1;
@@ -388,7 +386,7 @@ function updateRadius(){
   const who=center.word?'以「'+center.word+'」为中心':'当前圆圈';
   nearList.innerHTML=near.length
     ? who+'，关联范围内的词：<b>'+near.map(n=>n.w).join('、')+'</b>（越靠前距离越近，语义越相关）'
-    : who+'，圈里还没有词——把半径拉大一点，或把鼠标移到词附近。';
+    : who+'，圈里还没有词——把鼠标移到词附近。';
 }
 function setCenterFromEvent(e){
   const rect=sc.getBoundingClientRect();
@@ -402,7 +400,6 @@ function setCenterFromEvent(e){
 sc.addEventListener('mousemove',setCenterFromEvent);
 sc.addEventListener('touchmove',e=>{setCenterFromEvent(e.touches[0]);},{passive:true});
 sc.addEventListener('mouseleave',()=>{center=null;dotEls.forEach(d=>d.classList.remove('near','far'));nearList.textContent='把鼠标移进图里试试。';updateRadius();});
-radiusEl.addEventListener('input',updateRadius);
 // 默认以“猫”为中心展示一次
 requestAnimationFrame(()=>{const cat=dotEls[0];center={x:cat.offsetLeft,y:cat.offsetTop,word:'猫'};updateRadius();});
 // 2.2 分词演示
