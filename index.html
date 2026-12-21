@@ -754,10 +754,10 @@
   .drawer-head span{font-family:var(--font-mono);font-size:12px;letter-spacing:.28em;color:#64748b}
   .icon-btn{background:none;border:1px solid rgba(148,163,184,.35);color:var(--text);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:15px}
   .drawer nav{display:flex;flex-direction:column;gap:4px}
-  .drawer nav button{display:flex;justify-content:space-between;align-items:baseline;font:inherit;text-align:left;background:none;border:none;border-bottom:1px solid rgba(148,163,184,.14);color:#e2e8f0;font-size:21px;font-weight:650;padding:16px 2px;cursor:pointer;transition:all .18s ease}
-  .drawer nav button small{font-family:var(--font-mono);font-size:11px;color:#64748b;letter-spacing:.14em}
-  .drawer nav button:hover{color:#fff;padding-left:10px}
-  .drawer nav button:hover small{color:var(--orange)}
+  .drawer nav button,.drawer nav a{display:flex;justify-content:space-between;align-items:baseline;font:inherit;text-align:left;background:none;border:none;border-bottom:1px solid rgba(148,163,184,.14);color:#e2e8f0;font-size:21px;font-weight:650;padding:16px 2px;cursor:pointer;transition:all .18s ease}
+  .drawer nav button small,.drawer nav a small{font-family:var(--font-mono);font-size:11px;color:#64748b;letter-spacing:.14em}
+  .drawer nav button:hover,.drawer nav a:hover{color:#fff;padding-left:10px}
+  .drawer nav button:hover small,.drawer nav a:hover small{color:var(--orange)}
   .drawer-foot{margin-top:auto;font-family:var(--font-mono);font-size:11.5px;color:#475569;line-height:1.8}
   .scrim{position:fixed;inset:0;z-index:50;background:rgba(2,4,10,.55);opacity:0;pointer-events:none;transition:opacity .35s ease}
   .scrim.show{opacity:1;pointer-events:auto}
@@ -795,6 +795,7 @@
     <button data-panel="ai">AI 协作<small>AI WORKFLOW</small></button>
     <button data-panel="projects">精选项目<small>PROJECTS</small></button>
     <button data-panel="simulator">仪表模拟器<small>OPENGL DEMO</small></button>
+    <a href="llm/" style="text-decoration:none">大模型陪读<small>LLM NOTES</small></a>
     <button data-panel="contact">联系我<small>CONTACT</small></button>
   </nav>
   <p class="drawer-foot">me.runlin.win<br>zero external assets · instant load</p>

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第2章 处理文本数据 · 大模型陪读 — Runnlin</title>
+<meta name="description" content="用图文和交互动画理解 token、词表、BPE、滑动窗口与 embedding：文字怎样一步步变成大模型能计算的数字。">
+<style>
+:root{--bg:#070a11;--panel:rgba(15,20,32,.78);--panel2:rgba(20,27,43,.9);--line:rgba(148,163,184,.18);--text:#e8edf5;--sec:#a9b4c6;--muted:#718096;--orange:#e0784a;--amber:#e8a045;--blue:#5b9bd5;--green:#56b87b;--violet:#9b8cf2;--mono:"SF Mono","JetBrains Mono",Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.75;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(900px 520px at 12% -5%,rgba(91,155,213,.16),transparent 60%),radial-gradient(800px 500px at 92% 8%,rgba(224,120,74,.13),transparent 60%),radial-gradient(700px 700px at 50% 110%,rgba(155,140,242,.10),transparent 60%);pointer-events:none;z-index:0}
+a{color:var(--amber);text-decoration:none}a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(18px,4vw,44px);background:rgba(7,10,17,.78);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.topbar .brand{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--sec)}
+.topbar nav{display:flex;gap:18px;font-size:13.5px}.topbar nav a{color:var(--sec)}.topbar nav a:hover{color:#fff;text-decoration:none}
+.progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--violet),var(--orange));width:0;z-index:60}
+main{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 clamp(18px,4vw,40px) 90px}
+.hero{padding:72px 0 30px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.3em;color:var(--orange);margin-bottom:16px}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.15;font-weight:800;letter-spacing:-.01em}
+h1 .grad{background:linear-gradient(92deg,#7db8ec,#b3a6f5 55%,#eda06a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{margin-top:20px;font-size:17px;color:var(--sec);max-width:680px}
+.lede strong{color:var(--text)}
+.pipe{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:38px 0 8px}
+.pipe .node{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13.5px;animation:pulse 3.6s ease-in-out infinite}
+.pipe .node b{display:block;font-size:15px}
+.pipe .node span{color:var(--muted);font-size:12px;font-family:var(--mono)}
+.pipe .arr{color:var(--orange);font-family:var(--mono);animation:nudge 1.8s ease-in-out infinite}
+.pipe .node:nth-child(3){animation-delay:.45s}.pipe .node:nth-child(5){animation-delay:.9s}.pipe .node:nth-child(7){animation-delay:1.35s}.pipe .node:nth-child(9){animation-delay:1.8s}
+@keyframes pulse{0%,100%{border-color:var(--line);transform:translateY(0)}50%{border-color:rgba(232,160,69,.65);transform:translateY(-3px)}}
+@keyframes nudge{0%,100%{transform:translateX(0);opacity:.55}50%{transform:translateX(3px);opacity:1}}
+section{margin-top:64px;scroll-margin-top:84px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:14px}
+.sec-num{font-family:var(--mono);font-size:13px;color:var(--orange);border:1px solid rgba(224,120,74,.45);border-radius:999px;padding:2px 11px;white-space:nowrap}
+h2{font-size:clamp(23px,3.6vw,30px);font-weight:750}
+p{color:var(--sec);margin:12px 0;font-size:16px}
+p strong,li strong{color:var(--text)}
+ul{color:var(--sec);margin:10px 0 10px 22px;font-size:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px clamp(16px,3vw,28px);margin:22px 0;backdrop-filter:blur(10px)}
+.card h3{font-size:16px;margin-bottom:12px}
+.card .hint{font-size:13px;color:var(--muted)}
+.term{color:#f0c48c;border-bottom:1px dashed rgba(232,160,69,.75);cursor:help;position:relative;white-space:nowrap}
+.term::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);width:max-content;max-width:min(300px,78vw);white-space:normal;background:#131b2c;border:1px solid rgba(232,160,69,.4);border-radius:12px;padding:10px 13px;font-size:13px;line-height:1.6;color:#e8edf5;box-shadow:0 16px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:all .18s ease;z-index:40;font-weight:400}
+.term:hover::after,.term:focus::after,.term.show::after{opacity:1;transform:translate(-50%,0)}
+.analogy{border-left:3px solid var(--amber);background:rgba(232,160,69,.07);border-radius:0 12px 12px 0;padding:13px 18px;margin:18px 0;color:var(--sec);font-size:15px}
+.analogy b{color:var(--amber)}
+input[type=text]{width:100%;background:#0b101c;border:1px solid var(--line);border-radius:12px;color:var(--text);font:inherit;font-size:16px;padding:13px 16px;outline:none}
+input[type=text]:focus{border-color:var(--amber)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;min-height:44px}
+.chip{font-family:var(--mono);font-size:14px;background:rgba(91,155,213,.14);border:1px solid rgba(91,155,213,.45);border-radius:10px;padding:7px 12px;animation:pop .35s cubic-bezier(.22,1,.36,1) both}
+.chip small{display:block;color:var(--muted);font-size:11px;text-align:center}
+.chip.special{background:rgba(155,140,242,.15);border-color:rgba(155,140,242,.55)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.92)}to{opacity:1;transform:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;background:rgba(224,120,74,.14);border:1px solid rgba(224,120,74,.55);color:#f3c3ab;font:inherit;font-size:14px;border-radius:999px;padding:9px 20px;cursor:pointer;transition:all .18s}
+.btn:hover{background:rgba(224,120,74,.26);transform:translateY(-1px)}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+.btn.ghost{background:none;border-color:var(--line);color:var(--sec)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.controls label{font-size:13.5px;color:var(--sec);display:flex;align-items:center;gap:8px}
+input[type=range]{accent-color:var(--orange);width:130px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:14px 0}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;color:var(--sec)}
+th{color:var(--text);font-weight:650}
+td.mono,th.mono{font-family:var(--mono)}
+.scatter{position:relative;height:260px;background:radial-gradient(circle at 30% 35%,rgba(86,184,123,.08),transparent 45%),radial-gradient(circle at 74% 68%,rgba(91,155,213,.09),transparent 45%),#0b101c;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.dot{position:absolute;transform:translate(-50%,-50%);font-size:13px;background:rgba(20,27,43,.92);border:1px solid var(--line);border-radius:999px;padding:3px 11px;cursor:default;transition:all .2s}
+.dot:hover{border-color:var(--amber);transform:translate(-50%,-50%) scale(1.12);z-index:2}
+.dot.g1{color:#9fe0b8}.dot.g2{color:#a8cdf0}.dot.g3{color:#f3c3ab}
+.bpe-row{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.bpe-tok{font-family:var(--mono);font-size:15px;background:#0b101c;border:1px solid var(--line);border-radius:9px;padding:7px 11px;transition:all .3s}
+.bpe-tok.merging{border-color:var(--amber);background:rgba(232,160,69,.18);transform:translateY(-3px)}
+.bpe-tok.merged{border-color:rgba(86,184,123,.6);background:rgba(86,184,123,.13)}
+.seq{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.seq .t{font-family:var(--mono);font-size:14px;border:1px solid var(--line);border-radius:9px;padding:7px 10px;color:var(--muted);transition:all .3s;background:#0b101c}
+.seq .t.in{color:#cfe5fa;border-color:rgba(91,155,213,.7);background:rgba(91,155,213,.16)}
+.seq .t.tg{color:#ffe1c2;border-color:rgba(232,160,69,.85);background:rgba(232,160,69,.18)}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--sec)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.matrix{display:grid;gap:5px;margin:16px 0;overflow-x:auto;padding-bottom:6px}
+.mrow{display:grid;grid-template-columns:92px repeat(8,44px);gap:5px;align-items:center;min-width:480px}
+.mrow .lab{font-family:var(--mono);font-size:13px;color:var(--sec);cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:6px 8px;text-align:center;background:#0b101c;transition:all .2s}
+.mrow .lab:hover{border-color:var(--amber);color:#fff}
+.mrow.sel .lab{border-color:var(--amber);color:#ffd9a8;background:rgba(232,160,69,.14)}
+.cell{height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.85);transition:all .3s;opacity:.45}
+.mrow.sel .cell{opacity:1;transform:scale(1.06)}
+.vec{display:flex;gap:5px;align-items:flex-end;height:92px;margin-top:14px}
+.vec .bar{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--blue),rgba(91,155,213,.35));transition:height .5s cubic-bezier(.22,1,.36,1);position:relative;min-height:4px}
+.vec .bar.pos{background:linear-gradient(180deg,var(--violet),rgba(155,140,242,.35))}
+.vec .bar.sum{background:linear-gradient(180deg,var(--orange),rgba(224,120,74,.35))}
+.quiz .q{margin:20px 0}
+.quiz .opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.quiz .opt{text-align:left;background:#0b101c;border:1px solid var(--line);color:var(--sec);font:inherit;font-size:15px;border-radius:12px;padding:11px 16px;cursor:pointer;transition:all .18s}
+.quiz .opt:hover{border-color:var(--amber);color:var(--text)}
+.quiz .opt.right{border-color:var(--green);background:rgba(86,184,123,.13);color:#c9efd6}
+.quiz .opt.wrong{border-color:#e05a4a;background:rgba(224,90,74,.12);color:#f6c9c2}
+.quiz .why{display:none;font-size:14px;color:var(--muted);margin-top:8px}
+.quiz .why.show{display:block}
+.next{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:70px;border-top:1px solid var(--line);padding-top:28px}
+footer{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 clamp(18px,4vw,40px) 50px;color:var(--muted);font-size:13px;line-height:1.8}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.toc a{font-size:13px;color:var(--sec);border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:rgba(15,20,32,.6)}
+.toc a:hover{color:#fff;border-color:var(--amber);text-decoration:none}
+@media(max-width:640px){.pipe .arr{display:none}.mrow{grid-template-columns:78px repeat(8,40px)}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <span class="brand">RUNNLIN · LLM 陪读</span>
+  <nav><a href="../">主页</a><a href="./">章节目录</a><a href="https://github.com/MLNLP-World/LLMs-from-scratch-CN" target="_blank" rel="noopener">原仓库</a></nav>
+</header>
+<main>
+  <div class="hero">
+    <p class="kicker">BUILD A LARGE LANGUAGE MODEL (FROM SCRATCH) · CHAPTER 2</p>
+    <h1>第2章 处理文本数据<br><span class="grad">文字怎样变成数字</span></h1>
+    <p class="lede">大模型不识字，它只会算数字。这一章只解决一件事：<strong>把一段文字，一步步加工成模型能计算的数字向量</strong>。你笔记本里 cell 5 的训练数据，在喂进模型之前走的就是这条流水线。</p>
+    <div class="pipe" aria-label="本章流水线">
+      <div class="node"><b>原始文本</b><span>raw text</span></div><span class="arr">→</span>
+      <div class="node"><b>切成 token</b><span>tokenize</span></div><span class="arr">→</span>
+      <div class="node"><b>编号</b><span>token ids</span></div><span class="arr">→</span>
+      <div class="node"><b>查表成向量</b><span>embedding</span></div><span class="arr">→</span>
+      <div class="node"><b>加上位置</b><span>+ position</span></div>
+    </div>
+    <nav class="toc">
+      <a href="#s21">2.1 词的坐标</a><a href="#s22">2.2 切 token</a><a href="#s23">2.3 编号与词表</a><a href="#s24">2.4 特殊标记</a><a href="#s25">2.5 BPE</a><a href="#s26">2.6 滑动窗口</a><a href="#s27">2.7 token 向量</a><a href="#s28">2.8 位置向量</a><a href="#quiz">小测验</a>
+    </nav>
+    <p class="hint" style="color:var(--muted);font-size:13px;margin-top:18px">带虚线下划线的词是专有名词，鼠标悬停（手机上点一下）看人话解释。</p>
+  </div>
+
+  <section id="s21">
+    <div class="sec-head"><span class="sec-num">2.1</span><h2>先有个直觉：词可以是一组坐标</h2></div>
+    <p>模型理解文字的方式，不是查字典，而是给每个<span class="term" tabindex="0" data-tip="token：文字被切开后的最小单位，可以是一个汉字、一个英文单词，或单词的一截。模型输入输出的都是 token。">token</span>分配一组数字，叫<span class="term" tabindex="0" data-tip="embedding（嵌入）：把一个 token 映射成一串数字（向量）。意思相近的 token，数字也相近。">embedding</span>。你可以把它想成地图坐标：意思相近的词，坐标靠得近；意思无关的词，离得远。</p>
+    <p>真实模型里这组坐标有几千维（Qwen2.5-7B 是 3584 维），没法画出来。下面是压到二维的示意——把鼠标放到词上看看：</p>
+    <div class="card">
+      <h3>词的“地图”（二维示意）</h3>
+      <div class="scatter" id="scatter"></div>
+      <p class="hint" style="margin-top:12px">动物聚成一团、交通工具聚成一团、编程词聚成一团。模型就是靠这种“距离”感知语义的——它没见过猫，但知道“猫”和“狗”在很多句子里出现在相似位置，于是把它们放得很近。</p>
+    </div>
+    <div class="analogy"><b>嵌入式类比：</b>这就像你给报警灯编的 ID 表——只不过 ID 是随便编的，embedding 的每个数字都有含义，而且是训练出来的，不是人工指定的。</div>
+    <p>本章的终点，就是把每个 token 变成这样一组坐标，再告诉模型每个 token 排在第几位。中间要经过切分、编号、查表三步。</p>
+  </section>
+
+  <section id="s22">
+    <div class="sec-head"><span class="sec-num">2.2</span><h2>第一步：把文字切成 token</h2></div>
+    <p><span class="term" tabindex="0" data-tip="分词器（tokenizer）：负责把文字切成 token、再把 token 还原成文字的工具。每家模型的切法不同，必须和模型配对使用。">分词器</span>做的第一件事是切分。最朴素的切法：按空格和标点切。英文天然有空格，中文没有，所以中文常按字或词组切。</p>
+    <div class="card">
+      <h3>动手试：输入一句话，看它怎么被切开</h3>
+      <input type="text" id="tok-input" value="Hello, 世界! 模型不识字，它只算数字。" maxlength="80">
+      <div class="chips" id="tok-out"></div>
+      <p class="hint" style="margin-top:12px">这是教学用的简化切法（英文按词、中文按字、标点单独成块）。真实分词器用的是 2.5 节的 BPE，切法更聪明，但原理相同：先切块，再编号。</p>
+    </div>
+    <p>切分时有个取舍：如果按“整词”切，词表会无限膨胀（人名、地名、新词层出不穷）；如果按“单字/字母”切，序列又太长、每个 token 信息量太低。现代模型选中间路线——<strong>子词</strong>：常见词整块保留，罕见词拆成几截。这个方案就是 2.5 节的 BPE，先记住问题，稍后看解法。</p>
+  </section>
+
+  <section id="s23">
+    <div class="sec-head"><span class="sec-num">2.3</span><h2>第二步：给每个 token 编号</h2></div>
+    <p>切好之后，把所有出现过的 token 收集起来排序，编上号，这张表叫<span class="term" tabindex="0" data-tip="词表（vocabulary）：分词器认识的全部 token 及其编号。Qwen 的词表约 15 万个 token，GPT-2 约 5 万个。">词表</span>。之后文字就只用编号表示了：</p>
+    <div class="card">
+      <h3>词表长这样（节选）</h3>
+      <table>
+        <tr><th>token</th><th class="mono">编号 id</th><th>说明</th></tr>
+        <tr><td class="mono">Hello</td><td class="mono">9906</td><td>常见英文词，整块一个编号</td></tr>
+        <tr><td class="mono">世</td><td class="mono">102274</td><td>中文常用字</td></tr>
+        <tr><td class="mono">界</td><td class="mono">104139</td><td>同上</td></tr>
+        <tr><td class="mono">!</td><td class="mono">0</td><td>标点也有自己的编号</td></tr>
+        <tr><td class="mono">&lt;|endoftext|&gt;</td><td class="mono">151643</td><td>特殊标记，下一节讲</td></tr>
+      </table>
+      <p class="hint">编号本身没有大小含义，9906 不比 0“更重要”，它只是查表用的下标——和你代码里的数组下标完全一样。</p>
+    </div>
+    <p>朴素词表有个致命问题：<strong>没见过的词怎么办？</strong>训练语料里没出现过的词，词表里没有编号，只能用一个统一的“未知”标记顶替，信息直接丢失。人名、拼写错误、新造词都会中招。BPE 子词方案正是为了解决这个问题。</p>
+  </section>
+
+  <section id="s24">
+    <div class="sec-head"><span class="sec-num">2.4</span><h2>特殊标记：给文本加“控制字符”</h2></div>
+    <p>除了普通 token，词表里还预留了几个特殊标记，相当于文本里的控制字符：</p>
+    <table>
+      <tr><th>标记</th><th>作用</th><th>你在哪见过</th></tr>
+      <tr><td class="mono">&lt;|endoftext|&gt;</td><td>表示一段文本结束，隔开互不相关的文档</td><td>Qwen 的结束符 eos</td></tr>
+      <tr><td class="mono">&lt;|unk|&gt;</td><td>未知词占位（BPE 方案基本用不上了）</td><td>老式分词器</td></tr>
+      <tr><td class="mono">&lt;|im_start|&gt; / &lt;|im_end|&gt;</td><td>标出对话里每条发言的开始和结束</td><td>你 cell 5 拼的对话模板里就有</td></tr>
+      <tr><td class="mono">[PAD]</td><td>把短序列补齐到等长，计算时忽略</td><td>你 cell 4 设置的 pad_token</td></tr>
+    </table>
+    <div class="analogy"><b>嵌入式类比：</b>特殊标记就是通信协议里的帧头帧尾。数据本身是 payload，标记告诉接收方“一段结束了”“这是新的一帧”。模型靠它们理解文本的结构边界。</div>
+    <p>记住一点：特殊标记也是词表里的正式成员，有自己的编号和向量，模型在训练中学会了它们的含义。</p>
+  </section>
+
+  <section id="s25">
+    <div class="sec-head"><span class="sec-num">2.5</span><h2>BPE：让词表自己长出来</h2></div>
+    <p><span class="term" tabindex="0" data-tip="BPE（Byte Pair Encoding，字节对编码）：一种子词切分算法。反复把最常相邻出现的两个碎片合并成一个新 token，直到词表达到目标大小。">BPE</span> 的想法很朴素：从最小碎片（单个字符）开始，统计哪两个碎片最常挨在一起出现，就把它们合并成一个新 token；重复这个过程，词表就一步步长大。常见词最终会合并成整块，罕见词停留在碎片状态，但永远切得开、不会出现未知词。</p>
+    <div class="card">
+      <h3>动手试：一步步看合并发生</h3>
+      <p class="hint">语料里反复出现 “low / lower / newest / widest” 这类词。点“下一步”，看最常相邻的碎片被合并：</p>
+      <div class="bpe-row" id="bpe-row"></div>
+      <p id="bpe-note" style="font-size:14.5px;min-height:28px"></p>
+      <div class="controls">
+        <button class="btn" id="bpe-next">下一步合并</button>
+        <button class="btn ghost" id="bpe-reset">重置</button>
+      </div>
+    </div>
+    <p>合并规则学好之后，遇到没见过的词也能拆：比如训练时没见过 “lowest”，但见过 “low” 和 “est”，就能切成两块理解。这就是子词方案的威力——<strong>词表有限，但能表示无限的词</strong>。</p>
+    <div class="analogy"><b>和你的笔记本对照：</b>Qwen 的分词器就是 BPE 训练出来的，词表约 15 万。你 cell 4 里 <span class="mono">AutoTokenizer.from_pretrained</span> 下载的，就是这套合并规则加词表。</div>
+  </section>
+
+  <section id="s26">
+    <div class="sec-head"><span class="sec-num">2.6</span><h2>滑动窗口：把长文本切成训练题</h2></div>
+    <p>模型训练的本质是“猜下一个 token”。怎么把一篇文章变成很多道练习题？用一个固定长度的窗口在 token 序列上滑动：窗口里的内容是<strong>输入</strong>，窗口整体右移一位就是<strong>标准答案</strong>——每个位置的答案，都是它后面的那个 token。</p>
+    <div class="card">
+      <h3>动手试：拖动窗口，看输入和答案怎么错位</h3>
+      <div class="seq" id="win-seq"></div>
+      <div class="legend">
+        <span><i style="background:rgba(91,155,213,.5)"></i>输入（给模型看的）</span>
+        <span><i style="background:rgba(232,160,69,.55)"></i>答案（每个位置要猜的下一个）</span>
+      </div>
+      <div class="controls">
+        <button class="btn" id="win-next">窗口右移一格</button>
+        <label>窗口长度 <span class="term" tabindex="0" data-tip="上下文长度（context length）：模型一次能看到的 token 数上限。窗口长度就是它。你笔记本里 max_length=256 就是这个。">context</span>
+          <input type="range" id="win-len" min="2" max="6" value="4"><span id="win-len-v" class="mono">4</span></label>
+      </div>
+      <p class="hint" style="margin-top:14px" id="win-note"></p>
+    </div>
+    <p>两个工程细节：窗口每次移动的步长叫<span class="term" tabindex="0" data-tip="步长（stride）：滑动窗口每次移动的格数。步长小于窗口长度时，相邻样本会重叠，数据利用率更高但重复计算也更多。">stride</span>，步长小则样本重叠多、题量大；切好的样本再打包成<span class="term" tabindex="0" data-tip="batch（一批）：一次喂给模型的一组样本。batch 越大方向越稳，但越吃显存。你笔记本里 batch=1，靠梯度累积模拟大 batch。">batch</span>，由 <span class="term" tabindex="0" data-tip="DataLoader：PyTorch 里负责批量取数据、打乱顺序、并行预取的组件，相当于训练数据的传送带。">DataLoader</span> 一批批送进模型。你 cell 5 里这些都封装在 SFTTrainer 内部了。</p>
+  </section>
+
+  <section id="s27">
+    <div class="sec-head"><span class="sec-num">2.7</span><h2>查表：编号变成向量</h2></div>
+    <p>编号只是下标，不能直接计算。模型内部有一张大表，叫<span class="term" tabindex="0" data-tip="嵌入矩阵（embedding matrix）：词表大小 × 向量维度的参数表。每个 token 对应一行，查表就是按编号取那一行。">嵌入矩阵</span>：词表里每个 token 占一行，每行是一串数字。拿到编号，查表取出那一行，就是这个 token 的向量。</p>
+    <div class="card">
+      <h3>动手试：点一个 token，看它查出的向量</h3>
+      <div class="matrix" id="emb-matrix"></div>
+      <div class="vec" id="emb-vec"></div>
+      <p class="hint" style="margin-top:10px" id="emb-note">示意只画了 8 维。Qwen2.5-7B 是 3584 维，词表 15 万行——光这张表就有约 5.4 亿个参数。</p>
+    </div>
+    <p>这张表不是人工填的，它是模型参数的一部分，<strong>训练时一起被调整</strong>。训练的本质之一，就是让意思相近的 token 在这张表里的行向量慢慢靠拢——2.1 节那张“词的地图”就是这么形成的。</p>
+    <div class="analogy"><b>嵌入式类比：</b>查表取行，和你用 ID 查标定表（calibration table）一模一样。区别是标定表是工程师填的，这张表是梯度下降填的。</div>
+  </section>
+
+  <section id="s28">
+    <div class="sec-head"><span class="sec-num">2.8</span><h2>加上位置：同一个词在不同位置要区分</h2></div>
+    <p>查表只告诉模型“这是什么词”，没告诉它“排在第几位”。“猫追狗”和“狗追猫”用的 token 一样，意思完全不同，所以还要给每个位置准备一个<span class="term" tabindex="0" data-tip="位置嵌入（positional embedding）：表示 token 所在位置的向量，和词向量相加后送入模型。也有模型用 RoPE 等公式现算位置信息。">位置向量</span>，和词向量<strong>逐元素相加</strong>，得到最终输入。</p>
+    <div class="card">
+      <h3>动手试：词向量 + 位置向量 = 最终输入</h3>
+      <div class="controls" style="margin-top:0">
+        <label>token
+          <select id="pos-tok" style="background:#0b101c;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:7px 10px;font:inherit">
+            <option>猫</option><option>追</option><option>狗</option>
+          </select></label>
+        <label>位置
+          <input type="range" id="pos-idx" min="0" max="5" value="0"><span id="pos-idx-v" class="mono">0</span></label>
+      </div>
+      <p class="hint" style="margin-top:16px">词向量（蓝）</p><div class="vec" id="vec-word" style="height:64px"></div>
+      <p class="hint" style="margin-top:14px">位置向量（紫）</p><div class="vec" id="vec-pos" style="height:64px"></div>
+      <p class="hint" style="margin-top:14px">相加后的最终输入（橙）</p><div class="vec" id="vec-sum" style="height:64px"></div>
+      <p class="hint" style="margin-top:12px">拖动位置滑杆：词不变，位置一变，最终输入就变——模型由此区分“谁在前、谁在后”。</p>
+    </div>
+    <p>书里用的是“可学习的位置表”：每个位置一行向量，训练时一起学。Qwen 等现代模型用的是 <span class="term" tabindex="0" data-tip="RoPE（旋转位置编码）：用三角函数把位置信息旋转进向量里，不需要位置表，对长文本外推更友好。Qwen、Llama 都用它。">RoPE</span>，思路不同但目的相同：让模型知道顺序。</p>
+  </section>
+
+  <section id="summary">
+    <div class="sec-head"><span class="sec-num">总结</span><h2>这一章在你的笔记本里对应什么</h2></div>
+    <table>
+      <tr><th>本章概念</th><th>hello-llm 笔记本里</th></tr>
+      <tr><td>BPE 分词器 + 词表</td><td class="mono">AutoTokenizer.from_pretrained(MODEL_ID)</td></tr>
+      <tr><td>特殊标记</td><td>对话模板的 <span class="mono">&lt;|im_start|&gt;</span>、你设置的 pad_token</td></tr>
+      <tr><td>滑动窗口 + batch</td><td>SFTTrainer 内部；<span class="mono">max_length=256</span> 就是窗口上限</td></tr>
+      <tr><td>嵌入矩阵查表</td><td>模型 76 亿参数里约 5.4 亿是这张表，LoRA 训练时它被冻结</td></tr>
+      <tr><td>位置编码</td><td>Qwen 用 RoPE，在模型内部自动完成</td></tr>
+    </table>
+    <p>一句话收尾：<strong>文字 → token → 编号 → 向量 → 加位置</strong>，走完这条流水线，数据才真正“进入”模型。下一章讲这些向量进去之后，模型内部怎么互相“看”——注意力机制。</p>
+  </section>
+
+  <section id="quiz" class="quiz">
+    <div class="sec-head"><span class="sec-num">测验</span><h2>三道题检验一下</h2></div>
+    <div class="card">
+      <div class="q" data-answer="1">
+        <p><strong>1. BPE 子词方案主要解决了什么问题？</strong></p>
+        <div class="opts">
+          <button class="opt">让模型训练速度更快</button>
+          <button class="opt">词表有限，但没见过的词也能拆开表示，不会变成未知词</button>
+          <button class="opt">让中文和英文用同一套编号</button>
+        </div>
+        <p class="why">对。常见词整块、罕见词拆碎片，永远切得开。</p>
+      </div>
+      <div class="q" data-answer="2">
+        <p><strong>2. 滑动窗口里，输入和标准答案的关系是？</strong></p>
+        <div class="opts">
+          <button class="opt">答案是输入的翻译</button>
+          <button class="opt">答案由人工标注</button>
+          <button class="opt">答案就是输入整体右移一位，每个位置猜下一个 token</button>
+        </div>
+        <p class="why">对。这叫自监督：不需要人工标注，文本本身既是题目又是答案。</p>
+      </div>
+      <div class="q" data-answer="0">
+        <p><strong>3. 为什么词向量还要加位置向量？</strong></p>
+        <div class="opts">
+          <button class="opt">查表只知道“是什么词”，不知道顺序，“猫追狗”和“狗追猫”会分不清</button>
+          <button class="opt">为了让向量数字更大，计算更精确</button>
+          <button class="opt">为了压缩显存</button>
+        </div>
+        <p class="why">对。顺序就是语义的一部分，必须显式告诉模型。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="next">
+    <a class="btn ghost" href="./">← 章节目录</a>
+    <span style="color:var(--muted);font-size:14px">第3章 注意力机制 · 陪读更新中</span>
+  </div>
+</main>
+<footer>
+  本页是个人学习笔记：概念顺序参考 Sebastian Raschka《Build a Large Language Model (From Scratch)》第2章，文字、图表与动画均为原创改写，不复制原书内容。原书代码与中文翻译见
+  <a href="https://github.com/MLNLP-World/LLMs-from-scratch-CN" target="_blank" rel="noopener">LLMs-from-scratch-CN</a>。
+</footer>
+<script>
+// 阅读进度条
+const prog=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+// 专有名词：手机点按切换
+document.querySelectorAll('.term').forEach(t=>t.addEventListener('click',e=>{e.stopPropagation();document.querySelectorAll('.term.show').forEach(o=>{if(o!==t)o.classList.remove('show')});t.classList.toggle('show');}));
+document.addEventListener('click',()=>document.querySelectorAll('.term.show').forEach(o=>o.classList.remove('show')));
+// 2.1 词地图
+const words=[['猫',22,30,'g1'],['狗',30,42,'g1'],['老虎',16,48,'g1'],['兔子',34,24,'g1'],['汽车',70,62,'g2'],['火车',80,74,'g2'],['飞机',64,78,'g2'],['轮船',84,56,'g2'],['代码',46,82,'g3'],['编译',56,90,'g3'],['调试',38,90,'g3']];
+const sc=document.getElementById('scatter');
+words.forEach(([w,x,y,g])=>{const d=document.createElement('span');d.className='dot '+g;d.textContent=w;d.style.left=x+'%';d.style.top=y+'%';sc.appendChild(d);});
+// 2.2 分词演示
+const tokIn=document.getElementById('tok-input'),tokOut=document.getElementById('tok-out');
+function fakeId(s){let h=0;for(const c of s)h=(h*31+c.codePointAt(0))%150000;return h;}
+function renderTok(){
+  const text=tokIn.value.trim();tokOut.innerHTML='';
+  if(!text)return;
+  const parts=text.match(/[A-Za-z]+|[0-9]+|[\u4e00-\u9fff]|[^\sA-Za-z0-9\u4e00-\u9fff]/g)||[];
+  parts.slice(0,40).forEach((p,i)=>{
+    const c=document.createElement('span');c.className='chip';c.style.animationDelay=(i*45)+'ms';
+    c.innerHTML=p.replace(/</g,'&lt;')+'<small>id '+fakeId(p)+'</small>';tokOut.appendChild(c);
+  });
+}
+tokIn.addEventListener('input',renderTok);renderTok();
+// 2.5 BPE 合并演示
+const bpeSteps=[
+  {toks:['l','o','w','</w>','l','o','w','e','r','</w>','n','e','w','e','s','t','</w>','w','i','d','e','s','t','</w>'],note:'起点：全是单个字符。统计相邻对，“e + s”出现次数最多。',merge:[12,13]},
+  {toks:['l','o','w','</w>','l','o','w','e','r','</w>','n','e','w','es','t','</w>','w','i','d','es','t','</w>'],note:'合并出新 token “es”。下一轮最常相邻的是 “es + t”。',merge:[13,14]},
+  {toks:['l','o','w','</w>','l','o','w','e','r','</w>','n','e','w','est','</w>','w','i','d','est','</w>'],note:'合并出 “est”。接着 “l + o” 最常见。',merge:[0,1]},
+  {toks:['lo','w','</w>','lo','w','e','r','</w>','n','e','w','est','</w>','w','i','d','est','</w>'],note:'合并出 “lo”。再下一步 “lo + w”。',merge:[0,1]},
+  {toks:['low','</w>','low','e','r','</w>','n','e','w','est','</w>','w','i','d','est','</w>'],note:'“low” 成型了。继续合并下去，常见词会整块进词表；罕见词停在碎片状态，但永远切得开。',merge:[]}
+];
+let bpeIdx=0;const bpeRow=document.getElementById('bpe-row'),bpeNote=document.getElementById('bpe-note'),bpeNext=document.getElementById('bpe-next');
+function renderBpe(){
+  const s=bpeSteps[bpeIdx];bpeRow.innerHTML='';
+  s.toks.forEach((t,i)=>{const d=document.createElement('span');d.className='bpe-tok'+(s.merge.includes(i)?' merging':'')+(t.length>1&&t!=='</w>'?' merged':'');d.textContent=t;bpeRow.appendChild(d);});
+  bpeNote.textContent=s.note;
+  bpeNext.disabled=bpeIdx>=bpeSteps.length-1;
+  bpeNext.textContent=bpeIdx>=bpeSteps.length-1?'合并完成':'下一步合并';
+}
+bpeNext.addEventListener('click',()=>{if(bpeIdx<bpeSteps.length-1){bpeIdx++;renderBpe();}});
+document.getElementById('bpe-reset').addEventListener('click',()=>{bpeIdx=0;renderBpe();});
+renderBpe();
+// 2.6 滑动窗口
+const seqToks=['模','型','不','识','字','只','算','数','字','。'];
+let winStart=0,winLen=4;
+const winSeq=document.getElementById('win-seq'),winNote=document.getElementById('win-note');
+function renderWin(){
+  winSeq.innerHTML='';
+  seqToks.forEach((t,i)=>{
+    const d=document.createElement('span');d.className='t';
+    if(i>=winStart&&i<winStart+winLen)d.classList.add('in');
+    if(i>winStart&&i<=winStart+winLen)d.classList.add('tg');
+    d.textContent=t;winSeq.appendChild(d);
+  });
+  const inp=seqToks.slice(winStart,winStart+winLen).join(' ');
+  const tgt=seqToks.slice(winStart+1,winStart+winLen+1).join(' ');
+  winNote.textContent='当前样本：输入 ['+inp+'] → 答案 ['+tgt+']。每个位置都在猜它右边的那个 token。';
+}
+document.getElementById('win-next').addEventListener('click',()=>{winStart=(winStart+1)%(seqToks.length-winLen);renderWin();});
+const winLenEl=document.getElementById('win-len');
+winLenEl.addEventListener('input',()=>{winLen=+winLenEl.value;document.getElementById('win-len-v').textContent=winLen;winStart=Math.min(winStart,seqToks.length-winLen-1);renderWin();});
+renderWin();
+// 2.7 嵌入矩阵查表
+const embWords=['猫','狗','汽车','代码','追','。'];
+function seededVec(seed,n){let s=seed;const v=[];for(let i=0;i<n;i++){s=(s*1103515245+12345)%2147483648;v.push((s/2147483648)*2-1);}return v;}
+const embData=embWords.map((w,i)=>({w,id:1000+i*137,vec:seededVec(42+i*7,8)}));
+const embMatrix=document.getElementById('emb-matrix'),embVec=document.getElementById('emb-vec'),embNote=document.getElementById('emb-note');
+function barColor(v){return v>=0?'linear-gradient(180deg,#5b9bd5,rgba(91,155,213,.35))':'linear-gradient(180deg,#e0784a,rgba(224,120,74,.35))';}
+function renderVec(el,vec,cls){
+  el.innerHTML='';
+  vec.forEach(v=>{const b=document.createElement('div');b.className='bar '+(cls||'');b.style.height=Math.max(6,Math.abs(v)*100)+'%';if(!cls)b.style.background=barColor(v);b.title=v.toFixed(2);el.appendChild(b);});
+}
+embData.forEach((d,i)=>{
+  const row=document.createElement('div');row.className='mrow'+(i===0?' sel':'');
+  const lab=document.createElement('span');lab.className='lab';lab.textContent=d.w+' · '+d.id;
+  lab.addEventListener('click',()=>{
+    embMatrix.querySelectorAll('.mrow').forEach(r=>r.classList.remove('sel'));row.classList.add('sel');
+    renderVec(embVec,d.vec);
+    embNote.textContent='“'+d.w+'”（id '+d.id+'）查出的向量：['+d.vec.map(v=>v.toFixed(2)).join(', ')+']。示意为 8 维，真实模型是几千维。';
+  });
+  row.appendChild(lab);
+  d.vec.forEach(v=>{const c=document.createElement('span');c.className='cell';c.textContent=v.toFixed(1);
+    c.style.background=v>=0?'rgba(91,155,213,'+(0.25+Math.abs(v)*0.6)+')':'rgba(224,120,74,'+(0.25+Math.abs(v)*0.6)+')';row.appendChild(c);});
+  embMatrix.appendChild(row);
+});
+renderVec(embVec,embData[0].vec);
+// 2.8 位置向量相加
+const posWords={'猫':seededVec(42,8),'追':seededVec(70,8),'狗':seededVec(49,8)};
+function renderPos(){
+  const w=document.getElementById('pos-tok').value;
+  const idx=+document.getElementById('pos-idx').value;
+  document.getElementById('pos-idx-v').textContent=idx;
+  const wv=posWords[w],pv=seededVec(900+idx*13,8);
+  renderVec(document.getElementById('vec-word'),wv);
+  renderVec(document.getElementById('vec-pos'),pv,'pos');
+  renderVec(document.getElementById('vec-sum'),wv.map((v,i)=>(v+pv[i])/1.6),'sum');
+}
+document.getElementById('pos-tok').addEventListener('change',renderPos);
+document.getElementById('pos-idx').addEventListener('input',renderPos);
+renderPos();
+// 测验
+document.querySelectorAll('.quiz .q').forEach(q=>{
+  const ans=+q.dataset.answer;
+  q.querySelectorAll('.opt').forEach((o,i)=>o.addEventListener('click',()=>{
+    q.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));
+    o.classList.add(i===ans?'right':'wrong');
+    if(i===ans)q.querySelector('.why').classList.add('show');
+  }));
+});
+</script>
+</body>
+</html>

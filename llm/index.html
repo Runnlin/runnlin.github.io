@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大模型陪读 · Build a Large Language Model (From Scratch) — Runnlin</title>
+<meta name="description" content="逐章陪读 Sebastian Raschka《Build a Large Language Model (From Scratch)》：图文与交互动画，简单易懂地拆解大模型原理。">
+<style>
+:root{--bg:#070a11;--panel:rgba(15,20,32,.78);--line:rgba(148,163,184,.18);--text:#e8edf5;--sec:#a9b4c6;--muted:#718096;--orange:#e0784a;--amber:#e8a045;--blue:#5b9bd5;--mono:"SF Mono","JetBrains Mono",Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.75}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(900px 520px at 12% -5%,rgba(91,155,213,.16),transparent 60%),radial-gradient(800px 500px at 92% 8%,rgba(224,120,74,.13),transparent 60%);pointer-events:none}
+a{color:var(--amber);text-decoration:none}
+.topbar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(18px,4vw,44px);background:rgba(7,10,17,.78);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--sec)}
+.topbar nav a{color:var(--sec);font-size:13.5px;margin-left:18px}
+main{position:relative;max-width:920px;margin:0 auto;padding:64px clamp(18px,4vw,40px) 80px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.3em;color:var(--orange);margin-bottom:16px}
+h1{font-size:clamp(32px,5.5vw,50px);line-height:1.18;font-weight:800}
+h1 .grad{background:linear-gradient(92deg,#7db8ec,#b3a6f5 55%,#eda06a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{margin-top:18px;color:var(--sec);font-size:16.5px;max-width:660px}
+.chapters{margin-top:44px;display:flex;flex-direction:column;gap:12px}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 24px;color:var(--text);transition:all .2s}
+a.ch:hover{border-color:rgba(232,160,69,.6);transform:translateY(-2px);text-decoration:none}
+.ch .num{font-family:var(--mono);font-size:12px;color:var(--orange);letter-spacing:.18em}
+.ch h2{font-size:19px;margin:3px 0 2px}
+.ch p{color:var(--muted);font-size:14px}
+.ch .state{font-family:var(--mono);font-size:11.5px;white-space:nowrap;color:#9fe0b8;border:1px solid rgba(86,184,123,.5);border-radius:999px;padding:4px 12px}
+.ch.todo{opacity:.55}.ch.todo .state{color:var(--muted);border-color:var(--line)}
+footer{position:relative;max-width:920px;margin:0 auto;padding:0 clamp(18px,4vw,40px) 50px;color:var(--muted);font-size:13px;line-height:1.8}
+</style>
+</head>
+<body>
+<header class="topbar"><span class="brand">RUNNLIN · LLM 陪读</span><nav><a href="../">主页</a><a href="https://github.com/MLNLP-World/LLMs-from-scratch-CN" target="_blank" rel="noopener">原仓库</a></nav></header>
+<main>
+  <p class="kicker">BUILD A LARGE LANGUAGE MODEL (FROM SCRATCH)</p>
+  <h1>大模型陪读<br><span class="grad">逐章拆开看</span></h1>
+  <p class="lede">跟着 Sebastian Raschka 的书，从零实现一个 GPT。每一章做成图文加交互动画的网页：概念用最简单的话讲，专有名词悬停就有解释。目标是把“会调 API”变成“懂原理、能改代码”。</p>
+  <div class="chapters">
+    <div class="ch todo"><div><span class="num">CHAPTER 1</span><h2>理解大型语言模型</h2><p>大模型是什么、怎么训练出来的、和传统机器学习的区别。</p></div><span class="state">待更新</span></div>
+    <a class="ch" href="ch02.html"><div><span class="num">CHAPTER 2</span><h2>处理文本数据</h2><p>token、词表、BPE、滑动窗口、embedding——文字怎样变成数字。</p></div><span class="state">已上线</span></a>
+    <div class="ch todo"><div><span class="num">CHAPTER 3</span><h2>编码注意力机制</h2><p>模型内部每个 token 怎么“看”其他 token，q/k/v 到底在算什么。</p></div><span class="state">陪读中</span></div>
+    <div class="ch todo"><div><span class="num">CHAPTER 4</span><h2>从零实现 GPT 模型</h2><p>把零件拼成完整的 GPT 架构。</p></div><span class="state">待更新</span></div>
+    <div class="ch todo"><div><span class="num">CHAPTER 5</span><h2>在无标注数据上预训练</h2><p>训练循环、loss、学习率调度——trainer.train() 的内部展开。</p></div><span class="state">待更新</span></div>
+    <div class="ch todo"><div><span class="num">CHAPTER 6</span><h2>文本分类微调</h2><p>冻结大部分层，只训练分类头。</p></div><span class="state">待更新</span></div>
+    <div class="ch todo"><div><span class="num">CHAPTER 7</span><h2>指令微调</h2><p>SFT 数据格式、评估，以及偏好对齐入门。</p></div><span class="state">待更新</span></div>
+    <div class="ch todo"><div><span class="num">APPENDIX E</span><h2>LoRA 参数高效微调</h2><p>从零实现 LoRA 补丁，对应 QLoRA 笔记本里的 lora_config。</p></div><span class="state">待更新</span></div>
+  </div>
+</main>
+<footer>个人学习笔记：概念顺序参考原书，文字、图表与动画均为原创改写。原书：Sebastian Raschka, <i>Build a Large Language Model (From Scratch)</i>, Manning 2024；中文翻译仓库见页眉链接。</footer>
+</body>
+</html>
