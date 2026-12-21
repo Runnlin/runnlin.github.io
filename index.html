@@ -1243,7 +1243,7 @@
           dial(p - vec2( 0.46,0.10), clamp(0.18 + speedFrac*0.55 + sin(uTime*0.7)*0.02,0.,1.), vec3(1.0,0.45,0.1), col);
           float blink = step(0.5, fract(uTime*uBlinkHz));
           for(int i=0;i<8;i++){
-            vec2 c = vec2(-0.525 + float(i%4)*0.35, -0.30 - float(i/4)*0.17);
+            vec2 c = vec2(-0.525 + float(i%4)*0.35, -0.245 - float(i/4)*0.155);
             vec2 lp = p - c;
             float on = uOn[i];
             if(i==7) on *= blink;
