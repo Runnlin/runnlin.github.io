@@ -216,6 +216,13 @@ footer{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 clamp
       </div>
       <p class="hint">示意数值。真实训练里这一步要在几十亿条文本上重复，权重分布才慢慢稳定成 3.2 上面那样的样子。</p>
     </div>
+    <div class="card">
+      <h3>动手试：一段话里两个“它”，各指各的</h3>
+      <p class="hint">每个 token 位置都有自己的一行注意力权重，互不干扰。点两个“它”对比：</p>
+      <div class="sent" id="multi-sent"></div>
+      <div id="multi-bars"></div>
+      <p class="hint" style="margin-top:12px" id="multi-note"></p>
+    </div>
         <div class="analogy"><b>嵌入式类比：</b>这像 CAN 总线上的报文过滤——每个节点收到所有报文，但只按 ID 相关性决定处理哪几帧、忽略哪几帧。区别是注意力的“过滤器”是软的：不是收/不收二选一，而是每帧给一个 0 到 1 的权重。</div>
   </section>
 
@@ -423,6 +430,25 @@ function renderTrain(){
 document.getElementById('train-next').addEventListener('click',()=>{if(trainIdx<trainStages.length-1){trainIdx++;renderTrain();}});
 document.getElementById('train-reset').addEventListener('click',()=>{trainIdx=0;renderTrain();});
 renderTrain();
+// 3.2 多指代演示：每个位置一行权重
+const MULTI=['猫','追','蝴蝶','，','它','累了','；','狗','在','旁边','，','它','看着'];
+const multiW={
+ 4:[0.52,0.10,0.14,0.01,0.08,0.10,0.01,0.01,0.01,0.01,0.00,0.00,0.01],
+ 12:[0.06,0.03,0.04,0.01,0.05,0.03,0.01,0.50,0.04,0.10,0.01,0.08,0.04]
+};
+const multiBox=document.getElementById('multi-sent');
+MULTI.forEach((w,i)=>{
+  const d=document.createElement('span');d.className='w';d.textContent=w;
+  if(multiW[i])d.addEventListener('click',()=>{
+    [...multiBox.children].forEach((c,j)=>c.classList.toggle('sel',j===i));
+    bars(document.getElementById('multi-bars'),multiW[i],MULTI);
+    document.getElementById('multi-note').textContent=i===4
+      ?'第一个“它”（位置4）权重最高的是“猫”——它指猫。注意它看不到后面的“狗”（因果掩码）。'
+      :'第二个“它”（位置12）权重最高的是“狗”——同是“它”这个词，位置不同、上下文不同，算出的权重完全不同。';
+  });
+  multiBox.appendChild(d);
+});
+multiBox.children[4].click();
 // 3.3 简化版自注意力：真实点积+softmax 计算（示意向量）
 const vec={'那只':[0.2,0.8,0.1],'猫':[0.9,0.7,0.2],'在':[0.1,0.2,0.6],'院子':[0.3,0.1,0.9],'里':[0.1,0.3,0.7],'追':[0.8,0.2,0.3],'蝴蝶':[0.7,0.6,0.4],'累得':[0.5,0.4,0.2],'趴下':[0.6,0.5,0.3],'它':[0.85,0.65,0.15],'睡着':[0.55,0.45,0.25],'了':[0.15,0.25,0.35]};
 function softmax(a){const m=Math.max(...a);const e=a.map(v=>Math.exp(v-m));const s=e.reduce((x,y)=>x+y,0);return e.map(v=>v/s);}
