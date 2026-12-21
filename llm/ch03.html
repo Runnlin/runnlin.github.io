@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第3章 注意力机制 · 大模型陪读 — Runnlin</title>
+<meta name="description" content="用图文和交互动画理解自注意力、Q/K/V、因果掩码与多头注意力：每个 token 怎样决定该看谁、看多少。">
+<style>
+:root{--bg:#070a11;--panel:rgba(15,20,32,.78);--panel2:rgba(20,27,43,.9);--line:rgba(148,163,184,.18);--text:#e8edf5;--sec:#a9b4c6;--muted:#718096;--orange:#e0784a;--amber:#e8a045;--blue:#5b9bd5;--green:#56b87b;--violet:#9b8cf2;--mono:"SF Mono","JetBrains Mono",Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.75;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(900px 520px at 12% -5%,rgba(91,155,213,.16),transparent 60%),radial-gradient(800px 500px at 92% 8%,rgba(224,120,74,.13),transparent 60%),radial-gradient(700px 700px at 50% 110%,rgba(155,140,242,.10),transparent 60%);pointer-events:none;z-index:0}
+a{color:var(--amber);text-decoration:none}a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(18px,4vw,44px);background:rgba(7,10,17,.78);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.topbar .brand{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--sec)}
+.topbar nav{display:flex;gap:18px;font-size:13.5px}.topbar nav a{color:var(--sec)}.topbar nav a:hover{color:#fff;text-decoration:none}
+.progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--violet),var(--orange));width:0;z-index:60}
+main{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 clamp(18px,4vw,40px) 90px}
+.hero{padding:72px 0 30px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.3em;color:var(--orange);margin-bottom:16px}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.15;font-weight:800;letter-spacing:-.01em}
+h1 .grad{background:linear-gradient(92deg,#7db8ec,#b3a6f5 55%,#eda06a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{margin-top:20px;font-size:17px;color:var(--sec);max-width:680px}
+.lede strong{color:var(--text)}
+.pipe{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:38px 0 8px}
+.pipe .node{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13.5px;animation:pulse 3.6s ease-in-out infinite}
+.pipe .node b{display:block;font-size:15px}
+.pipe .node span{color:var(--muted);font-size:12px;font-family:var(--mono)}
+.pipe .arr{color:var(--orange);font-family:var(--mono);animation:nudge 1.8s ease-in-out infinite}
+.pipe .node:nth-child(3){animation-delay:.45s}.pipe .node:nth-child(5){animation-delay:.9s}.pipe .node:nth-child(7){animation-delay:1.35s}.pipe .node:nth-child(9){animation-delay:1.8s}
+@keyframes pulse{0%,100%{border-color:var(--line);transform:translateY(0)}50%{border-color:rgba(232,160,69,.65);transform:translateY(-3px)}}
+@keyframes nudge{0%,100%{transform:translateX(0);opacity:.55}50%{transform:translateX(3px);opacity:1}}
+section{margin-top:64px;scroll-margin-top:84px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:14px}
+.sec-num{font-family:var(--mono);font-size:13px;color:var(--orange);border:1px solid rgba(224,120,74,.45);border-radius:999px;padding:2px 11px;white-space:nowrap}
+h2{font-size:clamp(23px,3.6vw,30px);font-weight:750}
+p{color:var(--sec);margin:12px 0;font-size:16px}
+p strong,li strong{color:var(--text)}
+ul{color:var(--sec);margin:10px 0 10px 22px;font-size:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px clamp(16px,3vw,28px);margin:22px 0;backdrop-filter:blur(10px)}
+.card h3{font-size:16px;margin-bottom:12px}
+.card .hint{font-size:13px;color:var(--muted)}
+.term{color:#f0c48c;border-bottom:1px dashed rgba(232,160,69,.75);cursor:help;position:relative;white-space:nowrap}
+.term::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);width:max-content;max-width:min(300px,78vw);white-space:normal;background:#131b2c;border:1px solid rgba(232,160,69,.4);border-radius:12px;padding:10px 13px;font-size:13px;line-height:1.6;color:#e8edf5;box-shadow:0 16px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:all .18s ease;z-index:40;font-weight:400}
+.term:hover::after,.term:focus::after,.term.show::after{opacity:1;transform:translate(-50%,0)}
+.analogy{border-left:3px solid var(--amber);background:rgba(232,160,69,.07);border-radius:0 12px 12px 0;padding:13px 18px;margin:18px 0;color:var(--sec);font-size:15px}
+.analogy b{color:var(--amber)}
+input[type=text]{width:100%;background:#0b101c;border:1px solid var(--line);border-radius:12px;color:var(--text);font:inherit;font-size:16px;padding:13px 16px;outline:none}
+input[type=text]:focus{border-color:var(--amber)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;min-height:44px}
+.chip{font-family:var(--mono);font-size:14px;background:rgba(91,155,213,.14);border:1px solid rgba(91,155,213,.45);border-radius:10px;padding:7px 12px;animation:pop .35s cubic-bezier(.22,1,.36,1) both}
+.chip small{display:block;color:var(--muted);font-size:11px;text-align:center}
+.chip.special{background:rgba(155,140,242,.15);border-color:rgba(155,140,242,.55)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.92)}to{opacity:1;transform:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;background:rgba(224,120,74,.14);border:1px solid rgba(224,120,74,.55);color:#f3c3ab;font:inherit;font-size:14px;border-radius:999px;padding:9px 20px;cursor:pointer;transition:all .18s}
+.btn:hover{background:rgba(224,120,74,.26);transform:translateY(-1px)}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+.btn.ghost{background:none;border-color:var(--line);color:var(--sec)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.controls label{font-size:13.5px;color:var(--sec);display:flex;align-items:center;gap:8px}
+input[type=range]{accent-color:var(--orange);width:130px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:14px 0}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;color:var(--sec)}
+th{color:var(--text);font-weight:650}
+td.mono,th.mono{font-family:var(--mono)}
+.scatter{position:relative;height:260px;overflow:visible;background:radial-gradient(circle at 30% 35%,rgba(86,184,123,.08),transparent 45%),radial-gradient(circle at 74% 68%,rgba(91,155,213,.09),transparent 45%),#0b101c;border:1px solid var(--line);border-radius:14px}
+.dot{position:absolute;transform:translate(-50%,-50%);font-size:13px;background:rgba(20,27,43,.92);border:1px solid var(--line);border-radius:999px;padding:3px 11px;cursor:default;transition:all .2s}
+.dot:hover{border-color:var(--amber);transform:translate(-50%,-50%) scale(1.12);z-index:2}
+.dot.g1{color:#9fe0b8}.dot.g2{color:#a8cdf0}.dot.g3{color:#f3c3ab}
+.bpe-row{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.bpe-tok{font-family:var(--mono);font-size:15px;background:#0b101c;border:1px solid var(--line);border-radius:9px;padding:7px 11px;transition:all .3s}
+.bpe-tok.merging{border-color:var(--amber);background:rgba(232,160,69,.18);transform:translateY(-3px)}
+.bpe-tok.merged{border-color:rgba(86,184,123,.6);background:rgba(86,184,123,.13)}
+.seq{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.seq .t{font-family:var(--mono);font-size:14px;border:1px solid var(--line);border-radius:9px;padding:7px 10px;color:var(--muted);transition:all .3s;background:#0b101c}
+.seq .t.in{color:#cfe5fa;border-color:rgba(91,155,213,.7);background:rgba(91,155,213,.16)}
+.seq .t.tg{color:#ffe1c2;border-color:rgba(232,160,69,.85);background:rgba(232,160,69,.18)}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--sec)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.matrix{display:grid;gap:5px;margin:16px 0;overflow-x:auto;padding-bottom:6px}
+.mrow{display:grid;grid-template-columns:92px repeat(8,44px);gap:5px;align-items:center;min-width:480px}
+.mrow .lab{font-family:var(--mono);font-size:12.5px;white-space:nowrap;color:var(--sec);cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:6px 8px;text-align:center;background:#0b101c;transition:all .2s}
+.mrow .lab:hover{border-color:var(--amber);color:#fff}
+.mrow.sel .lab{border-color:var(--amber);color:#ffd9a8;background:rgba(232,160,69,.14)}
+.cell{height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.85);transition:all .3s;opacity:.45}
+.mrow.sel .cell{opacity:1;transform:scale(1.06)}
+.vec{display:flex;gap:5px;align-items:flex-end;height:92px;margin-top:14px}
+.vec .bar{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--blue),rgba(91,155,213,.35));transition:height .5s cubic-bezier(.22,1,.36,1);position:relative;min-height:4px}
+.vec .bar.pos{background:linear-gradient(180deg,var(--violet),rgba(155,140,242,.35))}
+.vec .bar.sum{background:linear-gradient(180deg,var(--orange),rgba(224,120,74,.35))}
+.quiz .q{margin:20px 0}
+.quiz .opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.quiz .opt{text-align:left;background:#0b101c;border:1px solid var(--line);color:var(--sec);font:inherit;font-size:15px;border-radius:12px;padding:11px 16px;cursor:pointer;transition:all .18s}
+.quiz .opt:hover{border-color:var(--amber);color:var(--text)}
+.quiz .opt.right{border-color:var(--green);background:rgba(86,184,123,.13);color:#c9efd6}
+.quiz .opt.wrong{border-color:#e05a4a;background:rgba(224,90,74,.12);color:#f6c9c2}
+.quiz .why{display:none;font-size:14px;color:var(--muted);margin-top:8px}
+.quiz .why.show{display:block}
+.next{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:70px;border-top:1px solid var(--line);padding-top:28px}
+footer{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 clamp(18px,4vw,40px) 50px;color:var(--muted);font-size:13px;line-height:1.8}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.toc a{font-size:13px;color:var(--sec);border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:rgba(15,20,32,.6)}
+.toc a:hover{color:#fff;border-color:var(--amber);text-decoration:none}
+
+.scatter{cursor:crosshair}
+.radius-circle{position:absolute;border:1.5px dashed rgba(232,160,69,.85);background:rgba(232,160,69,.07);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;transition:width .15s,height .15s;z-index:1}
+.dot{z-index:2}
+.dot.near{border-color:var(--amber);background:rgba(232,160,69,.22);color:#ffe1c2;transform:translate(-50%,-50%) scale(1.14);box-shadow:0 0 0 4px rgba(232,160,69,.14)}
+.dot.far{opacity:.32}
+.near-list{font-size:14px;color:var(--sec);min-height:26px;margin-top:12px}
+.near-list b{color:#ffd9a8}
+.lanes{display:grid;gap:8px;margin:16px 0;overflow-x:auto;padding-bottom:6px}
+.lane{display:grid;grid-auto-flow:column;grid-auto-columns:52px;gap:6px;align-items:center;min-width:560px}
+.lane .lane-lab{grid-column:1/3;font-size:13px;color:var(--sec);font-family:var(--mono)}
+.lane .slot{height:44px;border:1px dashed rgba(148,163,184,.22);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:15px;color:var(--muted);background:rgba(11,16,28,.5);transition:all .35s;position:relative}
+.lane .slot.in{color:#cfe5fa;border:1px solid rgba(91,155,213,.75);background:rgba(91,155,213,.17)}
+.lane .slot.tg{color:#ffe1c2;border:1px solid rgba(232,160,69,.85);background:rgba(232,160,69,.18)}
+.lane .slot.both{color:#fff;border:1px solid rgba(155,140,242,.9);background:linear-gradient(135deg,rgba(91,155,213,.35) 0 50%,rgba(232,160,69,.35) 50% 100%)}
+.lane .slot small{position:absolute;bottom:2px;right:5px;font-size:9px;color:rgba(255,255,255,.65)}
+.sim-row{display:grid;grid-template-columns:110px 1fr 52px;gap:12px;align-items:center;font-size:14px;color:var(--sec);margin:9px 0}
+.sim-track{height:10px;background:#0b101c;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.sim-fill{height:100%;width:0;border-radius:999px;transition:width .6s cubic-bezier(.22,1,.36,1)}
+.seats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.seat{background:#0b101c;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center;transition:all .35s}
+.seat .seat-no{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:var(--muted)}
+.seat .seat-tok{font-size:30px;font-weight:800;margin:6px 0 2px}
+.seat .seat-role{font-size:13px;color:var(--amber);min-height:22px}
+.seat.hl{border-color:rgba(232,160,69,.75);box-shadow:0 0 0 4px rgba(232,160,69,.10)}
+.mini-vec{display:flex;gap:3px;align-items:flex-end;height:38px;margin-top:8px}
+.mini-vec i{flex:1;border-radius:3px 3px 0 0;min-height:3px;transition:height .45s}
+.eq{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.9}
+.eq b{color:var(--text)}
+@media(max-width:640px){.seats{grid-template-columns:1fr}}
+@media(max-width:640px){.pipe .arr{display:none}.mrow{grid-template-columns:78px repeat(8,40px)}}
+
+.heat{display:grid;gap:4px;margin:16px 0;overflow-x:auto;padding-bottom:6px}
+.hrow{display:grid;grid-auto-flow:column;grid-auto-columns:56px;gap:4px;align-items:center;min-width:520px}
+.hrow .hlab{font-family:var(--mono);font-size:13px;color:var(--sec);text-align:right;padding-right:8px;cursor:pointer}
+.hrow .hlab:hover{color:#fff}
+.hcell{height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11.5px;color:rgba(255,255,255,.9);transition:all .3s}
+.hcell.masked{background:rgba(148,163,184,.07)!important;color:var(--muted)}
+.hrow.sel .hcell{outline:1px solid rgba(232,160,69,.7)}
+.formula{font-family:var(--mono);background:#0b101c;border:1px solid var(--line);border-radius:14px;padding:18px 22px;font-size:15.5px;text-align:center;margin:18px 0;color:var(--text);overflow-x:auto;white-space:nowrap}
+.formula .hl{color:var(--amber)}
+.sent{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.sent .w{font-size:17px;border:1px solid var(--line);border-radius:11px;padding:8px 14px;background:#0b101c;cursor:pointer;transition:all .25s}
+.sent .w:hover{border-color:var(--amber)}
+.sent .w.sel{border-color:var(--amber);background:rgba(232,160,69,.16);color:#ffe1c2}
+.sent .w.att{border-color:rgba(91,155,213,.8);background:rgba(91,155,213,.18)}
+.qkv{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.qkv .box{background:#0b101c;border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.qkv .box .big{font-family:var(--mono);font-size:30px;font-weight:800}
+.qkv .box p{font-size:14px;margin:6px 0 0}
+@media(max-width:640px){.qkv{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <span class="brand">RUNNLIN · LLM 陪读</span>
+  <nav><a href="../">主页</a><a href="./">章节目录</a><a href="https://github.com/MLNLP-World/LLMs-from-scratch-CN" target="_blank" rel="noopener">原仓库</a></nav>
+</header>
+<main>
+  <div class="hero">
+    <p class="kicker">BUILD A LARGE LANGUAGE MODEL (FROM SCRATCH) · CHAPTER 3</p>
+    <h1>第3章 注意力机制<br><span class="grad">每个词决定该看谁</span></h1>
+    <p class="lede">上一章把文字变成了向量，但每个向量只知道“自己是谁”，不知道上下文。这一章解决：<strong>每个 token 怎样从其他 token 那里收集信息</strong>——看谁、看多少，由它自己算出来。这是 Transformer 的心脏。</p>
+    <div class="pipe" aria-label="本章流水线">
+      <div class="node"><b>输入向量</b><span>embeddings</span></div><span class="arr">→</span>
+      <div class="node"><b>生成 Q/K/V</b><span>projections</span></div><span class="arr">→</span>
+      <div class="node"><b>算相关分</b><span>Q·K scores</span></div><span class="arr">→</span>
+      <div class="node"><b>归一化权重</b><span>softmax</span></div><span class="arr">→</span>
+      <div class="node"><b>加权汇总</b><span>weighted V</span></div>
+    </div>
+    <nav class="toc">
+      <a href="#s31">3.1 长序列难题</a><a href="#s32">3.2 注意力直觉</a><a href="#s33">3.3 简化版自注意力</a><a href="#s34">3.4 Q/K/V</a><a href="#s35">3.5 因果掩码</a><a href="#s36">3.6 多头注意力</a><a href="#quiz">小测验</a>
+    </nav>
+    <p class="hint" style="color:var(--muted);font-size:13px;margin-top:18px">带虚线下划线的词是专有名词，鼠标悬停（手机上点一下）看人话解释。</p>
+  </div>
+
+  <section id="s31">
+    <div class="sec-head"><span class="sec-num">3.1</span><h2>先看问题：长句子里，远处的信息怎么传过来</h2></div>
+    <p>理解一句话经常要联系很远的词：“那只<strong>猫</strong>在院子里追了一下午蝴蝶，累得趴在地上，<strong>它</strong>很快就睡着了。”要知道“它”指谁，得回头看十几个词之前的“猫”。</p>
+    <p>注意力出现之前的主流做法是 <span class="term" tabindex="0" data-tip="RNN（循环神经网络）：逐个读 token，把信息压缩进一个不断更新的状态向量里。读得越远，早期信息被冲淡得越厉害。">RNN</span>：像传话游戏一样逐个读词，信息一站站往后传。传的站数越多，早期信息越模糊，而且必须串行、没法并行。</p>
+    <div class="card">
+      <h3>动手试：点任意词，看信息要走多远</h3>
+      <div class="sent" id="dist-sent"></div>
+      <p class="near-list" id="dist-note">点一个词试试。</p>
+    </div>
+    <p>注意力的解法：<strong>每个词直接和所有词打交道</strong>，距离多远都是一步。这就是它取代 RNN 的根本原因——长距离依赖一步直达，还能全并行计算（GPU 最喜欢）。</p>
+  </section>
+
+  <section id="s32">
+    <div class="sec-head"><span class="sec-num">3.2</span><h2>注意力直觉：给每个词分配“关注度”</h2></div>
+    <p>所谓注意力，就是当前词在理解自己时，给句子里每个词分配一个权重：相关的多看几眼，无关的少看。权重加起来等于 1。</p>
+    <div class="card">
+      <h3>动手试：点一个词，看它关注谁</h3>
+      <div class="sent" id="att-sent"></div>
+      <div id="att-bars"></div>
+      <p class="hint" style="margin-top:12px">示意权重。真实权重由下一节的计算产生，不是人工标注的——模型在训练中自己学会“它”该关注“猫”。</p>
+    </div>
+    <div class="analogy"><b>嵌入式类比：</b>这像 CAN 总线上的报文过滤——每个节点收到所有报文，但只按 ID 相关性决定处理哪几帧、忽略哪几帧。区别是注意力的“过滤器”是软的：不是收/不收二选一，而是每帧给一个 0 到 1 的权重。</div>
+  </section>
+
+  <section id="s33">
+    <div class="sec-head"><span class="sec-num">3.3</span><h2>简化版自注意力：先算相关分，再加权汇总</h2></div>
+    <p>先看一个没有可学习参数的简化版，理解骨架。每个 token 做两件事：</p>
+    <ul>
+      <li><strong>算相关分</strong>：拿自己的向量和每个 token 的向量做<span class="term" tabindex="0" data-tip="点积：两个向量对应位置相乘再求和。方向越接近点积越大——和上一章余弦相似度是亲戚，只是没除以长度。">点积</span>，分越高越相关。</li>
+      <li><strong>加权汇总</strong>：相关分经 <span class="term" tabindex="0" data-tip="softmax：把一组任意分数变成加起来等于 1 的权重。分数差距会被放大：最高的拿走大部分权重。">softmax</span> 变成权重，再按权重把所有 token 的向量加权平均，得到融合了上下文的新向量。</li>
+    </ul>
+    <div class="card">
+      <h3>动手试：选一个 token，看它怎么算</h3>
+      <div class="sent" id="simple-sent"></div>
+      <div id="simple-bars"></div>
+      <p class="hint" style="margin-top:12px" id="simple-note"></p>
+    </div>
+    <p>这个简化版有个毛病：相关分直接用词向量算，“谁和谁相关”被词义锁死了，模型没法学“代词该找名词”这类语法关系。下一节的 Q/K/V 就是来解决这个问题的。</p>
+  </section>
+
+  <section id="s34">
+    <div class="sec-head"><span class="sec-num">3.4</span><h2>Q/K/V：每个词准备三张“名片”</h2></div>
+    <p>正式版里，每个 token 的向量先乘上三个可学习的矩阵，生成三个不同的向量：</p>
+    <div class="qkv">
+      <div class="box"><div class="big" style="color:var(--amber)">Q</div><p><strong>Query 查询</strong><br>“我在找什么样的词？”</p></div>
+      <div class="box"><div class="big" style="color:var(--blue)">K</div><p><strong>Key 键</strong><br>“我是什么类型的词？”<br>相当于挂在身上的标签</p></div>
+      <div class="box"><div class="big" style="color:var(--green)">V</div><p><strong>Value 值</strong><br>“如果关注我，你能拿到什么内容？”</p></div>
+    </div>
+    <p>计算分三步：我的 Q 和每个词的 K 做点积得到相关分 → softmax 变成权重 → 按权重汇总每个词的 V。三个矩阵 <span class="mono">Wq、Wk、Wv</span> 是训练出来的参数，模型由此学会“代词的 Q 该去匹配名词的 K”这类规则。</p>
+    <div class="formula">Attention(Q,K,V) = softmax( <span class="hl">Q·K<sup>T</sup> / √d<sub>k</sub></span> ) · V</div>
+    <p>公式里除以 <span class="mono">√d<sub>k</sub></span>（向量维度的平方根）叫<span class="term" tabindex="0" data-tip="缩放点积注意力：维度越大点积数值越大，softmax 会被推到极端（一家独大、梯度消失）。除以 √d 把分数拉回合理范围。">缩放</span>：维度高时点积会变得很大，softmax 输出会极端到只剩一个词有权重、梯度也传不动。除一下，把分数压回温和区间。</p>
+    <div class="card">
+      <h3>动手试：一步步走完一次注意力计算</h3>
+      <p class="hint">以“它”为例，看它怎样找到“猫”：</p>
+      <div class="bpe-row" id="qkv-row"></div>
+      <p id="qkv-note" style="font-size:15px;min-height:52px"></p>
+      <div class="controls">
+        <button class="btn" id="qkv-next">下一步</button>
+        <button class="btn ghost" id="qkv-reset">重置</button>
+      </div>
+    </div>
+    <div class="analogy"><b>类比检索系统：</b>Q 是你的搜索词，K 是每篇文档的标题标签，V 是文档正文。先拿搜索词和所有标题比相关性，再按相关性把正文内容加权拼起来——和搜索引擎的逻辑一模一样，只不过这里全是向量运算。</div>
+  </section>
+
+  <section id="s35">
+    <div class="sec-head"><span class="sec-num">3.5</span><h2>因果掩码：不许偷看未来</h2></div>
+    <p>训练目标是猜下一个词。如果模型在算当前位置时能看到后面的词，等于考试时偷看答案，学不到真本事。所以 GPT 类模型加了<span class="term" tabindex="0" data-tip="因果掩码（causal mask）：把注意力分数矩阵的上三角（未来位置）设为负无穷，softmax 后权重为 0。每个 token 只能关注自己和之前的 token。">因果掩码</span>：每个 token 只能关注自己和之前的 token，未来的权重强制为 0。</p>
+    <div class="card">
+      <h3>动手试：注意力权重矩阵长这样</h3>
+      <p class="hint">行 = 正在理解的词，列 = 被关注的词。点行首的词高亮那一行：</p>
+      <div class="heat" id="mask-heat"></div>
+      <p class="hint">右上三角全是 0——这就是掩码。实现上是在 softmax 之前把这些位置设为负无穷，softmax 后自然变成 0。</p>
+      <h3 style="margin-top:26px">Dropout：训练时随机“闭眼”</h3>
+      <p style="font-size:15px"><span class="term" tabindex="0" data-tip="Dropout：训练时以概率 p 随机把一部分权重清零（其余放大补偿），防止模型过度依赖某几个词。推理时关闭，全部权重正常工作。">Dropout</span> 是真实的训练超参数：每一步随机把一部分注意力权重清零，逼模型不要死盯某一个词。下面滑杆调的就是它（仅训练时生效）：</p>
+      <div class="controls">
+        <label>dropout 概率 p <input type="range" id="drop-p" min="0" max="0.5" step="0.05" value="0.1"><span id="drop-p-v" class="mono">0.10</span></label>
+        <button class="btn ghost" id="drop-reroll">重新随机一次</button>
+      </div>
+      <div class="heat" id="drop-heat"></div>
+    </div>
+  </section>
+
+  <section id="s36">
+    <div class="sec-head"><span class="sec-num">3.6</span><h2>多头注意力：同时用多种眼光看句子</h2></div>
+    <p>一组 Q/K/V 只能学一种关注模式。但语言里关系很多：代词指代、动词找主语、形容词修饰名词、相邻词的搭配……所以把注意力复制多份并行运行，每份叫一个<span class="term" tabindex="0" data-tip="注意力头（head）：一组独立的 Q/K/V 投影。每个头学一种关注模式，多个头的结果拼接后再融合。头数是模型结构参数，如 Qwen2.5-7B 有 28 个头。">头</span>，各学各的，最后把结果拼接起来再融合。</p>
+    <div class="card">
+      <h3>动手试：切换不同的头，看关注模式怎么变</h3>
+      <div class="controls" style="margin-top:0" id="head-btns">
+        <button class="btn" data-head="0">头1 · 指代关系</button>
+        <button class="btn ghost" data-head="1">头2 · 语法关系</button>
+        <button class="btn ghost" data-head="2">头3 · 相邻搭配</button>
+      </div>
+      <div class="heat" id="head-heat"></div>
+      <p class="hint" id="head-note"></p>
+    </div>
+    <p>工程上不是真的复制多份代码跑多次，而是把向量维度切成几段、一次矩阵乘法算完所有头——结果等价，速度快得多。头数是结构参数：书里的小模型用 12 个头，Qwen2.5-7B 用 28 个。</p>
+  </section>
+
+  <section id="summary">
+    <div class="sec-head"><span class="sec-num">总结</span><h2>本章回顾</h2></div>
+    <ul>
+      <li><strong>为什么需要注意力</strong>：长距离依赖一步直达，且可并行，取代 RNN 的传话式传递。</li>
+      <li><strong>骨架</strong>：算相关分 → softmax 成权重 → 加权汇总。</li>
+      <li><strong>Q/K/V</strong>：查询、标签、内容三张名片，由可学习矩阵生成，模型自己学会关注规则；除以 √d 防止 softmax 过极端。</li>
+      <li><strong>因果掩码</strong>：不许看未来，保证“猜下一个词”的训练成立；dropout 防过度依赖。</li>
+      <li><strong>多头</strong>：多种关注模式并行，拼接融合。</li>
+    </ul>
+    <p>注意力让每个 token 的向量融合了上下文。下一章把注意力、<span class="term" tabindex="0" data-tip="前馈网络（FFN）：注意力之后对每个 token 独立做的两层全连接变换，负责加工和存储知识。">前馈网络</span>、<span class="term" tabindex="0" data-tip="残差连接：把子层的输入直接加到输出上，给梯度留一条高速公路，深层网络才训得动。">残差连接</span>等零件拼成完整的 GPT。</p>
+  </section>
+
+  <section id="quiz" class="quiz">
+    <div class="sec-head"><span class="sec-num">测验</span><h2>三道题检验一下</h2></div>
+    <div class="card">
+      <div class="q" data-answer="1">
+        <p><strong>1. Q、K、V 分别是什么？</strong></p>
+        <div class="opts">
+          <button class="opt">三个不同的词向量表</button>
+          <button class="opt">查询（我在找什么）、键（我是什么标签）、值（我提供的内容）</button>
+          <button class="opt">输入、中间结果、输出</button>
+        </div>
+        <p class="why">对。Q 和 K 算相关性，V 负责被汇总。</p>
+      </div>
+      <div class="q" data-answer="2">
+        <p><strong>2. 因果掩码的作用是？</strong></p>
+        <div class="opts">
+          <button class="opt">加快计算速度</button>
+          <button class="opt">减少显存占用</button>
+          <button class="opt">禁止 token 关注未来的词，防止训练时偷看答案</button>
+        </div>
+        <p class="why">对。猜下一个词的训练，全靠这个掩码保证公平。</p>
+      </div>
+      <div class="q" data-answer="0">
+        <p><strong>3. 为什么要多头？</strong></p>
+        <div class="opts">
+          <button class="opt">一组 Q/K/V 只能学一种关注模式，多头并行学指代、语法、搭配等多种关系</button>
+          <button class="opt">为了让模型参数更多</button>
+          <button class="opt">为了处理更长的句子</button>
+        </div>
+        <p class="why">对。多头 = 多种眼光同时看，最后拼接融合。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="next">
+    <a class="btn ghost" href="ch02.html">← 第2章</a>
+    <span style="color:var(--muted);font-size:14px">第4章 从零实现 GPT · 陪读更新中</span>
+  </div>
+</main>
+<footer>
+  本页是个人学习笔记：概念顺序参考 Sebastian Raschka《Build a Large Language Model (From Scratch)》第3章，文字、图表与动画均为原创改写，不复制原书内容。原书代码与中文翻译见
+  <a href="https://github.com/MLNLP-World/LLMs-from-scratch-CN" target="_blank" rel="noopener">LLMs-from-scratch-CN</a>。
+</footer>
+<script>
+const prog=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+document.querySelectorAll('.term').forEach(t=>t.addEventListener('click',e=>{e.stopPropagation();document.querySelectorAll('.term.show').forEach(o=>{if(o!==t)o.classList.remove('show')});t.classList.toggle('show');}));
+document.addEventListener('click',()=>document.querySelectorAll('.term.show').forEach(o=>o.classList.remove('show')));
+
+const SENT=['那只','猫','在','院子','里','追','蝴蝶','累得','趴下','它','睡着','了'];
+function sentEl(id,onClick){
+  const box=document.getElementById(id);
+  SENT.forEach((w,i)=>{const d=document.createElement('span');d.className='w';d.textContent=w;
+    d.addEventListener('click',()=>onClick(i,box));box.appendChild(d);});
+  return box;
+}
+function bars(el,weights,labels){
+  el.innerHTML=weights.map((v,i)=>'<div class="sim-row"><span>'+labels[i]+'</span><div class="sim-track"><div class="sim-fill" style="background:'+(v>0.3?'var(--green)':v>0.12?'var(--amber)':'var(--blue)')+';width:'+(v*100)+'%"></div></div><span class="mono">'+v.toFixed(2)+'</span></div>').join('');
+}
+// 3.1 距离演示
+const distNote=document.getElementById('dist-note');
+sentEl('dist-sent',(i,box)=>{
+  [...box.children].forEach((c,j)=>c.classList.toggle('sel',j===i));
+  const far=Math.max(i,SENT.length-1-i);
+  distNote.innerHTML='「'+SENT[i]+'」想联系最远的词：RNN 要传 <b>'+far+' 站</b>（信息逐站稀释），注意力只需 <b>1 步</b>直达。';
+});
+// 3.2 注意力权重示意
+const attW={
+ 9:[0.02,0.55,0.03,0.05,0.01,0.08,0.04,0.06,0.10,0.04,0.01,0.01],
+ 5:[0.03,0.38,0.02,0.10,0.02,0.05,0.30,0.03,0.02,0.02,0.02,0.01],
+ 1:[0.25,0.10,0.08,0.12,0.03,0.15,0.10,0.04,0.05,0.04,0.03,0.01]
+};
+function defaultW(i){return SENT.map((_,j)=>j===i?0.34:Math.max(0.01,0.22-Math.abs(j-i)*0.035)).map(v=>v).map((v,_,a)=>v/a.reduce((x,y)=>x+y,0));}
+const attBars=document.getElementById('att-bars');
+function showAtt(i,box){
+  const w=attW[i]||defaultW(i);
+  [...box.children].forEach((c,j)=>{c.classList.toggle('sel',j===i);c.classList.toggle('att',j!==i&&w[j]>0.2);});
+  bars(attBars,w,SENT);
+}
+const attBox=sentEl('att-sent',showAtt);showAtt(9,attBox);
+// 3.3 简化版自注意力：真实点积+softmax 计算（示意向量）
+const vec={'那只':[0.2,0.8,0.1],'猫':[0.9,0.7,0.2],'在':[0.1,0.2,0.6],'院子':[0.3,0.1,0.9],'里':[0.1,0.3,0.7],'追':[0.8,0.2,0.3],'蝴蝶':[0.7,0.6,0.4],'累得':[0.5,0.4,0.2],'趴下':[0.6,0.5,0.3],'它':[0.85,0.65,0.15],'睡着':[0.55,0.45,0.25],'了':[0.15,0.25,0.35]};
+function softmax(a){const m=Math.max(...a);const e=a.map(v=>Math.exp(v-m));const s=e.reduce((x,y)=>x+y,0);return e.map(v=>v/s);}
+const simpleBars=document.getElementById('simple-bars'),simpleNote=document.getElementById('simple-note');
+function showSimple(i,box){
+  [...box.children].forEach((c,j)=>c.classList.toggle('sel',j===i));
+  const q=vec[SENT[i]];
+  const scores=SENT.map(w=>vec[w].reduce((s,v,j)=>s+v*q[j],0));
+  const w=softmax(scores);
+  bars(simpleBars,w,SENT);
+  const top=w.indexOf(Math.max(...w));
+  simpleNote.textContent='「'+SENT[i]+'」的向量与每个词做点积 → softmax → 权重。最高的是「'+SENT[top]+'」（'+w[top].toFixed(2)+'）。最后按这些权重把所有词向量加权平均，就是「'+SENT[i]+'」融合上下文后的新向量。';
+}
+const simpleBox=sentEl('simple-sent',showSimple);showSimple(9,simpleBox);
+// 3.4 QKV 步进
+const qkvSteps=[
+ {toks:['它 的向量','× Wq','→ Q「找名词」'],note:'第1步：生成查询。“它”的向量乘矩阵 Wq，得到 Q——可以理解为它在说：我在找一个名词来指代。'},
+ {toks:['每个词 × Wk','→ K 标签','猫:K=名词','追:K=动词','院子:K=地点'],note:'第2步：每个词生成自己的 K 标签。“猫”的 K 是“名词”类型，正好对上“它”的查询。'},
+ {toks:['Q·K 猫 = 8.2','Q·K 追 = 1.1','Q·K 院子 = 2.4','÷ √d 缩放'],note:'第3步：Q 与每个 K 做点积算相关分，再除以 √d 缩放，防止分数过大。'},
+ {toks:['softmax','猫 0.62','院子 0.14','追 0.05','其余…'],note:'第4步：softmax 把分数变成权重，加起来等于 1。“猫”拿走大头。'},
+ {toks:['0.62×V猫','+0.14×V院子','+0.05×V追','→ 新向量'],note:'第5步：按权重汇总每个词的 V 内容。“它”的新向量里装进了“猫”的信息——指代关系就这样建立了。'}
+];
+let qkvIdx=0;const qkvRow=document.getElementById('qkv-row'),qkvNote=document.getElementById('qkv-note'),qkvNext=document.getElementById('qkv-next');
+function renderQkv(){
+  const s=qkvSteps[qkvIdx];qkvRow.innerHTML='';
+  s.toks.forEach(t=>{const d=document.createElement('span');d.className='bpe-tok merged';d.textContent=t;qkvRow.appendChild(d);});
+  qkvNote.textContent=s.note;
+  qkvNext.disabled=qkvIdx>=qkvSteps.length-1;
+  qkvNext.textContent=qkvIdx>=qkvSteps.length-1?'计算完成':'下一步';
+}
+qkvNext.addEventListener('click',()=>{if(qkvIdx<qkvSteps.length-1){qkvIdx++;renderQkv();}});
+document.getElementById('qkv-reset').addEventListener('click',()=>{qkvIdx=0;renderQkv();});
+renderQkv();
+// 热力图通用渲染
+function heat(el,matrix,labels){
+  el.innerHTML='';
+  const head=document.createElement('div');head.className='hrow';
+  head.innerHTML='<span class="hlab"></span>'+labels.map(w=>'<span class="hlab" style="text-align:center;padding:0;cursor:default">'+w+'</span>').join('');
+  el.appendChild(head);
+  matrix.forEach((row,i)=>{
+    const r=document.createElement('div');r.className='hrow';
+    const lab=document.createElement('span');lab.className='hlab';lab.textContent=labels[i];
+    lab.addEventListener('click',()=>{el.querySelectorAll('.hrow').forEach(x=>x.classList.remove('sel'));r.classList.add('sel');});
+    r.appendChild(lab);
+    row.forEach(v=>{
+      const c=document.createElement('span');c.className='hcell'+(v===0?' masked':'');
+      c.textContent=v===0?'0':v.toFixed(2);
+      if(v>0)c.style.background='rgba(91,155,213,'+(0.12+v*0.85)+')';
+      r.appendChild(c);
+    });
+    el.appendChild(r);
+  });
+}
+const SHORT=['猫','追','蝴蝶','累得','趴下','它','睡着'];
+function causalMatrix(seedFn){
+  return SHORT.map((_,i)=>{
+    const raw=SHORT.map((_,j)=>j<=i?seedFn(i,j):0);
+    const s=raw.reduce((a,b)=>a+b,0);
+    return raw.map(v=>v/s);
+  });
+}
+heat(document.getElementById('mask-heat'),
+  causalMatrix((i,j)=>Math.exp(-Math.abs(i-j)*0.7)+(i===5&&j===0?1.6:0)),SHORT);
+// dropout 演示
+const dropP=document.getElementById('drop-p');
+function renderDrop(){
+  const p=+dropP.value;
+  document.getElementById('drop-p-v').textContent=p.toFixed(2);
+  const base=causalMatrix((i,j)=>Math.exp(-Math.abs(i-j)*0.7)+(i===5&&j===0?1.6:0));
+  const m=base.map(row=>{
+    const kept=row.map(v=>v>0&&Math.random()<p?0:v/(1-p||1));
+    const s=kept.reduce((a,b)=>a+b,0);
+    return s>0?kept.map(v=>v/s):row;
+  });
+  heat(document.getElementById('drop-heat'),m,SHORT);
+}
+dropP.addEventListener('input',renderDrop);
+document.getElementById('drop-reroll').addEventListener('click',renderDrop);
+renderDrop();
+// 多头演示
+const headNotes=[
+ '头1 学指代关系：“它”那一行对“猫”的权重最高。',
+ '头2 学语法关系：动词“追”关注主语“猫”和宾语“蝴蝶”；“睡着”关注主语“它”。',
+ '头3 学相邻搭配：每个词主要关注自己和前一个词，像在看局部短语。'
+];
+const headMats=[
+ causalMatrix((i,j)=>(i===5&&j===0)?3.2:Math.exp(-Math.abs(i-j)*1.1)),
+ causalMatrix((i,j)=>((i===1&&(j===0||j===2))||(i===6&&j===5))?2.6:Math.exp(-Math.abs(i-j)*1.3)),
+ causalMatrix((i,j)=>j===i?2.2:j===i-1?1.6:0.12)
+];
+function showHead(h){
+  heat(document.getElementById('head-heat'),headMats[h],SHORT);
+  document.getElementById('head-note').textContent=headNotes[h];
+  document.querySelectorAll('#head-btns .btn').forEach((b,i)=>{
+    b.classList.toggle('ghost',i!==h);
+  });
+}
+document.querySelectorAll('#head-btns .btn').forEach(b=>b.addEventListener('click',()=>showHead(+b.dataset.head)));
+showHead(0);
+// 测验
+document.querySelectorAll('.quiz .q').forEach(q=>{
+  const ans=+q.dataset.answer;
+  q.querySelectorAll('.opt').forEach((o,i)=>o.addEventListener('click',()=>{
+    q.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));
+    o.classList.add(i===ans?'right':'wrong');
+    if(i===ans)q.querySelector('.why').classList.add('show');
+  }));
+});
+</script>
+</body>
+</html>
