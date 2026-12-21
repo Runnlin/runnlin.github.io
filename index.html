@@ -654,54 +654,6 @@
       color: var(--muted);
     }
 
-    /* ── Notes Preview ── */
-    .notes-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .note-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      color: inherit;
-      transition: all 0.2s var(--ease);
-    }
-
-    .note-card:hover {
-      color: inherit;
-      border-color: var(--border-hov);
-      transform: translateY(-2px);
-    }
-
-    .note-title {
-      font-size: 14.5px;
-      font-weight: 650;
-      color: var(--text);
-    }
-
-    .note-preview {
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.55;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .note-meta {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--amber);
-    }
-
     /* ── Contact ── */
     .contact-row {
       display: flex;
@@ -751,7 +703,6 @@
       .pillars { grid-template-columns: repeat(2, 1fr); }
       .about-grid { grid-template-columns: 1fr; }
       .skills-grid { grid-template-columns: repeat(2, 1fr); }
-      .notes-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 640px) {
@@ -775,7 +726,6 @@
           <li><a href="#skills">能力</a></li>
           <li class="hide-sm"><a href="#ai">AI 协作</a></li>
           <li><a href="#projects">项目</a></li>
-          <li><a href="notes.html">笔记</a></li>
           <li><a href="#contact">联系</a></li>
         </ul>
         <button id="theme-toggle" class="theme-toggle" aria-label="切换深色/浅色模式" title="切换深色/浅色模式">☀️</button>
@@ -792,7 +742,6 @@
         <p class="tagline">汽车软件工程师，专注<strong>功能安全仪表 HMI</strong> 与显示完整性。在 QNX / Android 车载平台上，用 AI Agent 加速实现与验证——但架构、接口和证据由我负责。<br><em>AI 加速实现，工程判断决定交付。</em></p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#projects">探索项目</a>
-          <a class="btn btn-ghost" href="notes.html">阅读技术笔记</a>
           <a class="btn btn-ghost" href="https://github.com/Runnlin" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
@@ -1063,34 +1012,6 @@
       </div>
     </section>
 
-    <!-- Notes Preview -->
-    <section id="notes" class="block">
-      <div class="section-head">
-        <div>
-          <p class="section-label">// notes</p>
-          <h2>技术笔记</h2>
-        </div>
-        <a class="section-more" href="notes.html">进入笔记空间 →</a>
-      </div>
-      <div class="notes-grid">
-        <a class="note-card" href="notes.html">
-          <div class="note-title">QNX IPC 进程间通信</div>
-          <div class="note-preview">QNX Neutrino RTOS 使用消息传递（Message Passing）作为主要的 IPC 机制，所有进程通过内核进行同步消息传递。</div>
-          <div class="note-meta">QNX · IPC · 系统编程</div>
-        </a>
-        <a class="note-card" href="notes.html">
-          <div class="note-title">Android Binder IPC 机制</div>
-          <div class="note-preview">Binder 通过共享内存和驱动层实现高效跨进程通信，避免传统 Unix IPC 的多次数据拷贝。</div>
-          <div class="note-meta">Android · Binder · 驱动</div>
-        </a>
-        <a class="note-card" href="notes.html">
-          <div class="note-title">Linux 内存管理基础</div>
-          <div class="note-preview">Linux 内核内存管理系统负责虚拟内存、伙伴系统、Slab 分配器与页面置换等核心机制。</div>
-          <div class="note-meta">Linux · 内存管理 · 内核</div>
-        </a>
-      </div>
-    </section>
-
     <!-- Contact -->
     <section id="contact" class="block">
       <div class="section-head">
@@ -1112,13 +1033,6 @@
             <path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/>
           </svg>
           me.runlin.win
-        </a>
-        <a class="contact-link" href="notes.html">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-          </svg>
-          技术笔记库
         </a>
       </div>
     </section>
