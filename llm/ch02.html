@@ -167,9 +167,13 @@ footer{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 clamp
       <h3>词的“地图”（二维示意）</h3>
       <div class="scatter" id="scatter"><div class="radius-circle" id="radius-circle"></div></div>
       <p class="near-list" id="near-list">把鼠标移进图里试试。</p>
+      <div id="sim-rank"></div>
       <p class="hint">动物聚成一团、交通工具聚成一团、编程词聚成一团。模型就是靠这种“距离”感知语义的——它没见过猫，但知道“猫”和“狗”在很多句子里出现在相似位置，于是把它们放得很近。圈外变暗的词，就是和圆心不相干的词。</p>
       <p class="hint" style="margin-top:10px"><strong style="color:var(--amber)">说明：这个圆圈只是看图用的辅助线，不是模型里的参数。</strong>真实模型中没有“关联半径”这个可调量，词与词的关联是连续的距离（或余弦相似度），没有一条硬边界说“圈内相关、圈外无关”。距离长什么样，由训练数据和训练过程决定（2.7 节会看到它怎么被调出来）；人能选的只有事后怎么用，比如检索时取最近的 k 个词（top-k）或设一个相似度阈值，那是应用层的选择，不是训练参数。所以这里的圆圈大小固定、不可调，避免误导。</p>
     </div>
+    <p><strong>词的位置是谁定的？没人定，是训练“挤”出来的。</strong>开始时每个词的向量是随机数，位置毫无意义。训练目标是猜下一个词：如果“猫”和“狗”经常出现在相似的上下文里（“我家养了一只__”“__在院子里跑”），为了把两个位置都猜对，模型会把它们的向量往相似的方向调。看的数据越多，语义相近的词就被挤得越近。这叫<span class="term" tabindex="0" data-tip="分布假说：意思相近的词，出现的上下文也相近。这是词向量方法的理论根基，1950 年代语言学家提出。">分布假说</span>——看一个词常和谁一起出现，就知道它的意思。</p>
+    <p><strong>“相关”怎么量化？算两个向量的夹角。</strong>常用<span class="term" tabindex="0" data-tip="余弦相似度：两个向量夹角的余弦值。1 表示方向完全相同（最相关），0 表示无关，-1 表示方向相反。只看方向不看长度。">余弦相似度</span>：方向越接近越相关，取值 -1 到 1。上面的排行榜就是这么算的——把鼠标停在某个词上，它和每个词的相似度实时算出来排序。注意这才是真实的表达方式：一个连续的分数，而不是圆圈内外的二分。</p>
+    <p><strong>那这张二维地图是怎么来的？是投影，会失真。</strong>真实向量有几千维，人看不了，于是用<span class="term" tabindex="0" data-tip="降维：把高维数据压缩到低维以便可视化，常用 PCA、t-SNE、UMAP。压缩必然丢失信息，二维图上的距离只能近似参考。">降维</span>方法（PCA、t-SNE 等）压到二维画出来。就像把地球压成平面地图：大洲相对位置大体对，面积和距离都有失真。所以地图只用来看“谁和谁聚成一团”的大势，精确的相关性要回到高维向量算余弦相似度。另外，向量的绝对坐标没有意义——整张地图旋转、平移都不改变词间关系，有意义的只有相对距离。</p>
     <div class="analogy"><b>嵌入式类比：</b>这就像你给报警灯编的 ID 表——只不过 ID 是随便编的，embedding 的每个数字都有含义，而且是训练出来的，不是人工指定的。</div>
     <p>本章的终点，就是把每个 token 变成这样一组坐标，再告诉模型每个 token 排在第几位。中间要经过切分、编号、查表三步。</p>
   </section>
@@ -367,6 +371,25 @@ const dotEls=words.map(([w,x,y,g])=>{
   const d=document.createElement('span');d.className='dot '+g;d.textContent=w;
   d.style.left=x+'%';d.style.top=y+'%';d.dataset.word=w;sc.appendChild(d);return d;
 });
+// 示意向量（6维）：真实模型是几千维，这里只为演示余弦相似度怎么算
+const demoVec={
+ '猫':[0.9,0.8,0.1,0.2,0.0,0.1],'狗':[0.85,0.75,0.15,0.25,0.05,0.1],
+ '老虎':[0.8,0.6,0.3,0.1,0.0,0.2],'兔子':[0.7,0.85,0.05,0.3,0.1,0.0],
+ '汽车':[0.05,0.1,0.9,0.2,0.8,0.1],'火车':[0.0,0.05,0.85,0.3,0.75,0.15],
+ '飞机':[0.1,0.0,0.8,0.15,0.85,0.3],'轮船':[0.05,0.15,0.75,0.35,0.7,0.2],
+ '代码':[0.1,0.05,0.15,0.85,0.1,0.9],'编译':[0.05,0.1,0.1,0.8,0.15,0.85],
+ '调试':[0.15,0.0,0.2,0.75,0.05,0.8]
+};
+function cosSim(a,b){let d=0,na=0,nb=0;for(let i=0;i<a.length;i++){d+=a[i]*b[i];na+=a[i]*a[i];nb+=b[i]*b[i];}return d/(Math.sqrt(na)*Math.sqrt(nb));}
+function renderRank(word){
+  const box=document.getElementById('sim-rank');
+  if(!word||!demoVec[word]){box.innerHTML='';return;}
+  const rows=Object.keys(demoVec).filter(w=>w!==word)
+    .map(w=>({w,sim:cosSim(demoVec[word],demoVec[w])}))
+    .sort((a,b)=>b.sim-a.sim);
+  box.innerHTML='<p class="hint" style="margin-top:14px">「'+word+'」的示意向量 ['+demoVec[word].join(', ')+']，与各词的余弦相似度（真实表达方式）：</p>'
+    +rows.map(r=>'<div class="sim-row"><span>'+word+' ↔ '+r.w+'</span><div class="sim-track"><div class="sim-fill" style="background:'+(r.sim>0.7?'var(--green)':r.sim>0.4?'var(--amber)':'var(--orange)')+';width:'+Math.max(0,r.sim*100)+'%"></div></div><span class="mono">'+r.sim.toFixed(2)+'</span></div>').join('');
+}
 let center=null; // {x,y,word}
 function updateRadius(){
   const r=RADIUS;
@@ -383,6 +406,7 @@ function updateRadius(){
     if(inside)near.push({w:d.dataset.word,dist:Math.round(dist)});
   });
   near.sort((a,b)=>a.dist-b.dist);
+  renderRank(center.word);
   const who=center.word?'以「'+center.word+'」为中心':'当前圆圈';
   nearList.innerHTML=near.length
     ? who+'，关联范围内的词：<b>'+near.map(n=>n.w).join('、')+'</b>（越靠前距离越近，语义越相关）'
