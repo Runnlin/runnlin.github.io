@@ -161,12 +161,17 @@ footer{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 clamp
 .arch .down{color:var(--orange);font-family:var(--mono);padding:3px 0}
 .arch .repeat{border:1.5px dashed rgba(155,140,242,.55);border-radius:18px;padding:14px;width:min(500px,96%);display:flex;flex-direction:column;align-items:center}
 .arch .repeat .tag{font-family:var(--mono);font-size:11.5px;color:var(--violet);letter-spacing:.14em;margin-bottom:8px}
-.arch-pop{position:fixed;right:22px;top:50%;transform:translate(24px,-50%);width:min(330px,calc(100vw - 32px));background:#131b2c;border:1px solid rgba(232,160,69,.5);border-radius:16px;padding:20px 22px;box-shadow:0 24px 60px rgba(0,0,0,.55);z-index:80;opacity:0;pointer-events:none;transition:all .22s ease}
-.arch-pop.open{opacity:1;transform:translate(0,-50%);pointer-events:auto}
-.arch-pop h4{font-size:17px;margin:0 28px 8px 0;color:var(--text)}
-.arch-pop p{margin:0;font-size:15px;line-height:1.75}
-.arch-pop .x{position:absolute;top:10px;right:12px;background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;line-height:1;padding:4px}
-@media(max-width:700px){.arch-pop{right:16px;left:16px;top:auto;bottom:16px;width:auto;transform:translateY(24px)}.arch-pop.open{transform:none}}
+.arch-pop{position:fixed;width:min(310px,calc(100vw - 32px));background:linear-gradient(160deg,rgba(30,41,64,.97),rgba(17,24,39,.97));border:1px solid rgba(232,160,69,.45);border-radius:18px;padding:18px 20px 16px;box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);z-index:80;opacity:0;pointer-events:none;transform:scale(.96);transition:opacity .18s ease,transform .18s ease}
+.arch-pop.open{opacity:1;transform:none;pointer-events:auto}
+.arch-pop::before{content:"";position:absolute;top:var(--arrow-top,50%);width:12px;height:12px;background:#1b2740;border-left:1px solid rgba(232,160,69,.45);border-bottom:1px solid rgba(232,160,69,.45)}
+.arch-pop.arrow-l::before{left:-7px;transform:translateY(-50%) rotate(45deg)}
+.arch-pop.arrow-r::before{right:-7px;transform:translateY(-50%) rotate(225deg)}
+.arch-pop.arrow-t::before{top:-7px;left:50%;transform:translateX(-50%) rotate(135deg)}
+.arch-pop h4{font-size:16.5px;margin:0 26px 7px 0;color:var(--text);display:flex;align-items:center;gap:9px}
+.arch-pop h4::before{content:"";width:4px;height:18px;border-radius:2px;background:linear-gradient(180deg,var(--amber),var(--orange));flex:none}
+.arch-pop p{margin:0;font-size:14.5px;line-height:1.75;color:var(--sec)}
+.arch-pop .x{position:absolute;top:8px;right:10px;background:none;border:none;color:var(--muted);font-size:19px;cursor:pointer;line-height:1;padding:5px;border-radius:8px}
+.arch-pop .x:hover{color:#fff;background:rgba(255,255,255,.08)}
 canvas.plot{width:100%;height:240px;background:#0b101c;border:1px solid var(--line);border-radius:14px}
 .cfg{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin:16px 0}
 .cfg label{font-size:14px;color:var(--sec);display:flex;flex-direction:column;gap:6px}
