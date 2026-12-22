@@ -205,7 +205,7 @@ canvas.plot{width:100%;height:240px;background:#0b101c;border:1px solid var(--li
 
   <section id="s41">
     <div class="sec-head"><span class="sec-num">4.1</span><h2>整体架构：一张图看懂 GPT</h2></div>
-    <p>GPT 的结构其实很规整：输入向量进入一摞完全相同的 Transformer 块，每块做两件事——注意力（词与词交流）加前馈网络（每个词独立加工）——最后把向量映射回词表分数，预测下一个词。点图里的每一块看它干什么：</p>
+    <p>GPT 的结构其实很规整：输入向量进入一摞结构相同的 Transformer 块，每块做两件事——注意力（词与词交流）加前馈网络（每个词独立加工）——最后把向量映射回词表分数，预测下一个词。</p>
     <div class="card">
       <div class="arch" id="arch">
         <div class="blk" data-note="输入：token 查表得到的词向量 + 位置向量（第2章）。"><b>词向量 + 位置向量</b><span>token + positional embedding</span></div>
@@ -234,6 +234,7 @@ canvas.plot{width:100%;height:240px;background:#0b101c;border:1px solid var(--li
         <p id="arch-pop-text"></p>
       </div>
     </div>
+    <p><strong>“× N 层”不是动态处理。</strong>它表示同一种结构的块串联重复 N 次（GPT-2 small 是 12 层，Qwen2.5-7B 是 28 层）：结构相同，但<strong>每一层有自己独立的参数</strong>，不是同一层循环用 N 次；层数和顺序在设计时就定死，推理时每层都必须算，不会因问题简单就少走几层。动态的只是数据——向量逐层被改写，浅层偏词义语法、深层偏语义推理。真正按输入动态选路的是 MoE（混合专家）架构，标准 Transformer 块里没有。</p>
     <p>书里实现的是 GPT-2 规模的配置（约 1.23 亿参数）。现代大模型结构大同小异，主要是把层数、维度、词表放大几十上百倍，再换几个零件的变体（如 RMSNorm、RoPE、SwiGLU），骨架没变。</p>
   </section>
 
