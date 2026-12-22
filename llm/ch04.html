@@ -161,6 +161,12 @@ footer{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 clamp
 .arch .down{color:var(--orange);font-family:var(--mono);padding:3px 0}
 .arch .repeat{border:1.5px dashed rgba(155,140,242,.55);border-radius:18px;padding:14px;width:min(500px,96%);display:flex;flex-direction:column;align-items:center}
 .arch .repeat .tag{font-family:var(--mono);font-size:11.5px;color:var(--violet);letter-spacing:.14em;margin-bottom:8px}
+.arch-pop{position:fixed;right:22px;top:50%;transform:translate(24px,-50%);width:min(330px,calc(100vw - 32px));background:#131b2c;border:1px solid rgba(232,160,69,.5);border-radius:16px;padding:20px 22px;box-shadow:0 24px 60px rgba(0,0,0,.55);z-index:80;opacity:0;pointer-events:none;transition:all .22s ease}
+.arch-pop.open{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+.arch-pop h4{font-size:17px;margin:0 28px 8px 0;color:var(--text)}
+.arch-pop p{margin:0;font-size:15px;line-height:1.75}
+.arch-pop .x{position:absolute;top:10px;right:12px;background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;line-height:1;padding:4px}
+@media(max-width:700px){.arch-pop{right:16px;left:16px;top:auto;bottom:16px;width:auto;transform:translateY(24px)}.arch-pop.open{transform:none}}
 canvas.plot{width:100%;height:240px;background:#0b101c;border:1px solid var(--line);border-radius:14px}
 .cfg{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin:16px 0}
 .cfg label{font-size:14px;color:var(--sec);display:flex;flex-direction:column;gap:6px}
@@ -217,7 +223,12 @@ canvas.plot{width:100%;height:240px;background:#0b101c;border:1px solid var(--li
         <div class="down">↓</div>
         <div class="blk" data-note="输出层：把向量映射成词表大小的分数（logits），每个词一个分，最高分就是最可能的下一个词。"><b>输出层 → 词表分数</b><span>logits</span></div>
       </div>
-      <p class="near-list" id="arch-note">点任意一块看说明。</p>
+      <p class="hint">点任意一块，说明会从侧面弹出。</p>
+      <div class="arch-pop" id="arch-pop" role="dialog" aria-live="polite">
+        <button class="x" id="arch-pop-x" aria-label="关闭">×</button>
+        <h4 id="arch-pop-title"></h4>
+        <p id="arch-pop-text"></p>
+      </div>
     </div>
     <p>书里实现的是 GPT-2 规模的配置（约 1.23 亿参数）。现代大模型结构大同小异，主要是把层数、维度、词表放大几十上百倍，再换几个零件的变体（如 RMSNorm、RoPE、SwiGLU），骨架没变。</p>
   </section>
@@ -397,7 +408,9 @@ function renderVec(el,vec){
 document.querySelectorAll('#arch .blk').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('#arch .blk').forEach(x=>x.classList.remove('sel'));
   b.classList.add('sel');
-  document.getElementById('arch-note').textContent=b.dataset.note;
+  document.getElementById('arch-pop-title').textContent=b.querySelector('b').textContent;
+  document.getElementById('arch-pop-text').textContent=b.dataset.note;
+  document.getElementById('arch-pop').classList.add('open');
 }));
 // 4.2 LayerNorm
 let lnSeed=7,lnVec=[];
