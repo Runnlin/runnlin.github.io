@@ -262,10 +262,11 @@ canvas.plot{width:100%;height:240px;background:#0b101c;border:1px solid var(--li
     <table>
       <tr><th class="mono">输入 x</th><th class="mono">-2</th><th class="mono">-1</th><th class="mono">0</th><th class="mono">1</th><th class="mono">2</th></tr>
       <tr><td>GELU 输出</td><td class="mono">-0.05</td><td class="mono">-0.16</td><td class="mono">0</td><td class="mono">0.84</td><td class="mono">1.95</td></tr>
-      <tr><td>放行比例</td><td class="mono">2%</td><td class="mono">16%</td><td class="mono">50%</td><td class="mono">84%</td><td class="mono">98%</td></tr>
+      <tr><td>ReLU 输出（负数清零）</td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td class="mono">1</td><td class="mono">2</td></tr>
+      <tr><td>GELU 放行比例</td><td class="mono">2%</td><td class="mono">16%</td><td class="mono">50%</td><td class="mono">84%</td><td class="mono">98%</td></tr>
     </table>
     <p><strong>怎么做到的：</strong>公式是 <span class="mono">GELU(x) = x × Φ(x)</span>。Φ(x) 是正态分布的累积概率，你不用懂分布，只需知道它是一个 0 到 1 之间的“开度”：x 很负时开度≈0，x=0 时开度=0.5，x 很大时开度≈1。输出就是原数值乘以开度。实际代码常用近似公式算 Φ，效果几乎一样。</p>
-    <p><strong>为什么需要它：</strong>矩阵乘法是线性的，线性叠线性还是线性——没有 GELU，叠 28 层和 1 层没区别，学不了“如果前面是猫、后面大概率是睡”这种弯弯绕绕的关系。GELU 的阀门让每个数字按自身大小被不同程度地保留或压制，网络才有了表达复杂关系的能力。老式做法 ReLU 更粗暴：负数直接清零、正数原样通过，拐点生硬、负数区梯度为 0（学不动）；GELU 平滑过渡，负数还留一点信号，训练更稳，所以 GPT 选它。</p>
+    <p><strong>为什么需要它：</strong>矩阵乘法是线性的，线性叠线性还是线性——没有 GELU，叠 28 层和 1 层没区别，学不了“如果前面是猫、后面大概率是睡”这种弯弯绕绕的关系。GELU 的阀门让每个数字按自身大小被不同程度地保留或压制，网络才有了表达复杂关系的能力。老式做法 ReLU 就是负数直接清零、正数原样通过——不是不能用，早期很多模型就这么干，但有两个代价：一是信息全丢，-0.1 和 -3 都变成 0，分不清“差一点成立”和“完全不成立”；二是负数区梯度为 0，某个特征一旦长期落在负区，训练信号传不回来，可能永久“死掉”再也学不活。GELU 给负数留一点小信号和梯度，特征还有机会被训练救回来，所以 GPT 选它。</p>
     <div class="card">
       <canvas class="plot" id="gelu-plot" width="860" height="240"></canvas>
       <div class="controls">
