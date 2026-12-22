@@ -223,8 +223,7 @@ canvas.plot{width:100%;height:240px;background:#0b101c;border:1px solid var(--li
         <div class="down">↓</div>
         <div class="blk" data-note="输出层：把向量映射成词表大小的分数（logits），每个词一个分，最高分就是最可能的下一个词。"><b>输出层 → 词表分数</b><span>logits</span></div>
       </div>
-      <p class="hint">点任意一块，说明会从侧面弹出。</p>
-      <div class="arch-pop" id="arch-pop" role="dialog" aria-live="polite">
+            <div class="arch-pop" id="arch-pop" role="dialog" aria-live="polite">
         <button class="x" id="arch-pop-x" aria-label="关闭">×</button>
         <h4 id="arch-pop-title"></h4>
         <p id="arch-pop-text"></p>
@@ -410,7 +409,21 @@ document.querySelectorAll('#arch .blk').forEach(b=>b.addEventListener('click',()
   b.classList.add('sel');
   document.getElementById('arch-pop-title').textContent=b.querySelector('b').textContent;
   document.getElementById('arch-pop-text').textContent=b.dataset.note;
-  document.getElementById('arch-pop').classList.add('open');
+  const pop=document.getElementById('arch-pop');
+  pop.classList.add('open');
+  const r=b.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight,gap=16;
+  pop.classList.remove('arrow-l','arrow-r','arrow-t');
+  let left,top;
+  if(innerWidth-r.right>=pw+gap+12){left=r.right+gap;pop.classList.add('arrow-l');}
+  else if(r.left>=pw+gap+12){left=r.left-pw-gap;pop.classList.add('arrow-r');}
+  else{left=Math.min(Math.max(16,r.left+r.width/2-pw/2),innerWidth-pw-16);pop.classList.add('arrow-t');}
+  if(pop.classList.contains('arrow-t')){
+    top=(innerHeight-r.bottom>=ph+gap)?r.bottom+gap:r.top-ph-gap;
+  }else{
+    top=Math.min(Math.max(12,r.top+r.height/2-ph/2),innerHeight-ph-12);
+    pop.style.setProperty('--arrow-top',(r.top+r.height/2-top)+'px');
+  }
+  pop.style.left=left+'px';pop.style.top=top+'px';
 }));
 document.getElementById('arch-pop-x').addEventListener('click',()=>{
   document.getElementById('arch-pop').classList.remove('open');
