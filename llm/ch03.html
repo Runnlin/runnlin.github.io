@@ -199,7 +199,7 @@ footer{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 clamp
       <h3>动手试：点一个词，看它关注谁</h3>
       <div class="sent" id="att-sent"></div>
       <div id="att-bars"></div>
-      <p class="hint" style="margin-top:12px">示意权重。真实权重由下一节的计算产生，不是人工标注的——模型在训练中自己学会“它”该关注“猫”。</p>
+      <p class="hint" style="margin-top:12px">示意权重，不是某个真实模型的实测值；未来词的权重为 0（因果掩码）。真实权重由下一节的计算产生，并随层、头和上下文变化——例如动词“趴下”在偏语法的头里往往会较多关注主语“猫”，但不保证每个头、每一层都最高。</p>
     </div>
 <p><strong>关注度什么时候调整？分两个阶段，别混在一起：</strong></p>
     <ul>
@@ -402,11 +402,16 @@ function showDist(i,box){
 const distBox=sentEl('dist-sent',showDist);showDist(9,distBox);
 // 3.2 注意力权重示意
 const attW={
- 9:[0.02,0.55,0.03,0.05,0.01,0.08,0.04,0.06,0.10,0.04,0.01,0.01],
- 5:[0.03,0.38,0.02,0.10,0.02,0.05,0.30,0.03,0.02,0.02,0.02,0.01],
- 1:[0.25,0.10,0.08,0.12,0.03,0.15,0.10,0.04,0.05,0.04,0.03,0.01]
+ 9:[0.02,0.57,0.03,0.05,0.01,0.08,0.04,0.06,0.10,0.04,0,0],
+ 8:[0.03,0.34,0.03,0.08,0.02,0.14,0.10,0.16,0.10,0,0,0],
+ 5:[0.03,0.41,0.02,0.11,0.02,0.06,0.32,0.02,0.01,0,0,0],
+ 1:[0.30,0.14,0.10,0.16,0.04,0.18,0.08,0,0,0,0,0]
 };
-function defaultW(i){return SENT.map((_,j)=>j===i?0.34:Math.max(0.01,0.22-Math.abs(j-i)*0.035)).map(v=>v).map((v,_,a)=>v/a.reduce((x,y)=>x+y,0));}
+function defaultW(i){
+  const raw=SENT.map((_,j)=>j>i?0:j===i?0.34:Math.max(0.01,0.22-Math.abs(j-i)*0.035));
+  const sum=raw.reduce((x,y)=>x+y,0);
+  return raw.map(v=>v/sum);
+}
 const attBars=document.getElementById('att-bars');
 function showAtt(i,box){
   const w=attW[i]||defaultW(i);
