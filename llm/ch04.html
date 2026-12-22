@@ -256,16 +256,23 @@ canvas.plot{width:100%;height:240px;background:#0b101c;border:1px solid var(--li
   </section>
 
   <section id="s43">
-    <div class="sec-head"><span class="sec-num">4.3</span><h2>GELU：给网络加一点“弯曲”</h2></div>
-    <p>如果每层都只是矩阵乘法，叠多少层等价于一层——线性变换的复合还是线性的，表达不了复杂关系。所以中间要插入<span class="term" tabindex="0" data-tip="激活函数：对每个数值单独做的非线性变换。没有它，深层网络退化成一层，学不了复杂规律。">激活函数</span>制造弯曲。GPT 用的是 <span class="term" tabindex="0" data-tip="GELU：平滑版的 ReLU。负数不直接清零，而是按概率平滑压小；正数近似原样通过。">GELU</span>：正数近似原样通过，负数平滑地压向 0，中间过渡柔和。</p>
+    <div class="sec-head"><span class="sec-num">4.3</span><h2>GELU：每个数字的“智能阀门”</h2></div>
+    <p><strong>它在哪：</strong>前馈网络 FFN 中间。FFN 先把向量扩宽 4 倍（768 → 3072 个数字），每个数字过一遍 GELU，再压回 768。GELU 不看其他数字，<strong>对每个数字单独做一次变换</strong>。</p>
+    <p><strong>它做什么：</strong>像一个按数值大小自动调节的阀门——数字越大越放行，数字越负越关小：</p>
+    <table>
+      <tr><th class="mono">输入 x</th><th class="mono">-2</th><th class="mono">-1</th><th class="mono">0</th><th class="mono">1</th><th class="mono">2</th></tr>
+      <tr><td>GELU 输出</td><td class="mono">-0.05</td><td class="mono">-0.16</td><td class="mono">0</td><td class="mono">0.84</td><td class="mono">1.95</td></tr>
+      <tr><td>放行比例</td><td class="mono">2%</td><td class="mono">16%</td><td class="mono">50%</td><td class="mono">84%</td><td class="mono">98%</td></tr>
+    </table>
+    <p><strong>怎么做到的：</strong>公式是 <span class="mono">GELU(x) = x × Φ(x)</span>。Φ(x) 是正态分布的累积概率，你不用懂分布，只需知道它是一个 0 到 1 之间的“开度”：x 很负时开度≈0，x=0 时开度=0.5，x 很大时开度≈1。输出就是原数值乘以开度。实际代码常用近似公式算 Φ，效果几乎一样。</p>
+    <p><strong>为什么需要它：</strong>矩阵乘法是线性的，线性叠线性还是线性——没有 GELU，叠 28 层和 1 层没区别，学不了“如果前面是猫、后面大概率是睡”这种弯弯绕绕的关系。GELU 的阀门让每个数字按自身大小被不同程度地保留或压制，网络才有了表达复杂关系的能力。老式做法 ReLU 更粗暴：负数直接清零、正数原样通过，拐点生硬、负数区梯度为 0（学不动）；GELU 平滑过渡，负数还留一点信号，训练更稳，所以 GPT 选它。</p>
     <div class="card">
-      <h3>动手试：拖动输入，看 GELU 怎么变换</h3>
       <canvas class="plot" id="gelu-plot" width="860" height="240"></canvas>
       <div class="controls">
         <label>输入 x <input type="range" id="gelu-x" min="-3" max="3" step="0.05" value="-1"><span id="gelu-x-v" class="mono">-1.00</span></label>
         <span class="hint" id="gelu-note"></span>
       </div>
-      <p class="hint">输入 x 只是探针，用来观察函数形状，不是模型参数。蓝线 GELU，灰线是老式 ReLU（负数直接清零、拐点生硬）。GELU 的平滑过渡让梯度更顺，训练更稳——这是它取代 ReLU 的原因。</p>
+      <p class="hint">蓝线 GELU，灰线 ReLU。输入 x 只是探针，用来观察函数形状，不是模型参数。</p>
     </div>
   </section>
 
