@@ -68,7 +68,7 @@ a{color:var(--teal)}
 .toc a.done{color:var(--green)}
 .toc a.done .n::after{content:" ✓";color:var(--green)}
 /* chapter cards */
-.chapter{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;margin-bottom:16px;box-shadow:var(--shadow);scroll-margin-top:140px}
+.chapter{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;margin-bottom:16px;box-shadow:var(--shadow);scroll-margin-top:78px}
 .ch-head{display:flex;gap:16px;align-items:flex-start}
 .ch-no{font-family:"Noto Serif SC",serif;font-size:34px;font-weight:900;color:var(--teal);line-height:1;min-width:52px;text-align:center;
  border:2px solid var(--teal);border-radius:12px;padding:8px 2px 6px}
@@ -107,7 +107,7 @@ a{color:var(--teal)}
 .deep-nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
 .deep-nav a{font-size:13px;text-decoration:none;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:7px 13px;min-height:36px;display:inline-flex;align-items:center}
 .deep-nav a:hover{border-color:var(--teal);color:var(--teal)}
-.deep h4{font-family:"Noto Serif SC",serif;font-size:19px;margin:30px 0 10px;line-height:1.4;scroll-margin-top:150px}
+.deep h4{font-family:"Noto Serif SC",serif;font-size:19px;margin:30px 0 10px;line-height:1.4;scroll-margin-top:78px}
 .deep h4 .sec{color:var(--teal);margin-right:8px}
 .deep h5{font-size:15.5px;margin:20px 0 8px;color:var(--teal)}
 .deep p{font-size:14.5px;margin:0 0 10px}
@@ -225,7 +225,7 @@ a{color:var(--teal)}
 .train-chip{font-size:13px;text-decoration:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:99px;padding:7px 13px;min-height:36px;display:inline-flex;align-items:center}
 .train-chip.done{border-color:var(--green);color:var(--green);font-weight:700;background:var(--green-bg)}
 .train-chip.doing{border-color:var(--amber-line);color:var(--amber-ink);background:var(--amber-bg);font-weight:700}
-.train-q{border:1.5px solid var(--line);border-radius:16px;padding:18px 20px 14px;margin:16px 0;background:var(--panel);scroll-margin-top:150px}
+.train-q{border:1.5px solid var(--line);border-radius:16px;padding:18px 20px 14px;margin:16px 0;background:var(--panel);scroll-margin-top:78px}
 .train-q.finished{border-color:var(--green)}
 .train-q-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .train-q-head .tq-no{font-family:"Noto Serif SC",serif;font-size:20px;font-weight:900;color:var(--teal)}
@@ -233,7 +233,7 @@ a{color:var(--teal)}
 .train-q-head .tq-level{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--amber-ink);background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:99px;padding:3px 11px;white-space:nowrap}
 .train-stem{margin:10px 0 4px;font-size:14.5px}
 .train-stem p{margin:0 0 8px}
-.train-box{border:1px solid var(--line);background:var(--panel2);border-radius:14px;padding:14px 16px;margin:12px 0;scroll-margin-top:150px}
+.train-box{border:1px solid var(--line);background:var(--panel2);border-radius:14px;padding:14px 16px;margin:12px 0;scroll-margin-top:78px}
 .train-box .tb-title{font-weight:900;font-size:14.5px;color:var(--teal);margin-bottom:4px}
 .train-box .tb-prompt{font-size:14.5px;margin:0 0 6px}
 .train-group-label{font-size:13px;font-weight:900;color:var(--muted);margin:12px 0 6px}
@@ -252,13 +252,13 @@ a{color:var(--teal)}
 .train-help,.train-redo{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:9px 17px;min-height:44px;font-size:13.5px}
 .train-reveal{margin-top:12px}
 .train-reveal p{font-size:14.5px;margin:8px 0 0}
-.train-analysis{border-top:2px dashed var(--teal);margin-top:16px;padding-top:6px;scroll-margin-top:150px}
+.train-analysis{border-top:2px dashed var(--teal);margin-top:16px;padding-top:6px;scroll-margin-top:78px}
 .train-analysis h5{color:var(--teal)}
 .train-locked{color:var(--muted);font-size:13.5px;border:1px dashed var(--line);border-radius:12px;padding:11px 15px;margin:12px 0}
 @media (max-width:900px){
   .train-rules{grid-template-columns:1fr}
-  .train-q{padding:16px 14px 12px;scroll-margin-top:16px}
-  .train-box,.train-analysis{scroll-margin-top:16px}
+  .train-q{padding:16px 14px 12px}
+  .train-box,.train-analysis{scroll-margin-top:78px}
   .train-q-head .tq-level{margin-left:0}
   .train-opt{flex:1 1 100%}
 }
@@ -304,7 +304,6 @@ td:first-child{font-weight:700;white-space:nowrap}
 footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px;line-height:1.8}
 @media (max-width:900px){
   .toolbar{position:static}
-  .chapter{scroll-margin-top:16px}
   .layout{grid-template-columns:1fr}
   .toc{display:none}
   .hero-grid{grid-template-columns:1fr}
@@ -316,7 +315,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
   .kv-row{grid-template-columns:1fr}
   .kv-row>div:first-child{padding-bottom:2px}
   .kv-row>div:last-child{padding-top:2px}
-  .deep h4{scroll-margin-top:16px}
+  .deep h4{scroll-margin-top:78px}
   td:first-child{white-space:normal}
   table,thead,tbody,tr,th,td{display:block}
   thead{display:none}
@@ -325,16 +324,69 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
   td::before{content:attr(data-h) "：";color:var(--muted);font-size:12px;display:block}
   td:first-child::before{content:""}
 }
+
+/* directory (home) + chapter page */
+.view[hidden]{display:none}
+.dir{margin-top:22px}
+.dir-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.dir-head h2{font-family:"Noto Serif SC",serif;font-size:25px;margin:0}
+.dir-count{color:var(--muted);font-size:13.5px}
+.quick-links{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.quick-links a{font-size:13px;text-decoration:none;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:7px 13px;min-height:36px;display:inline-flex;align-items:center;color:var(--ink)}
+.quick-links a:hover{border-color:var(--teal);color:var(--teal)}
+.dir-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.dir-card{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);
+ border-radius:16px;padding:16px 18px 14px;box-shadow:var(--shadow);transition:border-color .15s}
+.dir-card:hover{border-color:var(--teal)}
+.dir-top{display:flex;align-items:center;gap:12px}
+.dir-no{font-family:"Noto Serif SC",serif;font-size:22px;font-weight:900;color:var(--teal);line-height:1;min-width:42px;text-align:center;
+ border:2px solid var(--teal);border-radius:10px;padding:6px 2px}
+.dir-title{font-family:"Noto Serif SC",serif;font-size:17.5px;font-weight:700;line-height:1.35;flex:1}
+.dir-status{font-size:12px;color:var(--muted);border:1px solid var(--line);background:var(--panel2);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.dir-status.done{color:var(--green);background:var(--green-bg);border-color:var(--green);font-weight:700}
+.dir-card .badges{margin-top:10px}
+.badge.train-badge{color:var(--amber-ink);background:var(--amber-bg);border-color:var(--amber-line);font-weight:700}
+.dir-one{margin:10px 0 0;font-size:13.5px;color:var(--muted);line-height:1.6}
+.ch-nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;background:var(--bg);
+ padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:18px}
+.ch-nav-title{flex:1;min-width:0;font-family:"Noto Serif SC",serif;font-weight:700;font-size:16px;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;border-radius:99px;
+ padding:8px 14px;font-size:13.5px;min-height:38px;display:inline-flex;align-items:center;white-space:nowrap}
+.nav-btn:hover{border-color:var(--teal);color:var(--teal)}
+.nav-btn.disabled{opacity:.4;pointer-events:none}
+.nav-btn.plain-toggle{border-color:var(--amber-line);background:var(--amber-bg);color:var(--amber-ink);font-weight:700}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.pager a{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);
+ border-radius:16px;padding:14px 18px;box-shadow:var(--shadow)}
+.pager a:hover{border-color:var(--teal)}
+.pager .pg-dir{font-size:12.5px;color:var(--muted);display:block;margin-bottom:3px}
+.pager .pg-title{font-family:"Noto Serif SC",serif;font-weight:700;font-size:16px;line-height:1.4}
+.pager a.next{text-align:right}
+.pager a.disabled{opacity:.45;pointer-events:none}
+@media (max-width:900px){
+  .dir-grid{grid-template-columns:1fr}
+  .quick-links{margin-left:0}
+}
+@media (max-width:640px){
+  .ch-nav{gap:6px}
+  .nav-btn{padding:8px 10px;font-size:13px}
+  .nav-btn.plain-toggle{display:none}
+  .ch-nav-title{font-size:14.5px}
+  .pager{grid-template-columns:1fr}
+  .pager a.next{text-align:left}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
+<div class="view" id="viewHome">
 
 <header class="hero">
   <div class="hero-grid">
     <div>
       <h1>中级会计实务，先把账想通，再把分录写对</h1>
-      <p>全科 26 章按 2025 年考试大纲编排（大纲 25 章，另单列「财务报告」一章）。每章先给框架、公式与典型分录，再把最容易卡住的重难点，留一个「大白话」按钮——点开，用生活例子讲透，不点开也不耽误快速过一遍。<b>全册 26 章均为详细版</b>：逐节讲解＋图解＋完整分录例题＋易错清单＋本章自测＋考前默写清单，学完可直接做主观题；第 6 章另有「做题训练模式」8 道递进题（先判断关系与方法、再分录填空、最后看解析与错题分类）。</p>
+      <p>全科 26 章按 2025 年考试大纲编排（大纲 25 章，另单列「财务报告」一章）。每章先给框架、公式与典型分录，再把最容易卡住的重难点，留一个「大白话」按钮——点开，用生活例子讲透，不点开也不耽误快速过一遍。<b>全册 26 章均为详细版</b>：逐节讲解＋图解＋完整分录例题＋易错清单＋本章自测＋考前默写清单，学完可直接做主观题；每章末尾另有「例题加练」补充主观题常考事项，第 6 章另有「做题训练模式」8 道递进题（先判断关系与方法、再分录填空、最后看解析与错题分类）。点下面任意章节进入该章单独页面，链接可直接分享到具体章节。</p>
       <div class="route">
         <div><b>第一遍 · 搭骨架</b><span>总论 → 资产类（存货、固定、无形、投房）→ 负债与薪酬，先建立借贷直觉。</span></div>
         <div><b>第二遍 · 攻大山</b><span>长投、金融资产、收入、所得税、租赁、企业合并——主观题主战场，逐章做题。</span></div>
@@ -356,22 +408,21 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
       <span aria-hidden="true">⌕</span>
       <input id="searchInput" type="search" placeholder="搜考点：如 权益法、递延所得税、平行记账、限定性净资产…" aria-label="搜索章节考点">
     </label>
-    <button class="tool-btn" id="expandAll" type="button">展开全部大白话</button>
-    <button class="tool-btn" id="collapseAll" type="button">全部收起</button>
   </div>
   <div class="chips" id="filterChips" role="group" aria-label="按板块与重要程度筛选"></div>
 </div>
 
-<div class="layout">
-  <nav class="toc" aria-label="章节目录">
+<section class="dir" aria-label="章节目录">
+  <div class="dir-head">
     <h2>章节目录</h2>
-    <div id="tocList"></div>
-  </nav>
-  <main>
-    <div id="chapterList"></div>
-    <div class="empty" id="emptyState">没有匹配的章节。换个关键词，或清除筛选再看。</div>
-  </main>
-</div>
+    <span class="dir-count" id="dirCount"></span>
+    <nav class="quick-links" aria-label="工具区跳转">
+      <a href="#compare">易混对比</a><a href="#calc">动手算一算</a><a href="#quiz">自测 12 题</a>
+    </nav>
+  </div>
+  <div class="dir-grid" id="dirList"></div>
+  <div class="empty" id="emptyState">没有匹配的章节。换个关键词，或清除筛选再看。</div>
+</section>
 
 <section class="section" id="compare">
   <h2>易混对比，一表分清</h2>
@@ -397,6 +448,20 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
   </div>
   <div id="quizList"></div>
 </section>
+</div><!-- /viewHome -->
+
+<div class="view" id="viewChapter" hidden>
+  <div class="ch-nav">
+    <a class="nav-btn" href="#/">← 目录</a>
+    <span class="ch-nav-title" id="chNavTitle"></span>
+    <button class="nav-btn plain-toggle" id="expandAll" type="button" title="展开本章大白话">展开大白话</button>
+    <button class="nav-btn plain-toggle" id="collapseAll" type="button" title="收起本章大白话">收起</button>
+    <a class="nav-btn" id="prevLink" href="#/">上一章</a>
+    <a class="nav-btn" id="nextLink" href="#/">下一章</a>
+  </div>
+  <main id="chapterMount"></main>
+  <nav class="pager" id="pager" aria-label="章节翻页"></nav>
+</div>
 
 <footer>
   章节划分依据 2025 年《中级会计实务》考试大纲（共 25 章，本手册另单列「财务报告」一章，共 26 章），大纲原文可查
@@ -413,7 +478,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p><b>读图法：</b>本章配 3 张图解（基本假设、质量要求分组、资产确认判断树）。先看图记住框架，再读细则抠条件——总论的题全是「框架＋细节」。</p>
 </div>
 <nav class="deep-nav" aria-label="第一章小节导航">
-<a href="#c1s0">1.0 基本假设与会计基础</a><a href="#c1s1">1.1 信息质量要求</a><a href="#c1s2">1.2 会计要素</a><a href="#c1s3">1.3 计量属性</a><a href="#c1s4">1.4 财务报告与新考点</a><a href="#c1s5">易错清单</a><a href="#c1s6">本章自测</a>
+<a href="#c1s0">1.0 基本假设与会计基础</a><a href="#c1s1">1.1 信息质量要求</a><a href="#c1s2">1.2 会计要素</a><a href="#c1s3">1.3 计量属性</a><a href="#c1s4">1.4 财务报告与新考点</a><a href="#ex1">例题加练</a><a href="#c1s5">易错清单</a><a href="#c1s6">本章自测</a>
 </nav>
 
 <h4 id="c1s0"><span class="sec">1.0</span>记账的前提：四大基本假设＋权责发生制</h4>
@@ -534,6 +599,33 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p>这道题把本章三条线拧在一起：计量属性选哪把尺（①②）、质量要求对不对号（②③④）、新考点记没记住（⑤）。总论的客观题就是这个出法。</p>
 </div></details></div>
 
+<h4 id="ex1"><span class="sec">加练</span>例题加练：利得损失归属与资产确认</h4>
+<p>总论的主观题就是判断题的加强版：给一组事项，逐项说清进利润表哪一行、进不进其他综合收益、能不能确认成资产。下面两组把高频归属一次练完。</p>
+<div class="eg-box"><div class="eg-tag">加练 1 · 利得、损失与收入、费用的归属判断</div>
+<p>甲公司本年发生下列事项，逐项判断计入利润表哪个项目，或计入其他综合收益：（1）出售生产设备净收益 30 万元；（2）持有其他债权投资公允价值上升 20 万元；（3）持有其他权益工具投资公允价值下降 15 万元；（4）收到与日常活动相关的政府补助 50 万元；（5）接受现金捐赠 10 万元；（6）权益法下被投资单位其他综合收益增加，甲公司按份额确认 8 万元。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<ul>
+<li><b>（1）资产处置损益 +30。</b>出售固定资产的净收益是利得，但列报在营业利润之内的「资产处置损益」，不是营业外收入——这是最常见的错位。</li>
+<li><b>（2）其他综合收益 +20。</b>其他债权投资公允价值变动先暂存权益，处置时转入投资收益（可重分类）。</li>
+<li><b>（3）其他综合收益 −15。</b>其他权益工具投资公允价值变动也进其他综合收益，但<b>不得重分类进损益</b>，处置时转入留存收益。两类「其他」的区别就在这里。</li>
+<li><b>（4）其他收益 +50。</b>与日常活动相关的政府补助计入其他收益（营业利润之内）；与日常活动无关的才进营业外收入。</li>
+<li><b>（5）营业外收入 +10。</b>捐赠利得与日常活动无关，进营业外收入。</li>
+<li><b>（6）其他综合收益 +8。</b>权益法下按份额确认被投资单位的其他综合收益变动，性质跟着对方走，不进当期损益。</li>
+</ul>
+<p>归纳成一句话：<b>日常活动产生的是收入费用，非日常活动产生的是利得损失；利得损失中「暂存权益、以后可能转损益或转留存收益」的部分进其他综合收益。</b>判断时先问「是不是日常活动」，再问「是不是暂存」。</p>
+</div></details></div>
+<div class="eg-box"><div class="eg-tag">加练 2 · 能不能确认成资产＋计量属性对号入座</div>
+<p>判断下列项目能否确认为资产，并说明理由：（1）预付下年度办公租金 120 万元；（2）内部形成的品牌，评估价值 500 万元；（3）盘亏待处理的生产设备账面价值 40 万元；（4）融资租入的生产线（租赁期覆盖其主要使用寿命）。另将计量属性与场景配对：存货期末计量、交易性金融资产、弃置费用预计负债、盘盈固定资产。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<ul>
+<li><b>（1）能，确认为预付账款。</b>已付款、未来能取得使用办公场所的经济利益，由过去交易形成且金额可靠计量，三条件齐备。</li>
+<li><b>（2）不能。</b>内部产生的品牌无法与企业整体区分、成本无法可靠计量，不满足可辨认与可靠计量，不确认（外购品牌则可确认无形资产）。</li>
+<li><b>（3）不能。</b>设备已盘亏，预计不能带来经济利益，不符合资产定义，应查明原因后转入当期损益，不能长期挂在「待处理财产损溢」里充资产。</li>
+<li><b>（4）能，确认为使用权资产。</b>法律上所有权未转移，但企业控制其使用并取得几乎全部经济利益——实质重于形式。</li>
+</ul>
+<p><b>计量属性配对：</b>存货期末按成本与<b>可变现净值</b>孰低；交易性金融资产按<b>公允价值</b>；弃置费用预计负债按<b>现值</b>（未来现金流出折现）；盘盈固定资产按<b>重置成本</b>（同类资产当前购置成本）。历史成本是默认尺子，其余四把尺子各有固定出场场景，记住场景比记住定义管用。</p>
+</div></details></div>
+
 <h4 id="c1s5"><span class="sec">清单</span>易错清单：考前逐条过一遍</h4>
 <div class="kv">
 <div class="kv-row"><div>主体≠法律主体</div><div>集团、分公司都可以是会计主体；会计主体与法律主体不是一回事。</div></div>
@@ -591,7 +683,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p><b>读图法：</b>本章配 4 张图解（成本构成漏斗、发出计价对比、可变现净值判断树、跌价准备生命周期）。图负责记住「什么进成本、什么不进」和判断顺序，文字负责抠条件。</p>
 </div>
 <nav class="deep-nav" aria-label="第二章小节导航">
-<a href="#c2s0">2.0 范围与科目</a><a href="#c2s1">2.1 初始计量</a><a href="#c2s2">2.2 发出计价</a><a href="#c2s3">2.3 期末计量与跌价</a><a href="#c2s4">2.4 清查盘盈盘亏</a><a href="#c2s5">易错清单</a><a href="#c2s6">本章自测</a>
+<a href="#c2s0">2.0 范围与科目</a><a href="#c2s1">2.1 初始计量</a><a href="#c2s2">2.2 发出计价</a><a href="#c2s3">2.3 期末计量与跌价</a><a href="#c2s4">2.4 清查盘盈盘亏</a><a href="#ex2">例题加练</a><a href="#c2s5">易错清单</a><a href="#c2s6">本章自测</a>
 </nav>
 
 <h4 id="c2s0"><span class="sec">2.0</span>什么是存货：看持有目的，不看长相</h4>
@@ -763,6 +855,33 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p>对照盘盈：若清查盘盈原材料 3 万元，批准前借原材料 3、贷待处理财产损溢 3；批准后借待处理财产损溢 3、贷管理费用 3。</p>
 </div></details></div>
 
+<h4 id="ex2"><span class="sec">加练</span>例题加练：加权平均与跌价转回、委托加工消费税</h4>
+<p>存货主观题的两个固定动作：一是发出计价算对成本，二是期末跌价计提与转回的上限。下面两道分别练这两件事。</p>
+<div class="eg-box"><div class="eg-tag">加练 1 · 月末一次加权平均＋跌价准备转回上限（金额单位：元）</div>
+<p>甲公司某材料月初结存 200 件、单价 50 元；本月购入 300 件、单价 56 元；本月发出 350 件。采用月末一次加权平均法。月末结存材料可变现净值总额为 7,500 元。次月该材料可变现净值回升至 8,300 元（次月无收发）。要求：计算发出成本、月末计提与次月转回的跌价准备，并写分录。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>加权平均单价</b>＝（200×50＋300×56）÷（200＋300）＝26,800÷500＝53.6 元/件。发出成本＝350×53.6＝18,760 元；结存 150 件，成本＝150×53.6＝8,040 元。</p>
+<div class="entry"><span class="dr">借</span> 生产成本 18,760　<span class="cr">贷</span> 原材料 18,760</div>
+<p><b>月末计提：</b>成本 8,040 元＞可变现净值 7,500 元，计提跌价准备 540 元。</p>
+<div class="entry"><span class="dr">借</span> 资产减值损失 540　<span class="cr">贷</span> 存货跌价准备 540</div>
+<p><b>次月转回：</b>可变现净值回升至 8,300 元，高于成本 8,040 元，但转回金额<b>以已计提的 540 元为上限</b>，账面价值恢复至成本 8,040 元为止，多出的 260 元不确认。</p>
+<div class="entry"><span class="dr">借</span> 存货跌价准备 540　<span class="cr">贷</span> 资产减值损失 540</div>
+<p>勾稽：跌价准备余额 540→0，存货账面 7,500→8,040。存货减值可以转回（与长期资产减值不得转回相对），但天花板是原计提额——账面价值永远不能超过历史成本。</p>
+</div></details></div>
+<div class="eg-box"><div class="eg-tag">加练 2 · 委托加工物资的消费税去向（金额单位：万元，消费税税率 10%）</div>
+<p>甲公司发出材料成本 80 万元委托乙公司加工应税消费品，支付加工费 10 万元（不含税，增值税 1.3 万元可抵扣）。情形一：收回后直接对外出售；情形二：收回后继续加工应税消费品。分别计算应纳消费税并写收回时的分录。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p>组成计税价格＝（80＋10）÷（1−10%）＝100 万元，应纳消费税＝100×10%＝10 万元。两种情形税额相同，去向不同：</p>
+<p><b>情形一（收回直接出售）：</b>消费税计入存货成本，收回存货成本＝80＋10＋10＝100 万元。</p>
+<div class="entry"><span class="dr">借</span> 库存商品 100　应交税费—应交增值税（进项税额）1.3
+<span class="cr">贷</span> 委托加工物资 90　银行存款 11.3</div>
+<p>（委托加工物资账面 90 万元＝材料 80＋加工费 10；支付加工费与消费税时已分别入账，此处合并示意收回环节的勾稽：借方合计 101.3＝贷方合计 101.3。）</p>
+<p><b>情形二（收回继续加工）：</b>消费税可抵扣后续应纳消费税，计入「应交税费—应交消费税」借方，不进存货成本，收回存货成本＝90 万元。</p>
+<div class="entry"><span class="dr">借</span> 原材料 90　应交税费—应交消费税 10　应交税费—应交增值税（进项税额）1.3
+<span class="cr">贷</span> 委托加工物资 90　银行存款 21.3</div>
+<p>记忆口诀：<b>收回直接卖，消费税进成本；收回再加工，消费税可抵扣。</b>判断只看收回后的用途。</p>
+</div></details></div>
+
 <h4 id="c2s5"><span class="sec">清单</span>易错清单：考前逐条过一遍</h4>
 <div class="kv">
 <div class="kv-row"><div>增值税进不进成本</div><div>可抵扣进项税不进成本；小规模纳税人、用于免税项目等不可抵扣的增值税进成本。</div></div>
@@ -827,7 +946,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p><b>读图法：</b>本章配 3 张图解（折旧方法对比、后续支出判断树、综合例题时间轴）。先看图记住结构，再读细则抠条件。</p>
 </div>
 <nav class="deep-nav" aria-label="第三章小节导航">
-<a href="#c3s0">3.0 定义与确认</a><a href="#c3s1">3.1 初始计量</a><a href="#c3s2">3.2 折旧</a><a href="#c3s3">3.3 后续支出</a><a href="#c3s4">3.4 处置与清查</a><a href="#c3s5">综合例题</a><a href="#c3s6">易错清单</a><a href="#c3s7">本章自测</a>
+<a href="#c3s0">3.0 定义与确认</a><a href="#c3s1">3.1 初始计量</a><a href="#c3s2">3.2 折旧</a><a href="#c3s3">3.3 后续支出</a><a href="#c3s4">3.4 处置与清查</a><a href="#c3s5">综合例题</a><a href="#ex3">例题加练</a><a href="#c3s6">易错清单</a><a href="#c3s7">本章自测</a>
 </nav>
 
 <h4 id="c3s0"><span class="sec">3.0</span>什么是固定资产：为经营而持有的有形长期资产</h4>
@@ -1003,6 +1122,31 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <span class="dr">借</span> 固定资产清理 37　<span class="cr">贷</span> 资产处置损益 37</div>
 </div></details></div>
 
+<h4 id="ex3"><span class="sec">加练</span>例题加练：试运行收入与减值后折旧处置</h4>
+<p>固定资产近年两个高频考点：自建资产试运行产出如何处理（准则解释已改口径），以及减值之后折旧基数重算、再处置的完整链条。</p>
+<div class="eg-box"><div class="eg-tag">加练 1 · 自建生产线试运行产出的处理（金额单位：万元）</div>
+<p>甲公司自建生产线，建造支出合计 900 万元。达到预定可使用状态前试运行生产出产品并对外销售，取得收入 60 万元，产品成本 45 万元。随后生产线达到预定可使用状态。要求：写试运行销售与转固分录。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>试运行产出销售：</b>按现行规定，试运行产出的销售收入与成本分别计入当期损益，<b>不得冲减在建工程成本</b>（旧做法「收入冲成本」已废止）。</p>
+<div class="entry"><span class="dr">借</span> 银行存款 60　<span class="cr">贷</span> 主营业务收入 60
+<span class="dr">借</span> 主营业务成本 45　<span class="cr">贷</span> 库存商品 45</div>
+<p><b>达到预定可使用状态转固：</b>入账价值就是建造支出 900 万元，与试运行盈亏无关。</p>
+<div class="entry"><span class="dr">借</span> 固定资产 900　<span class="cr">贷</span> 在建工程 900</div>
+<p>道理：试运行卖产品已经是企业的经营活动，赚的 15 万元是当期利润；若冲减资产成本，等于把利润藏进资产、再通过少提折旧慢慢释放，扭曲两个期间的损益。</p>
+</div></details></div>
+<div class="eg-box"><div class="eg-tag">加练 2 · 减值后重算折旧再处置（金额单位：万元，不考虑增值税）</div>
+<p>甲公司设备原值 500 万元，已计提折旧 100 万元。年末可收回金额为 320 万元，剩余使用寿命 4 年，预计净残值为零，采用年限平均法。计提减值后使用 2 年，以 180 万元出售。要求：减值、减值后年折旧、出售损益与分录。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>减值：</b>账面价值＝500−100＝400 万元＞可收回金额 320 万元，计提减值准备 80 万元（长期资产减值一经计提不得转回）。</p>
+<div class="entry"><span class="dr">借</span> 资产减值损失 80　<span class="cr">贷</span> 固定资产减值准备 80</div>
+<p><b>减值后折旧：</b>以减值后的账面价值 320 万元为新基数，年折旧＝320÷4＝80 万元（不是按原值继续提 100 万元）。2 年累计折旧 160 万元，出售时账面价值＝320−160＝160 万元。</p>
+<p><b>出售：</b>售价 180 万元，资产处置收益＝180−160＝20 万元。</p>
+<div class="entry"><span class="dr">借</span> 固定资产清理 160　累计折旧 260　固定资产减值准备 80　<span class="cr">贷</span> 固定资产 500
+<span class="dr">借</span> 银行存款 180　<span class="cr">贷</span> 固定资产清理 180
+<span class="dr">借</span> 固定资产清理 20　<span class="cr">贷</span> 资产处置损益 20</div>
+<p>勾稽：累计折旧 260＝减值前 100＋减值后 160；清理账户借方 160＋20＝贷方 180，结平。减值、折旧、处置三段数字必须前后咬合，这是主观题给分点。</p>
+</div></details></div>
+
 <h4 id="c3s6"><span class="sec">清单</span>易错清单：考前逐条过一遍</h4>
 <div class="kv">
 <div class="kv-row"><div>培训费不进成本</div><div>专业人员服务费进成本，员工培训费计管理费用。</div></div>
@@ -1066,7 +1210,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p><b>读图法：</b>本章配 3 张图解（研发两阶段阶梯、土地使用权三去向、综合例题时间轴）。图负责记住判断顺序，文字负责抠条件。</p>
 </div>
 <nav class="deep-nav" aria-label="第四章小节导航">
-<a href="#c4s0">4.0 定义与范围</a><a href="#c4s1">4.1 初始计量</a><a href="#c4s2">4.2 内部研发</a><a href="#c4s3">4.3 后续计量</a><a href="#c4s4">4.4 处置</a><a href="#c4s5">综合例题</a><a href="#c4s6">易错清单</a><a href="#c4s7">本章自测</a>
+<a href="#c4s0">4.0 定义与范围</a><a href="#c4s1">4.1 初始计量</a><a href="#c4s2">4.2 内部研发</a><a href="#c4s3">4.3 后续计量</a><a href="#c4s4">4.4 处置</a><a href="#c4s5">综合例题</a><a href="#ex4">例题加练</a><a href="#c4s6">易错清单</a><a href="#c4s7">本章自测</a>
 </nav>
 
 <h4 id="c4s0"><span class="sec">4.0</span>什么是无形资产：无实物形态、可辨认、非货币性</h4>
@@ -1212,6 +1356,34 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <span class="cr">贷</span> 无形资产 600　资产处置损益 30</div>
 </div></details></div>
 
+<h4 id="ex4"><span class="sec">加练</span>例题加练：土地使用权转换与研发全程</h4>
+<div class="eg-box"><div class="eg-tag">加练 1 · 自用土地使用权转投资性房地产（金额单位：万元）</div>
+<p>甲公司自用土地使用权成本 600 万元，累计摊销 200 万元。现改为对外出租，投资性房地产采用公允价值模式。情形一：转换日公允价值 550 万元；情形二：转换日公允价值 350 万元。分别写转换分录。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p>转换前账面价值＝600−200＝400 万元。</p>
+<p><b>情形一（公允 550＞账面 400）：</b>差额 150 万元计入其他综合收益（涨了不进损益，防借转换虚增利润，处置时再转入损益）。</p>
+<div class="entry"><span class="dr">借</span> 投资性房地产—成本 550　累计摊销 200
+<span class="cr">贷</span> 无形资产 600　其他综合收益 150</div>
+<p><b>情形二（公允 350＜账面 400）：</b>差额 50 万元计入公允价值变动损益（跌了立刻进损益）。</p>
+<div class="entry"><span class="dr">借</span> 投资性房地产—成本 350　累计摊销 200　公允价值变动损益 50
+<span class="cr">贷</span> 无形资产 600</div>
+<p>不对称处理是本章与第 5 章共同的命门：<b>自用转投资性房地产（公允模式），涨进权益、跌进损益</b>；反方向转换（投房转自用）差额一律进公允价值变动损益。</p>
+</div></details></div>
+<div class="eg-box"><div class="eg-tag">加练 2 · 研发资本化、摊销、减值、出售全程（金额单位：万元）</div>
+<p>甲公司研发项目：研究阶段支出 60 万元；开发阶段支出 200 万元，其中满足资本化条件前支出 50 万元、满足条件后支出 150 万元。研发完成形成专利权，预计使用寿命 10 年、净残值零。使用 3 年后可收回金额为 90 万元；又使用 1 年后以 100 万元出售。要求：各环节金额与关键分录。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>研发阶段：</b>费用化＝60＋50＝110 万元进当期损益；资本化 150 万元形成无形资产。</p>
+<div class="entry"><span class="dr">借</span> 研发支出—费用化支出 110　研发支出—资本化支出 150　<span class="cr">贷</span> 银行存款等 260
+<span class="dr">借</span> 管理费用 110　<span class="cr">贷</span> 研发支出—费用化支出 110
+<span class="dr">借</span> 无形资产 150　<span class="cr">贷</span> 研发支出—资本化支出 150</div>
+<p><b>摊销与减值：</b>年摊销＝150÷10＝15 万元；3 年后账面＝150−45＝105 万元＞可收回金额 90 万元，计提减值 15 万元（不得转回）。减值后剩余寿命 7 年，年摊销＝90÷7≈12.86 万元。</p>
+<div class="entry"><span class="dr">借</span> 资产减值损失 15　<span class="cr">贷</span> 无形资产减值准备 15</div>
+<p><b>出售：</b>再用 1 年后账面＝90−12.86＝77.14 万元，售价 100 万元，资产处置收益＝22.86 万元。</p>
+<div class="entry"><span class="dr">借</span> 银行存款 100　累计摊销 57.86　无形资产减值准备 15
+<span class="cr">贷</span> 无形资产 150　资产处置损益 22.86</div>
+<p>勾稽：累计摊销 57.86＝45＋12.86；借方合计 172.86＝贷方合计 172.86。研发题的失分点通常在第一步：满足资本化条件<b>之前</b>的开发支出同样费用化，不能追溯资本化。</p>
+</div></details></div>
+
 <h4 id="c4s6"><span class="sec">清单</span>易错清单：考前逐条过一遍</h4>
 <div class="kv">
 <div class="kv-row"><div>商誉不是无形资产</div><div>商誉不可辨认，企业合并中单独确认，不摊销、每年减值测试。</div></div>
@@ -1275,7 +1447,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p><b>读图法：</b>本章配 3 张图解（范围判断树、转换地图、综合例题时间轴）。先看图记住结构，再读细则抠条件。</p>
 </div>
 <nav class="deep-nav" aria-label="第五章小节导航">
-<a href="#c5s0">5.0 范围与确认</a><a href="#c5s1">5.1 初始计量</a><a href="#c5s2">5.2 后续计量两模式</a><a href="#c5s3">5.3 转换</a><a href="#c5s4">5.4 处置</a><a href="#c5s5">易错清单</a><a href="#c5s6">本章自测</a>
+<a href="#c5s0">5.0 范围与确认</a><a href="#c5s1">5.1 初始计量</a><a href="#c5s2">5.2 后续计量两模式</a><a href="#c5s3">5.3 转换</a><a href="#c5s4">5.4 处置</a><a href="#ex5">例题加练</a><a href="#c5s5">易错清单</a><a href="#c5s6">本章自测</a>
 </nav>
 
 <h4 id="c5s0"><span class="sec">5.0</span>什么是投资性房地产：为赚租金或等升值而持有的房地产</h4>
@@ -1413,6 +1585,29 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p>对照成本模式处置：售价进其他业务收入，账面价值（原价－累计折旧－减值准备）进其他业务成本，没有暂存收益结转这一步。</p>
 </div></details></div>
 
+<h4 id="ex5"><span class="sec">加练</span>例题加练：存货转投房与成本模式减值处置</h4>
+<div class="eg-box"><div class="eg-tag">加练 1 · 存货转投资性房地产（公允价值模式，金额单位：万元）</div>
+<p>房地产开发企业甲公司将账面价值 800 万元的开发产品改为对外出租，投资性房地产采用公允价值模式。情形一：转换日公允价值 950 万元；情形二：转换日公允价值 700 万元。分别写转换分录。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>情形一（涨 150）：</b>差额计入其他综合收益，处置时转入损益。</p>
+<div class="entry"><span class="dr">借</span> 投资性房地产—成本 950　<span class="cr">贷</span> 开发产品 800　其他综合收益 150</div>
+<p><b>情形二（跌 100）：</b>差额计入公允价值变动损益。</p>
+<div class="entry"><span class="dr">借</span> 投资性房地产—成本 700　公允价值变动损益 100　<span class="cr">贷</span> 开发产品 800</div>
+<p>与自用房地产转投房同一逻辑：<b>涨进权益、跌进损益</b>。注意转换日公允价值成为投房的「成本」明细，后续公允价值变动进损益，两段不要混。</p>
+</div></details></div>
+<div class="eg-box"><div class="eg-tag">加练 2 · 成本模式减值后折旧与处置（金额单位：万元）</div>
+<p>甲公司投资性房地产采用成本模式，原值 1,000 万元，预计使用寿命 25 年、净残值零。使用 5 年后可收回金额为 720 万元；计提减值后又使用 2 年，以 700 万元出售。要求：减值、减值后年折旧、处置损益与分录。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>减值：</b>年折旧 40 万元，5 年累计 200 万元，账面 800 万元＞可收回金额 720 万元，计提减值 80 万元（成本模式下减值不得转回）。</p>
+<div class="entry"><span class="dr">借</span> 资产减值损失 80　<span class="cr">贷</span> 投资性房地产减值准备 80</div>
+<p><b>减值后折旧：</b>剩余寿命 20 年，年折旧＝720÷20＝36 万元。2 年后账面＝720−72＝648 万元。</p>
+<p><b>处置：</b>投房处置收入进其他业务收入、账面价值进其他业务成本，净收益＝700−648＝52 万元。</p>
+<div class="entry"><span class="dr">借</span> 银行存款 700　<span class="cr">贷</span> 其他业务收入 700
+<span class="dr">借</span> 其他业务成本 648　投资性房地产累计折旧 272　投资性房地产减值准备 80
+<span class="cr">贷</span> 投资性房地产 1,000</div>
+<p>勾稽：累计折旧 272＝200＋72；第二笔借方合计 1,000＝贷方。投房处置与固定资产处置的区别：一个走「其他业务」双行列报，一个走「资产处置损益」净额列报。</p>
+</div></details></div>
+
 <h4 id="c5s5"><span class="sec">清单</span>易错清单：考前逐条过一遍</h4>
 <div class="kv">
 <div class="kv-row"><div>范围只有三类</div><div>已出租土地使用权、已出租建筑物、持有增值转让土地使用权。自用、存货、转租都不算。</div></div>
@@ -1482,7 +1677,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <a class="tb-btn" href="#d-train">开始做题训练 ↓</a>
 </div>
 <nav class="deep-nav" aria-label="第六章小节导航">
-<a class="train-link" href="#d-train">★ 做题训练（8 题）</a><a href="#d60">6.0 先判断关系</a><a href="#d61">6.1 初始计量</a><a href="#d62">6.2 后续计量</a><a href="#d63">6.3 方法转换</a><a href="#d64">6.4 处置</a><a href="#d65">6.5 合营安排</a><a href="#d66">综合例题</a><a href="#d67">易错清单</a><a href="#d68">本章自测</a>
+<a class="train-link" href="#d-train">★ 做题训练（8 题）</a><a href="#d60">6.0 先判断关系</a><a href="#d61">6.1 初始计量</a><a href="#d62">6.2 后续计量</a><a href="#d63">6.3 方法转换</a><a href="#d64">6.4 处置</a><a href="#d65">6.5 合营安排</a><a href="#d66">综合例题</a><a href="#ex6">例题加练</a><a href="#d67">易错清单</a><a href="#d68">本章自测</a>
 </nav>
 
 <h4 id="d60"><span class="sec">6.0</span>第一步永远是判断关系：你对被投资方到底有多大话语权</h4>
@@ -1911,6 +2106,51 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p><b>错题分类怎么看：</b><b>判断错</b>＝关系或方法选错，说明决策链入口不稳，回 6.0 重练判断；<b>计算错</b>＝金额算错，多半是公式顺序或比例用错；<b>科目错</b>＝借贷科目选错，说明分录去向没想清。8 道题做完，看哪一类最多，就先补哪一类。建议按顺序做，难度从单事项递进到综合题；做题时先在草稿纸上算，再点选项。</p>
 <div id="trainRoot"></div>
 
+<h4 id="ex6"><span class="sec">加练</span>例题加练：三道综合题（权益法跨年、增持跨界、处置与共同经营）</h4>
+<p>做题训练模式练的是决策链入口，这三道加练练的是综合题的数字链：初始成本调整、内部交易抵销跨年实现、增持跨界时原股权如何处理、处置时暂存权益如何结转。每道题先在草稿纸上把账面价值滚动表列出来，再写分录。</p>
+<div class="eg-box"><div class="eg-tag">加练 1 · 权益法综合：负商誉＋内部交易跨年实现（金额单位：万元）</div>
+<p>甲公司以银行存款 1,200 万元取得乙公司 30% 股权并能施加重大影响。取得时乙公司可辨认净资产公允价值为 4,500 万元（账面价值与公允价值相同）。当年乙公司实现净利润 600 万元；甲公司当年向乙公司销售商品售价 200 万元、成本 140 万元，乙公司当年对外售出 60%。乙公司当年宣告分派现金股利 200 万元，其他综合收益增加 100 万元。次年乙公司实现净利润 500 万元，并将上年购入的剩余商品全部对外售出（次年无分红、无其他综合收益变动）。要求：初始计量与两年权益法分录、次年末账面价值。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>第一步 · 初始计量：</b>份额＝4,500×30%＝1,350 万元＞成本 1,200 万元，差额 150 万元调增长期股权投资、计入营业外收入（捡了便宜立刻确认）。</p>
+<div class="entry"><span class="dr">借</span> 长期股权投资—投资成本 1,200　<span class="cr">贷</span> 银行存款 1,200
+<span class="dr">借</span> 长期股权投资—投资成本 150　<span class="cr">贷</span> 营业外收入 150</div>
+<p><b>第二步 · 当年损益调整：</b>内部交易未实现利润＝（200−140）×40%＝24 万元。调整后净利润＝600−24＝576 万元，甲公司份额＝576×30%＝172.8 万元。</p>
+<div class="entry"><span class="dr">借</span> 长期股权投资—损益调整 172.8　<span class="cr">贷</span> 投资收益 172.8</div>
+<p><b>第三步 · 分红与 OCI：</b>分红份额 200×30%＝60 万元冲减账面；OCI 份额 100×30%＝30 万元调增账面。</p>
+<div class="entry"><span class="dr">借</span> 应收股利 60　<span class="cr">贷</span> 长期股权投资—损益调整 60
+<span class="dr">借</span> 长期股权投资—其他综合收益 30　<span class="cr">贷</span> 其他综合收益 30</div>
+<p>当年末账面＝1,350＋172.8−60＋30＝1,492.8 万元。</p>
+<p><b>第四步 · 次年：</b>剩余商品对外售出，未实现利润 24 万元实现，调整后净利润＝500＋24＝524 万元，份额＝157.2 万元。</p>
+<div class="entry"><span class="dr">借</span> 长期股权投资—损益调整 157.2　<span class="cr">贷</span> 投资收益 157.2</div>
+<p>次年末账面＝1,492.8＋157.2＝1,650 万元。勾稽验证：初始份额 1,350＋两年份额利润（600＋500）×30%＝330，再减分红 60、加 OCI 30，合计 1,650 万元——内部交易只是把 24 万元利润的确认时点从第一年推迟到第二年，两年合计不受影响。</p>
+</div></details></div>
+<div class="eg-box"><div class="eg-tag">加练 2 · 增持跨界：金融资产→权益法→成本法（金额单位：万元）</div>
+<p>甲公司原持有乙公司 5% 股权，作为交易性金融资产核算，账面价值 300 万元（成本 260 万元、公允价值变动 40 万元）。现以银行存款 900 万元再购入 25% 股权，合计持股 30% 并能施加重大影响；增持时乙公司可辨认净资产公允价值为 3,600 万元。其后甲公司又以银行存款 2,000 万元购入 40% 股权，合计持股 70% 取得控制（非同一控制下企业合并），增持前权益法账面价值已滚动至 1,300 万元。要求：两次增持时个别报表的分录与初始成本。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>第一次增持（金融资产→权益法）：</b>权益法初始投资成本＝原股权公允价值 300＋新增对价 900＝1,200 万元。份额＝3,600×30%＝1,080 万元＜成本 1,200 万元，差额 120 万元为商誉性质，<b>不调整</b>初始成本。</p>
+<div class="entry"><span class="dr">借</span> 长期股权投资—投资成本 1,200
+<span class="cr">贷</span> 交易性金融资产—成本 260　交易性金融资产—公允价值变动 40　银行存款 900</div>
+<p>注意：原股权若为其他权益工具投资，其累计其他综合收益在转换时转入留存收益（不进损益）；本例为交易性金融资产，公允价值变动已在损益中，无需再结转。</p>
+<p><b>第二次增持（权益法→成本法）：</b>个别报表中长期股权投资成本＝原权益法账面价值 1,300＋新增对价 2,000＝3,300 万元，<b>原股权不按公允价值重估</b>（重估只发生在合并报表）。</p>
+<div class="entry"><span class="dr">借</span> 长期股权投资—投资成本 3,300
+<span class="cr">贷</span> 长期股权投资（权益法各明细合计）1,300　银行存款 2,000</div>
+<p>跨界口诀：<b>进权益法时原股权按公允价值「重新入场」；进成本法（取得控制）时个别报表按账面价值「原地转身」，公允价值重估留给合并报表。</b>两次增持的处理不对称，是综合题的固定陷阱。</p>
+</div></details></div>
+<div class="eg-box"><div class="eg-tag">加练 3 · 共同经营份额确认＋处置部分股权丧失重大影响（金额单位：万元）</div>
+<p>事项一：甲、乙公司共同经营一项业务，甲公司份额 40%。该共同经营本年购入设备 1,000 万元、发生费用 300 万元、取得收入 500 万元。事项二：甲公司持有丙公司 30% 股权（权益法），账面价值 900 万元，其中其他综合收益贷方余额 60 万元、资本公积—其他资本公积贷方余额 30 万元。甲公司出售 20% 股权取得价款 700 万元，剩余 10% 股权转为交易性金融资产，剩余股权公允价值 350 万元。要求：两事项的分录。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>事项一 · 共同经营按份额确认</b>（享有资产权利、承担负债义务，不是确认一笔长投）：</p>
+<div class="entry"><span class="dr">借</span> 固定资产 400　<span class="cr">贷</span> 银行存款等 400（1,000×40%）
+<span class="dr">借</span> 相关费用 120　<span class="cr">贷</span> 银行存款等 120（300×40%）
+<span class="dr">借</span> 银行存款等 200　<span class="cr">贷</span> 相关收入 200（500×40%）</div>
+<p><b>事项二 · 处置并丧失重大影响：</b>处置损益先算总账：收到的对价 700＋剩余股权公允价值 350−原账面 900＝150 万元。</p>
+<div class="entry"><span class="dr">借</span> 银行存款 700　交易性金融资产 350
+<span class="cr">贷</span> 长期股权投资 900　投资收益 150</div>
+<p>暂存的权益一并结转：其他综合收益 60 万元与资本公积—其他资本公积 30 万元（均为可重分类进损益的部分）转入投资收益。</p>
+<div class="entry"><span class="dr">借</span> 其他综合收益 60　资本公积—其他资本公积 30　<span class="cr">贷</span> 投资收益 90</div>
+<p>本事项投资收益合计＝150＋90＝240 万元。两个易错点：一是剩余股权按公允价值重新计量，差额包含在 150 万元里，不能只算出售部分的损益；二是暂存权益结转方向——贷方余额转出时借记权益、贷记投资收益，别写反。</p>
+</div></details></div>
+
 <h4 id="d67"><span class="sec">清单</span>易错清单：考前逐条过一遍</h4>
 <div class="kv">
 <div class="kv-row"><div>中介费用去向</div><div>企业合并中计管理费用；非企业合并取得计初始成本。发行权益工具费用冲资本公积，两者都一样。</div></div>
@@ -1982,7 +2222,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p><b>读图法：</b>本章配了 4 张图解（转回红线、可收回金额取高、资产组分摊顺序、商誉两步测试）。先看图记住「谁不能转回、钱怎么分」，再读细则，最后做例题。</p>
 </div>
 <nav class="deep-nav" aria-label="第七章小节导航">
-<a href="#d70">7.0 范围与不得转回</a><a href="#d71">7.1 迹象与测试时点</a><a href="#d72">7.2 可收回金额</a><a href="#d73">7.3 资产组</a><a href="#d74">7.4 商誉减值</a><a href="#d75">7.5 处理与后续</a><a href="#d76">综合例题</a><a href="#d77">易错清单</a><a href="#d78">本章自测</a>
+<a href="#d70">7.0 范围与不得转回</a><a href="#d71">7.1 迹象与测试时点</a><a href="#d72">7.2 可收回金额</a><a href="#d73">7.3 资产组</a><a href="#d74">7.4 商誉减值</a><a href="#d75">7.5 处理与后续</a><a href="#d76">综合例题</a><a href="#ex7">例题加练</a><a href="#d77">易错清单</a><a href="#d78">本章自测</a>
 </nav>
 
 <h4 id="d70"><span class="sec">7.0</span>先划地盘：哪些资产归本章管，哪些减值「一去不回」</h4>
@@ -2130,6 +2370,27 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <li><b>分录与勾稽：</b>分摊后各资产账面合计应等于可收回金额，最后报后续折旧摊销的新金额。</li>
 </ol>
 
+<h4 id="ex7"><span class="sec">加练</span>例题加练：总部资产分摊与商誉二次减值</h4>
+<div class="eg-box"><div class="eg-tag">加练 1 · 总部资产分摊到资产组（金额单位：万元）</div>
+<p>甲公司有 A、B 两个资产组，账面价值分别为 600 万元、400 万元；总部大楼账面价值 200 万元，能按合理基础分摊，按资产组账面价值比例分摊。A 资产组可收回金额 630 万元，B 资产组可收回金额 500 万元（均为含分摊总部资产的口径）。要求：分摊金额与减值分录。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>分摊：</b>A 分摊 200×600÷1,000＝120 万元，含分摊账面 720 万元；B 分摊 80 万元，含分摊账面 480 万元。</p>
+<p><b>测试：</b>A 组 720＞可收回金额 630，减值 90 万元；B 组 480＜500，不减值。A 组减值在组内资产与分摊的总部资产之间按账面比例分摊：总部资产承担 90×120÷720＝15 万元，A 组其他资产承担 75 万元。</p>
+<div class="entry"><span class="dr">借</span> 资产减值损失 90
+<span class="cr">贷</span> 固定资产减值准备（总部大楼）15　相关资产减值准备（A 组资产）75</div>
+<p>总部资产本身不产生独立现金流，必须先分摊进资产组再测试；分摊后减值也要「连坐」到总部资产头上。无法合理分摊的总部资产，则把包含它的最小资产组组合一起测试。</p>
+</div></details></div>
+<div class="eg-box"><div class="eg-tag">加练 2 · 商誉减值后资产组再次减值与单项下限（金额单位：万元）</div>
+<p>甲公司持有乙公司 80% 股权，合并报表商誉 300 万元，归属于乙公司资产组；该资产组另有设备 700 万元、厂房 500 万元。年末资产组可收回金额 1,200 万元。次年末商誉已减记为零，设备账面 640 万元、厂房账面 460 万元，资产组可收回金额 950 万元；设备公允价值减处置费用后的净额为 580 万元。要求：两年减值金额与分摊。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>第一年：</b>商誉须按完全口径测试：完全商誉＝300÷80%＝375 万元，资产组完全账面＝375＋700＋500＝1,575 万元。减值＝1,575−1,200＝375 万元，先冲减完全商誉 375 万元，母公司确认商誉减值＝375×80%＝300 万元，商誉减记为零；设备、厂房不减值。</p>
+<div class="entry"><span class="dr">借</span> 资产减值损失 300　<span class="cr">贷</span> 商誉减值准备 300</div>
+<p><b>第二年：</b>资产组账面＝640＋460＝1,100 万元，可收回金额 950 万元，减值 150 万元。按账面比例初分：设备 150×640÷1,100≈87.27 万元，厂房约 62.73 万元。但设备账面不得低于其可收回金额 580 万元，设备最多减 60 万元，超出部分 27.27 万元转由厂房承担，厂房共减 90 万元。</p>
+<div class="entry"><span class="dr">借</span> 资产减值损失 150
+<span class="cr">贷</span> 固定资产减值准备—设备 60　固定资产减值准备—厂房 90</div>
+<p>两个顺序不能错：减值先冲商誉、再按比例冲其他资产；分摊后逐项检查单项下限，超限部分二次分摊。商誉减值只确认母公司份额，少数股东那份只在测试时「陪跑」。</p>
+</div></details></div>
+
 <h4 id="d77"><span class="sec">清单</span>易错清单：考前逐条过一遍</h4>
 <div class="kv">
 <div class="kv-row"><div>不得转回的范围</div><div>长投、固定资产、无形资产、商誉、成本模式投房、使用权资产等本章资产不得转回；存货跌价、金融资产信用减值可以转回；持有待售有限转回。</div></div>
@@ -2189,7 +2450,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p><b>读图法：</b>本章配了 4 张图解（分类判断树、三个口袋对照、信用损失三阶段阶梯、重分类地图）。分类判断树是全章的入口，先背熟它再往下读。</p>
 </div>
 <nav class="deep-nav" aria-label="第八章小节导航">
-<a href="#d80">8.0 全景与科目</a><a href="#d81">8.1 三分类判断</a><a href="#d82">8.2 初始计量</a><a href="#d83">8.3 摊余成本</a><a href="#d84">8.4 交易性金融资产</a><a href="#d85">8.5 其他债权/权益工具</a><a href="#d86">8.6 预期信用损失</a><a href="#d87">8.7 金融负债</a><a href="#d88">8.8 重分类与终止确认</a><a href="#d89">易错清单</a><a href="#d8a">本章自测</a>
+<a href="#d80">8.0 全景与科目</a><a href="#d81">8.1 三分类判断</a><a href="#d82">8.2 初始计量</a><a href="#d83">8.3 摊余成本</a><a href="#d84">8.4 交易性金融资产</a><a href="#d85">8.5 其他债权/权益工具</a><a href="#d86">8.6 预期信用损失</a><a href="#d87">8.7 金融负债</a><a href="#d88">8.8 重分类与终止确认</a><a href="#ex8">例题加练</a><a href="#d89">易错清单</a><a href="#d8a">本章自测</a>
 </nav>
 
 <h4 id="d80"><span class="sec">8.0</span>全景：金融资产三个口袋，金融负债两条路</h4>
@@ -2378,6 +2639,59 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 </div>
 <p><b>终止确认</b>（卖掉或转移金融资产）：转移了几乎所有风险和报酬的，终止确认，价款与账面差额计损益；保留了几乎所有风险报酬的（如附追索权出售、回购协议），继续确认资产并确认相应负债；既未转移也未保留的，看是否放弃控制。考试以客观题判断为主，记住「风险报酬 → 控制」的两步判断顺序。</p>
 
+<h4 id="ex8"><span class="sec">加练</span>例题加练：三分类判断、摊余成本、预期信用损失、重分类</h4>
+<p>金融资产的主观题顺序永远是：先分类，再计量，最后减值与重分类。下面四道按这个顺序加练，每道都带完整分录与勾稽。</p>
+<div class="eg-box"><div class="eg-tag">加练 1 · 三分类判断：SPPI 条款陷阱一组</div>
+<p>甲公司购入下列金融资产，逐项判断分类并说明理由：（1）利率与债务人股价涨幅挂钩的公司债券，拟持有收取现金流；（2）普通公司债券，债务人可提前还款，补偿金额约为未付本金、利息与合理补偿，甲公司业务模式为收取加出售；（3）收益与黄金价格挂钩的结构性存款；（4）非交易性普通股股权，甲公司作出不可撤销的指定；（5）永续债，发行方无强制付息义务、无到期日，甲公司拟长期持有。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<ul>
+<li><b>（1）交易性金融资产。</b>利息与股价挂钩，合同现金流量不是本金加利息，SPPI 不通过，业务模式再「持有」也没用，直接进公允价值计量且变动进损益。</li>
+<li><b>（2）其他债权投资。</b>提前还款补偿合理，SPPI 通过；业务模式为收取加出售，分类为以公允价值计量且变动进其他综合收益。</li>
+<li><b>（3）交易性金融资产。</b>收益与黄金价格挂钩，SPPI 不通过。名字叫「存款」不重要，现金流特征说了算。</li>
+<li><b>（4）其他权益工具投资。</b>非交易性权益工具可指定为以公允价值计量且变动进其他综合收益，指定不可撤销；股利进损益，处置差额转留存收益。</li>
+<li><b>（5）一般为交易性金融资产。</b>无到期日、无强制付息，现金流量不满足本金加利息的特征，SPPI 不通过，按公允价值计量且变动进损益（若条款实质构成权益工具且符合指定条件，才考虑其他权益工具投资）。</li>
+</ul>
+<p>判断顺序刻死：<b>先 SPPI，后业务模式</b>。SPPI 不通过的，业务模式问都不用问；权益工具不走 SPPI，直接在交易性与指定之间二选一。</p>
+</div></details></div>
+<div class="eg-box"><div class="eg-tag">加练 2 · 债权投资折价购入、实际利率法与部分处置（金额单位：万元）</div>
+<p>甲公司购入面值 1,000 万元、票面利率 4%、3 年期债券，每年年末付息、到期还本，支付价款 972.77 万元（含交易费用），实际利率 5%。持有 2 年后，在第 2 年年末收息后出售面值 500 万元的部分，取得价款 510 万元。要求：购入、两年利息确认与部分处置的分录。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>购入：</b>折价 27.23 万元记利息调整贷方。</p>
+<div class="entry"><span class="dr">借</span> 债权投资—成本 1,000　<span class="cr">贷</span> 银行存款 972.77　债权投资—利息调整 27.23</div>
+<p><b>第 1 年：</b>投资收益＝972.77×5%＝48.64 万元；应收利息＝40 万元；摊销利息调整 8.64 万元。摊余成本＝972.77＋8.64＝981.41 万元。</p>
+<div class="entry"><span class="dr">借</span> 应收利息 40　债权投资—利息调整 8.64　<span class="cr">贷</span> 投资收益 48.64</div>
+<p><b>第 2 年：</b>投资收益＝981.41×5%＝49.07 万元；摊销 9.07 万元。摊余成本＝990.48 万元；利息调整贷方余额＝27.23−8.64−9.07＝9.52 万元。</p>
+<div class="entry"><span class="dr">借</span> 应收利息 40　债权投资—利息调整 9.07　<span class="cr">贷</span> 投资收益 49.07</div>
+<p><b>出售一半：</b>处置部分账面价值＝990.48×50%＝495.24 万元，处置收益＝510−495.24＝14.76 万元；利息调整按比例结转一半（4.76 万元）。</p>
+<div class="entry"><span class="dr">借</span> 银行存款 510　债权投资—利息调整 4.76
+<span class="cr">贷</span> 债权投资—成本 500　投资收益 14.76</div>
+<p>勾稽：借方 514.76＝贷方 514.76。折价买入的逻辑：票面利息 40 万元是「明面收入」，折价摊销是「暗补收入」，两者相加才是实际利率下的投资收益。部分处置时成本、利息调整、减值准备都要按比例结转，只结转成本是常见丢分点。</p>
+</div></details></div>
+<div class="eg-box"><div class="eg-tag">加练 3 · 预期信用损失：应收账款简化法＋三阶段利息口径（金额单位：万元）</div>
+<p>事项一：甲公司年末应收账款余额 2,000 万元，按整个存续期预期信用损失率 3% 计提坏账准备，坏账准备已有贷方余额 25 万元。次年核销坏账 10 万元，又收回以前年度已核销坏账 5 万元。事项二：甲公司债权投资账面余额 1,050 万元，减值准备 50 万元，实际利率 5%。分别计算其处于第一阶段与第三阶段（已发生信用减值）时的年利息收入。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>事项一 · 简化法：</b>应收账款不分阶段，始终按整个存续期预期信用损失计量。应有余额＝2,000×3%＝60 万元，已有 25 万元，补提 35 万元。</p>
+<div class="entry"><span class="dr">借</span> 信用减值损失 35　<span class="cr">贷</span> 坏账准备 35
+<span class="dr">借</span> 坏账准备 10　<span class="cr">贷</span> 应收账款 10（核销）
+<span class="dr">借</span> 应收账款 5　<span class="cr">贷</span> 坏账准备 5（收回已核销，先恢复）
+<span class="dr">借</span> 银行存款 5　<span class="cr">贷</span> 应收账款 5</div>
+<p>坏账准备余额滚动：25＋35−10＋5＝55 万元。核销不进损益（损失在计提时已确认），收回已核销要先恢复应收账款与坏账准备再收现，不能直接贷记损益。</p>
+<p><b>事项二 · 利息口径：</b>第一、二阶段按<b>账面余额</b>计息：1,050×5%＝52.5 万元；第三阶段按<b>摊余成本</b>（账面余额减减值准备）计息：（1,050−50）×5%＝50 万元。</p>
+<p>道理：前两阶段只是「预计会亏」，本金还没真亏，按全额计息；第三阶段已经减值，利息只能按预计能收回的部分算。阶段判断与利息口径是减值主观题的两个独立给分点。</p>
+</div></details></div>
+<div class="eg-box"><div class="eg-tag">加练 4 · 重分类：债权投资→其他债权投资→交易性金融资产（金额单位：万元）</div>
+<p>甲公司因业务模式变更，将债权投资重分类为其他债权投资。重分类日该债券面值 1,000 万元，利息调整贷方余额 20 万元（账面余额 980 万元），减值准备 20 万元，公允价值 990 万元。其后业务模式再次变更，将该其他债权投资重分类为交易性金融资产，重分类日公允价值仍为 990 万元，其他综合收益贷方余额 30 万元。要求：两次重分类分录。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>第一次（摊余成本→公允价值进 OCI）：</b>按公允价值 990 万元计量，与原摊余成本（980−20＝960 万元）的差额 30 万元计入其他综合收益；原减值准备 20 万元转入其他综合收益，不冲减新资产账面价值。实际利率与预期信用损失计量不变。</p>
+<div class="entry"><span class="dr">借</span> 其他债权投资 990　债权投资—利息调整 20　债权投资减值准备 20
+<span class="cr">贷</span> 债权投资—成本 1,000　其他综合收益 30</div>
+<p>勾稽：借方 1,030＝贷方 1,030。30 万元其他综合收益由两块构成：公允价值高于账面余额的 10 万元＋减值准备转入的 20 万元。</p>
+<p><b>第二次（其他债权投资→交易性）：</b>仍按公允价值 990 万元计量，累计其他综合收益 30 万元转入当期损益。</p>
+<div class="entry"><span class="dr">借</span> 交易性金融资产 990　其他综合收益 30
+<span class="cr">贷</span> 其他债权投资 990　投资收益 30</div>
+<p>重分类三条红线：<b>业务模式不变不许重分类；权益工具投资不得重分类；金融负债不得重分类。</b>重分类日是业务模式变更后的首个报告期第一天，不能挑日子。</p>
+</div></details></div>
+
 <h4 id="d89"><span class="sec">清单</span>易错清单：考前逐条过一遍</h4>
 <div class="kv">
 <div class="kv-row"><div>分类两道门</div><div>债务工具先 SPPI、后业务模式；SPPI 不通过直接 FVTPL。权益工具默认 FVTPL，非交易性才可指定 FVOCI 且不可撤销。</div></div>
@@ -2444,7 +2758,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p><b>读图法：</b>本章配了 3 张图解（四类薪酬全景、非货币福利两条路、设定提存与设定受益对照）。先看全景图分清四类，再逐节抠分录。</p>
 </div>
 <nav class="deep-nav" aria-label="第九章小节导航">
-<a href="#d90">9.0 四类全景</a><a href="#d91">9.1 短期薪酬</a><a href="#d92">9.2 非货币性福利</a><a href="#d93">9.3 带薪缺勤与利润分享</a><a href="#d94">9.4 离职后福利</a><a href="#d95">9.5 辞退福利</a><a href="#d96">9.6 其他长期福利</a><a href="#d97">综合例题</a><a href="#d98">易错清单</a><a href="#d99">本章自测</a>
+<a href="#d90">9.0 四类全景</a><a href="#d91">9.1 短期薪酬</a><a href="#d92">9.2 非货币性福利</a><a href="#d93">9.3 带薪缺勤与利润分享</a><a href="#d94">9.4 离职后福利</a><a href="#d95">9.5 辞退福利</a><a href="#d96">9.6 其他长期福利</a><a href="#d97">综合例题</a><a href="#ex9">例题加练</a><a href="#d98">易错清单</a><a href="#d99">本章自测</a>
 </nav>
 
 <h4 id="d90"><span class="sec">9.0</span>全景：职工薪酬分四类，确认原则只有一条</h4>
@@ -2596,6 +2910,28 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p>本例的命门是费用去向：同样的钱，发给生产工人进生产成本、发给行政进管理费用，唯独辞退补偿「不认人、只认性质」，全部进管理费用。</p>
 </div></details></div>
 
+<h4 id="ex9"><span class="sec">加练</span>例题加练：利润分享与带薪缺勤、设定受益计划滚动</h4>
+<div class="eg-box"><div class="eg-tag">加练 1 · 利润分享计划＋累积带薪缺勤（金额单位：万元）</div>
+<p>甲公司利润分享计划约定：年度利润总额超过目标时，按利润总额的 5% 向管理人员发放奖金。本年利润总额 2,000 万元且超过目标，预计次年发放。年末员工累计未休年假按薪酬标准折算为 36 万元，根据历史经验预计其中 30 万元对应的假期将在次年实际休假或获得补偿。要求：年末确认分录。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>利润分享：</b>本年已产生支付义务且金额能可靠估计，按利润总额 5% 计提 100 万元，计入当期损益（管理人员薪酬进管理费用），不能等次年发放时才确认，也不能计入利润分配。</p>
+<div class="entry"><span class="dr">借</span> 管理费用 100　<span class="cr">贷</span> 应付职工薪酬—利润分享计划 100</div>
+<p><b>累积带薪缺勤：</b>按预期将支付的金额计量，即预计实际休假或补偿的 30 万元，而不是名义累计的 36 万元。</p>
+<div class="entry"><span class="dr">借</span> 管理费用（或生产成本等）30　<span class="cr">贷</span> 应付职工薪酬—累积带薪缺勤 30</div>
+<p>共同逻辑：职工薪酬在<b>职工提供服务的期间</b>确认，支付时点不影响确认时点。利润分享是「欠管理人员的奖金」，不是股东分红；带薪缺勤是「欠员工的假」，都要提前认账。</p>
+</div></details></div>
+<div class="eg-box"><div class="eg-tag">加练 2 · 设定受益计划净负债滚动（金额单位：万元）</div>
+<p>甲公司设定受益计划：期初义务现值 2,000 万元，计划资产公允价值 1,500 万元，折现率 4%。本年当期服务成本 80 万元；计划资产实际回报 90 万元；精算损失 40 万元（义务增加）；企业缴存 100 万元；支付福利 70 万元。要求：本年计入损益与计入其他综合收益的金额、期末净负债。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>净利息：</b>期初净负债＝2,000−1,500＝500 万元；利息净额＝500×4%＝20 万元（义务利息 80 万元减计划资产利息收益 60 万元）。</p>
+<p><b>计入损益：</b>当期服务成本 80＋利息净额 20＝100 万元。</p>
+<p><b>计入其他综合收益（重新计量）：</b>精算损失 40 万元，减计划资产实际回报超过利息收益的部分（90−60＝30 万元收益），净损失 10 万元进其他综合收益，<b>以后期间不得重分类进损益</b>。</p>
+<p><b>期末净负债滚动：</b>义务＝2,000＋80（服务成本）＋80（利息）＋40（精算损失）−70（支付）＝2,130 万元；计划资产＝1,500＋90（实际回报）＋100（缴存）−70（支付）＝1,620 万元；净负债＝510 万元。验证：500＋100（损益）＋10（OCI 损失）−100（缴存）＝510 万元，勾稽无误。</p>
+<div class="entry"><span class="dr">借</span> 管理费用等 100　其他综合收益 10　<span class="cr">贷</span> 应付职工薪酬—设定受益计划净负债 110
+<span class="dr">借</span> 应付职工薪酬—设定受益计划净负债 100　<span class="cr">贷</span> 银行存款 100（缴存）</div>
+<p>分工记住：服务成本与净利息进损益，重新计量（精算损益＋资产回报超预期部分）进其他综合收益且永不转回损益。</p>
+</div></details></div>
+
 <h4 id="d98"><span class="sec">清单</span>易错清单：考前逐条过一遍</h4>
 <div class="kv">
 <div class="kv-row"><div>辞退福利去向</div><div>一律计入管理费用，不按被辞退人员岗位分摊；内退比照辞退福利，确认至正常退休日。</div></div>
@@ -2655,7 +2991,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p><b>读图法：</b>本章配 4 张图解（两类结算分类、四个关键日期、条件分类、累计费用进度）。先记住「权益结算定价不回头、现金结算每期重估」这条总纲，再抠条件细节。</p>
 </div>
 <nav class="deep-nav" aria-label="第十章小节导航">
-<a href="#s100">10.0 全景与分类</a><a href="#s101">10.1 权益结算与现金结算</a><a href="#s102">10.2 可行权条件</a><a href="#s103">10.3 权益结算等待期</a><a href="#s104">10.4 限制性股票与回购注销</a><a href="#s105">10.5 现金结算</a><a href="#s106">10.6 修改、取消与集团股份支付</a><a href="#s107">10.7 综合例题</a><a href="#s108">易错清单</a><a href="#s109">本章自测</a>
+<a href="#s100">10.0 全景与分类</a><a href="#s101">10.1 权益结算与现金结算</a><a href="#s102">10.2 可行权条件</a><a href="#s103">10.3 权益结算等待期</a><a href="#s104">10.4 限制性股票与回购注销</a><a href="#s105">10.5 现金结算</a><a href="#s106">10.6 修改、取消与集团股份支付</a><a href="#s107">10.7 综合例题</a><a href="#ex10">例题加练</a><a href="#s108">易错清单</a><a href="#s109">本章自测</a>
 </nav>
 
 <h4 id="s100"><span class="sec">10.0</span>全景：拿股票或挂钩现金，换员工的服务</h4>
@@ -2841,6 +3177,30 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p>验算：计划①三年净费用为 0（非市场条件未达标，奖励没挣到）；计划②等待期费用合计 48 万元加可行权日后损益 4 万元，等于实际支付 52 万元。本题的命门是三处判断：期权用授予日公允价值 5 元锁定、增值权用期末公允价值重估；非市场条件未达标冲回全部费用；费用科目按受益对象分管理费用与销售费用。</p>
 </div></details></div>
 
+<h4 id="ex10"><span class="sec">加练</span>例题加练：权益结算取消与集团股份支付</h4>
+<div class="eg-box"><div class="eg-tag">加练 1 · 股票期权等待期内取消＋补偿（金额单位：万元）</div>
+<p>甲公司授予 100 名管理人员每人 100 份股票期权，授予日公允价值每份 12 元，等待期 3 年。第 1 年末预计离职率 10%。第 2 年中甲公司取消该计划，取消时在职 85 人，期权公允价值每份 14 元；甲公司向员工支付取消补偿款 15 万元。要求：第 1 年费用与取消时处理。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>第 1 年：</b>预计可行权人数 90 人，费用＝90×100×12×1÷3＝36,000 元＝3.6 万元。</p>
+<div class="entry"><span class="dr">借</span> 管理费用 3.6　<span class="cr">贷</span> 资本公积—其他资本公积 3.6</div>
+<p><b>取消时（加速可行权）：</b>取消视为提前满足可行权条件，剩余等待期费用立即确认。总费用按取消时预计可行权数量计算＝85×100×12＝102,000 元＝10.2 万元，已确认 3.6 万元，补确认 6.6 万元。</p>
+<div class="entry"><span class="dr">借</span> 管理费用 6.6　<span class="cr">贷</span> 资本公积—其他资本公积 6.6</div>
+<p><b>补偿款：</b>取消日权益工具公允价值＝85×100×14＝119,000 元＝11.9 万元。补偿 15 万元中 11.9 万元冲减资本公积，超出部分 3.1 万元计入当期费用。</p>
+<div class="entry"><span class="dr">借</span> 资本公积—其他资本公积 11.9　管理费用 3.1　<span class="cr">贷</span> 银行存款 15</div>
+<p>取消不是「一笔勾销」：费用照提（加速），补偿款先冲权益、超额进损益。注意总费用仍按<b>授予日</b>公允价值 12 元计算，14 元只用于划分补偿款的去向。</p>
+</div></details></div>
+<div class="eg-box"><div class="eg-tag">加练 2 · 集团股份支付三方分录（金额单位：万元）</div>
+<p>母公司甲授予子公司乙的管理人员股票期权，等待期 3 年，乙公司无结算义务。授予日公允价值总额 90 万元，预计全部可行权。要求：乙公司、甲公司个别报表、合并报表每年的处理。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p>年费用＝90÷3＝30 万元。</p>
+<p><b>乙公司（接受服务、无结算义务）：</b>按权益结算处理。</p>
+<div class="entry"><span class="dr">借</span> 管理费用 30　<span class="cr">贷</span> 资本公积—其他资本公积 30</div>
+<p><b>甲公司个别报表（授予方）：</b>视为对子公司的资本性投入。</p>
+<div class="entry"><span class="dr">借</span> 长期股权投资 30　<span class="cr">贷</span> 资本公积—其他资本公积 30</div>
+<p><b>合并报表：</b>按权益结算处理，确认费用与资本公积（内部长投与子公司权益抵销后净效果即此）。</p>
+<p>判断钥匙只有一把：<b>接受服务的企业有没有结算义务</b>。没有义务按权益结算；有义务（以现金或自身权益工具结算）则分别按现金结算或权益结算。授予方是谁不决定接受服务方的分类。</p>
+</div></details></div>
+
 <h4 id="s108"><span class="sec">清单</span>易错清单：考前逐条过一遍</h4>
 <div class="kv">
 <div class="kv-row"><div>分类看结算方式</div><div>现金股票增值权付现金，是现金结算；限制性股票交付股票，是权益结算。名字带「股票」不算数。</div></div>
@@ -2906,7 +3266,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p><b>读图法：</b>本章配了 3 张图解（借款费用构成、资本化期间时间轴、一般借款计算漏斗）。先看时间轴把「期间」划对，再谈金额——期间错，后面全错。</p>
 </div>
 <nav class="deep-nav" aria-label="第十一章小节导航">
-<a href="#d110">11.0 全景</a><a href="#d111">11.1 开始·暂停·停止</a><a href="#d112">11.2 专门借款</a><a href="#d113">11.3 一般借款</a><a href="#d114">11.4 混合与暂停例题</a><a href="#d115">11.5 综合例题</a><a href="#d116">易错清单</a><a href="#d117">本章自测</a>
+<a href="#d110">11.0 全景</a><a href="#d111">11.1 开始·暂停·停止</a><a href="#d112">11.2 专门借款</a><a href="#d113">11.3 一般借款</a><a href="#d114">11.4 混合与暂停例题</a><a href="#d115">11.5 综合例题</a><a href="#ex11">例题加练</a><a href="#d116">易错清单</a><a href="#d117">本章自测</a>
 </nav>
 
 <h4 id="d110"><span class="sec">11.0</span>全景：利息贴进资产成本，还是进当期费用</h4>
@@ -3031,6 +3391,26 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p>2025 年 6 月 30 日厂房转入固定资产，自 7 月起计提折旧（第 3 章：当月增加下月提）；7 月起的借款利息与厂房再无关系，全部进财务费用。本例把开始、混合、停止三个时点串在了一起，考场上先画时间轴、再分专门与一般两条线算，就不会乱。</p>
 </div></details></div>
 
+<h4 id="ex11"><span class="sec">加练</span>例题加练：外币专门借款汇兑差额与一般借款综合</h4>
+<div class="eg-box"><div class="eg-tag">加练 1 · 外币专门借款汇兑差额的资本化（金额单位：万元）</div>
+<p>甲公司借入美元专门借款 100 万美元用于建造厂房，借入日即期汇率 7.0，款项已投入工程。资本化期间年末汇率升至 7.15；厂房完工后下一年年末汇率升至 7.25。要求：两个年末汇兑差额的金额与去向。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>资本化期间：</b>汇兑损失＝100×（7.15−7.0）＝15 万元。外币专门借款的汇兑差额在资本化期间计入资产成本。</p>
+<div class="entry"><span class="dr">借</span> 在建工程 15　<span class="cr">贷</span> 长期借款 15</div>
+<p><b>完工后：</b>汇兑损失＝100×（7.25−7.15）＝10 万元，资本化已停止，计入财务费用。</p>
+<div class="entry"><span class="dr">借</span> 财务费用 10　<span class="cr">贷</span> 长期借款 10</div>
+<p>同一笔借款、同样性质的汇兑损失，去向只看时点：资本化期间进资产，暂停与停止后进损益。一般借款的汇兑差额则一律进损益，这是专门借款的特殊待遇。</p>
+</div></details></div>
+<div class="eg-box"><div class="eg-tag">加练 2 · 一般借款加权平均利率与资本化金额（金额单位：万元）</div>
+<p>甲公司为建造办公楼占用一般借款两笔：1,000 万元、年利率 6%；2,000 万元、年利率 7.5%，全年均未偿还。工程支出：1 月 1 日支出 800 万元，7 月 1 日支出 1,200 万元，均占用一般借款。要求：本年资本化与费用化利息。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>资本化率</b>＝（1,000×6%＋2,000×7.5%）÷3,000＝210÷3,000＝7%。</p>
+<p><b>累计资产支出加权平均数</b>＝800×12÷12＋1,200×6÷12＝800＋600＝1,400 万元。</p>
+<p><b>资本化利息</b>＝1,400×7%＝98 万元；实际利息合计 210 万元，费用化＝210−98＝112 万元。</p>
+<div class="entry"><span class="dr">借</span> 在建工程 98　财务费用 112　<span class="cr">贷</span> 应付利息 210</div>
+<p>两个加权不要混：资本化率是借款的加权平均利率，支出加权平均数是按占用时间折算的支出。资本化金额不得超过当期实际发生的利息总额。</p>
+</div></details></div>
+
 <h4 id="d116"><span class="sec">清单</span>易错清单：考前逐条过一遍</h4>
 <div class="kv">
 <div class="kv-row"><div>开始时点</div><div>三条件同时满足才开始，取最晚的那个日期；借款先到、开工在后的，中间利息费用化。</div></div>
@@ -3089,7 +3469,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p><b>读图法：</b>本章配了 3 张图解（概率光谱、确认决策树、最佳估计数三把尺子）。概率光谱是全章的地基——「很可能」三个字出现在哪，门槛就在哪。</p>
 </div>
 <nav class="deep-nav" aria-label="第十二章小节导航">
-<a href="#d120">12.0 概率光谱</a><a href="#d121">12.1 预计负债三条件</a><a href="#d122">12.2 最佳估计数</a><a href="#d123">12.3 预期补偿</a><a href="#d124">12.4 待执行合同与亏损合同</a><a href="#d125">12.5 重组义务</a><a href="#d126">12.6 或有资产与披露</a><a href="#d127">12.7 综合例题</a><a href="#d128">易错清单</a><a href="#d129">本章自测</a>
+<a href="#d120">12.0 概率光谱</a><a href="#d121">12.1 预计负债三条件</a><a href="#d122">12.2 最佳估计数</a><a href="#d123">12.3 预期补偿</a><a href="#d124">12.4 待执行合同与亏损合同</a><a href="#d125">12.5 重组义务</a><a href="#d126">12.6 或有资产与披露</a><a href="#d127">12.7 综合例题</a><a href="#ex12">例题加练</a><a href="#d128">易错清单</a><a href="#d129">本章自测</a>
 </nav>
 
 <h4 id="d120"><span class="sec">12.0</span>全景：先把概率的四个档位刻进脑子</h4>
@@ -3231,6 +3611,28 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p><b>年末预计负债总额</b>＝250＋32＋50＝332 万元；当期损益影响：营业外支出净额＝250－150＋50＝150 万元，销售费用 30 万元。本题的命门是四件事四种处理：确认、补提、孰低、只披露——逐项过三道门，就不会串。</p>
 </div></details></div>
 
+<h4 id="ex12"><span class="sec">加练</span>例题加练：产品质量保证滚动与亏损合同顺序</h4>
+<div class="eg-box"><div class="eg-tag">加练 1 · 产品质量保证预计负债滚动（金额单位：万元）</div>
+<p>甲公司按销售额的 2% 计提产品质量保证预计负债。第 1 年销售额 5,000 万元，实际发生维修支出 70 万元（领用材料 40 万元、人工 30 万元）。第 2 年销售额 6,000 万元，实际发生维修支出 90 万元。要求：两年计提分录与预计负债余额滚动。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>第 1 年：</b>计提 5,000×2%＝100 万元；实际支出冲减预计负债，不再进损益。年末余额＝100−70＝30 万元。</p>
+<div class="entry"><span class="dr">借</span> 销售费用 100　<span class="cr">贷</span> 预计负债 100
+<span class="dr">借</span> 预计负债 70　<span class="cr">贷</span> 原材料 40　应付职工薪酬 30</div>
+<p><b>第 2 年：</b>计提 6,000×2%＝120 万元；实际支出 90 万元。年末余额＝30＋120−90＝60 万元。</p>
+<div class="entry"><span class="dr">借</span> 销售费用 120　<span class="cr">贷</span> 预计负债 120
+<span class="dr">借</span> 预计负债 90　<span class="cr">贷</span> 原材料、应付职工薪酬等 90</div>
+<p>预计负债的滚动表（期初＋计提−实际支出＝期末）是主观题的标准答题格式。实际支出若年年大幅低于计提，说明计提比例估计偏高，应调整估计，而不是把余额一直滚大。</p>
+</div></details></div>
+<div class="eg-box"><div class="eg-tag">加练 2 · 亏损合同：先减值、再确认预计负债（金额单位：万元）</div>
+<p>甲公司签订不可撤销销售合同：售价 500 万元，预计履约成本 580 万元；若违约需支付违约金 100 万元。合同标的存货已生产，成本 520 万元，可变现净值 470 万元。要求：判断是否确认预计负债及金额，写分录。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>先比较净成本：</b>执行合同净亏损＝580−500＝80 万元；不执行违约金 100 万元。执行成本较低，按执行口径确认损失 80 万元。</p>
+<p><b>顺序：先对标的资产减值，再确认预计负债。</b>存货跌价＝520−470＝50 万元，先确认；总亏损 80 万元中已通过跌价确认 50 万元，剩余 30 万元确认预计负债。</p>
+<div class="entry"><span class="dr">借</span> 资产减值损失 50　<span class="cr">贷</span> 存货跌价准备 50
+<span class="dr">借</span> 营业外支出 30　<span class="cr">贷</span> 预计负债 30</div>
+<p>若直接确认预计负债 80 万元，存货仍按 520 万元列示，资产虚高、负债虚高。亏损合同的答题顺序刻死：<b>比较执行与违约→标的资产先减值→差额确认预计负债</b>；无标的资产时才全额确认预计负债。</p>
+</div></details></div>
+
 <h4 id="d128"><span class="sec">清单</span>易错清单：考前逐条过一遍</h4>
 <div class="kv">
 <div class="kv-row"><div>概率门槛</div><div>很可能 &gt;50%、基本确定 &gt;95%、可能 ≤50%、极小可能 ≤5%。负债确认看「很可能」，资产确认看「基本确定」。</div></div>
@@ -3290,7 +3692,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p><b>读图法：</b>本章配了 9 张图解（五步法阶梯、合同变更三路径、时段三条件、可变对价漏斗、分摊比例图、合同成本三分图、退回处理结构、主要责任人/代理人对照、综合题时间轴）。先看图建立结构，再读图下细则，最后做例题。</p>
 </div>
 <nav class="deep-nav" aria-label="第十三章小节导航">
-<a href="#r130">13.0 五步法总览</a><a href="#r131">13.1 识别合同</a><a href="#r132">13.2 单项履约义务</a><a href="#r133">13.3 时段与时点</a><a href="#r134">13.4 交易价格</a><a href="#r135">13.5 分摊</a><a href="#r136">13.6 合同成本</a><a href="#r137">13.7 特定交易</a><a href="#r138">综合例题</a><a href="#r139">易错清单</a><a href="#r1310">本章自测</a>
+<a href="#r130">13.0 五步法总览</a><a href="#r131">13.1 识别合同</a><a href="#r132">13.2 单项履约义务</a><a href="#r133">13.3 时段与时点</a><a href="#r134">13.4 交易价格</a><a href="#r135">13.5 分摊</a><a href="#r136">13.6 合同成本</a><a href="#r137">13.7 特定交易</a><a href="#r138">综合例题</a><a href="#ex13">例题加练</a><a href="#r139">易错清单</a><a href="#r1310">本章自测</a>
 </nav>
 
 <h4 id="r130"><span class="sec">13.0</span>五步法总览：先拆买卖，再谈记账</h4>
@@ -3714,6 +4116,26 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <li><b>最后确认：</b>逐项判断时段/时点及依据，时段的列进度计算，写分录并做勾稽验算（收入合计＝交易价格、挂账科目结清）。</li>
 </ol>
 
+<h4 id="ex13"><span class="sec">加练</span>例题加练：合同变更两条路径与销售退回</h4>
+<div class="eg-box"><div class="eg-tag">加练 1 · 合同变更：单独合同还是终止原合同（金额单位：万元）</div>
+<p>甲公司与客户签订合同销售 100 件商品，单价 10 万元。已交付 60 件并确认收入 600 万元。现合同变更追加 50 件同类商品。情形一：追加单价 10 万元（等于单独售价）；情形二：追加单价 9 万元（低于单独售价）。追加商品与原合同商品可明确区分。要求：两种情形的会计处理。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>情形一（追加价＝单独售价）：</b>变更部分作为单独合同处理。原合同剩余 40 件按 10 万元、追加 50 件按 10 万元分别确认收入，互不影响。</p>
+<p><b>情形二（追加价低于单独售价）：</b>原合同终止、新合同成立。剩余对价＝40×10＋50×9＝850 万元，剩余商品 90 件，平均单价＝850÷90≈9.44 万元，后续交付按 9.44 万元/件确认收入。已确认的 600 万元不调整。</p>
+<p>合同变更三条路径的判断顺序：追加商品可明确区分且定价反映单独售价→单独合同；剩余商品与已转让商品可明确区分→终止原合同订新合同（未来适用）；不可明确区分→作为原合同组成部分，累计调整收入。先问「可否明确区分」，再问「定价是否反映单独售价」。</p>
+</div></details></div>
+<div class="eg-box"><div class="eg-tag">加练 2 · 附销售退回条款的全过程（金额单位：元）</div>
+<p>甲公司销售商品 1,000 件，单价 100 元，单位成本 60 元，款项已收。合同约定 3 个月内可退货，预计退货率 5%。退货期满实际退回 30 件。要求：销售时与退货期满的分录。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>销售时：</b>按预计不退货部分确认收入 95,000 元，预计退货款 5,000 元确认应付退货款；成本按预计不退货部分结转 57,000 元，预计退回商品成本 3,000 元确认应收退货成本。</p>
+<div class="entry"><span class="dr">借</span> 银行存款 100,000　<span class="cr">贷</span> 主营业务收入 95,000　应付退货款 5,000
+<span class="dr">借</span> 主营业务成本 57,000　应收退货成本 3,000　<span class="cr">贷</span> 库存商品 60,000</div>
+<p><b>退货期满实际退回 30 件：</b>退款 3,000 元，退回商品成本 1,800 元入库；预计退货与实际退货的差额（收入 2,000 元、成本 1,200 元）调整当期收入与成本。</p>
+<div class="entry"><span class="dr">借</span> 应付退货款 5,000　<span class="cr">贷</span> 银行存款 3,000　主营业务收入 2,000
+<span class="dr">借</span> 库存商品 1,800　主营业务成本 1,200　<span class="cr">贷</span> 应收退货成本 3,000</div>
+<p>勾稽：最终确认收入＝95,000＋2,000＝97,000 元＝970 件×100 元；最终成本＝57,000＋1,200＝58,200 元＝970×60 元，与实际销售完全一致。退货权本质是可变对价，先估计、后修正。</p>
+</div></details></div>
+
 <h4 id="r139"><span class="sec">清单</span>易错清单：考前逐条过一遍</h4>
 <div class="kv">
 <div class="kv-row"><div>合同不成立还确认收入</div><div>五条件缺一（尤其对价很可能收回），已收款只能记负债，满足特定情形才能转收入。</div></div>
@@ -3790,7 +4212,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p><b>读图法：</b>本章配 4 张图解（四环判断流程、总额法与净额法对照、递延收益余额递减、财政贴息三情形）。先把判断流程刻进脑子，再练分录。</p>
 </div>
 <nav class="deep-nav" aria-label="第十四章小节导航">
-<a href="#g140">14.0 全景与识别</a><a href="#g141">14.1 分类与两种方法</a><a href="#g142">14.2 与资产相关</a><a href="#g143">14.3 与收益相关</a><a href="#g144">14.4 财政贴息与优惠贷款</a><a href="#g145">14.5 退回处理</a><a href="#g146">14.6 综合例题</a><a href="#g147">易错清单</a><a href="#g148">本章自测</a>
+<a href="#g140">14.0 全景与识别</a><a href="#g141">14.1 分类与两种方法</a><a href="#g142">14.2 与资产相关</a><a href="#g143">14.3 与收益相关</a><a href="#g144">14.4 财政贴息与优惠贷款</a><a href="#g145">14.5 退回处理</a><a href="#g146">14.6 综合例题</a><a href="#ex14">例题加练</a><a href="#g147">易错清单</a><a href="#g148">本章自测</a>
 </nav>
 
 <h4 id="g140"><span class="sec">14.0</span>全景：先确认这笔钱是不是政府补助</h4>
@@ -3960,6 +4382,27 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 </div></details></div>
 <p>列报与披露：递延收益在资产负债表中单独列报；其他收益在利润表中单独列示（营业利润之上）；附注披露政府补助的种类、金额和列报项目，计入当期损益的金额，以及退回的金额和原因。</p>
 
+<h4 id="ex14"><span class="sec">加练</span>例题加练：与资产相关补助提前处置与综合性项目分拆</h4>
+<div class="eg-box"><div class="eg-tag">加练 1 · 与资产相关补助：总额法下资产提前出售（金额单位：万元）</div>
+<p>甲公司收到政府补助 300 万元用于购置设备，设备价款 600 万元，预计使用寿命 10 年、净残值零，采用总额法。使用 3 年后以 450 万元出售该设备。要求：收到补助、每年摊销与出售时的处理。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>收到与购置：</b>补助先计入递延收益，设备按 600 万元入账。</p>
+<div class="entry"><span class="dr">借</span> 银行存款 300　<span class="cr">贷</span> 递延收益 300
+<span class="dr">借</span> 固定资产 600　<span class="cr">贷</span> 银行存款 600</div>
+<p><b>每年：</b>折旧 60 万元，递延收益按相同年限摊销 30 万元计入其他收益。3 年后设备账面＝600−180＝420 万元，递延收益余额＝300−90＝210 万元。</p>
+<div class="entry"><span class="dr">借</span> 递延收益 30　<span class="cr">贷</span> 其他收益 30（每年）</div>
+<p><b>出售：</b>资产处置收益＝450−420＝30 万元；尚未摊销的递延收益 210 万元在资产处置时<b>一次转入当期损益</b>（其他收益）。</p>
+<div class="entry"><span class="dr">借</span> 递延收益 210　<span class="cr">贷</span> 其他收益 210</div>
+<p>资产提前报废、出售时递延收益不能继续挂账——补助对应的资产已不存在，剩余补助直接进损益。净额法下则无此问题，因为补助已冲减资产账面。</p>
+</div></details></div>
+<div class="eg-box"><div class="eg-tag">加练 2 · 综合性项目补助的分拆（金额单位：万元）</div>
+<p>甲公司收到政府补助 500 万元，文件载明：200 万元补偿已发生的研发费用，300 万元用于购置研发设备（尚未购置）。要求：收到时的分录，并说明后续处理。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p>综合性项目补助先分拆：与资产相关部分和与收益相关部分分别处理；难以区分的整体作为与收益相关处理。本例可明确区分：</p>
+<div class="entry"><span class="dr">借</span> 银行存款 500　<span class="cr">贷</span> 其他收益 200　递延收益 300</div>
+<p>补偿已发生费用的 200 万元直接进当期损益；用于购置设备的 300 万元先递延，设备购置后在受益期内分期转入其他收益（总额法）或冲减资产账面（净额法）。判断顺序：<b>先分拆、再分类、后选总额法或净额法</b>。</p>
+</div></details></div>
+
 <h4 id="g147"><span class="sec">清单</span>易错清单：考前逐条过一遍</h4>
 <div class="kv">
 <div class="kv-row"><div>不是补助的三笔钱</div><div>政府股东投入、政府购买商品服务、增值税出口退税，都不是政府补助；直接减免税款不确认。</div></div>
@@ -4025,7 +4468,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p><b>读图法：</b>本章配 4 张图解（三环判断流程、换入成本构成、公允与账面两种模式对照、多项资产分摊）。先把判断流程刻进脑子，再练分录。</p>
 </div>
 <nav class="deep-nav" aria-label="第十五章小节导航">
-<a href="#g150">15.0 认定与补价比例</a><a href="#g151">15.1 商业实质</a><a href="#g152">15.2 公允价值计量</a><a href="#g153">15.3 账面价值计量</a><a href="#g154">15.4 多项资产交换</a><a href="#g155">15.5 综合例题</a><a href="#g156">易错清单</a><a href="#g157">本章自测</a>
+<a href="#g150">15.0 认定与补价比例</a><a href="#g151">15.1 商业实质</a><a href="#g152">15.2 公允价值计量</a><a href="#g153">15.3 账面价值计量</a><a href="#g154">15.4 多项资产交换</a><a href="#g155">15.5 综合例题</a><a href="#ex15">例题加练</a><a href="#g156">易错清单</a><a href="#g157">本章自测</a>
 </nav>
 
 <h4 id="g150"><span class="sec">15.0</span>全景与认定：补价比例低于 25%，才算以物易物</h4>
@@ -4222,6 +4665,26 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 </div></details></div>
 <p>列报与披露：附注披露非货币性资产交换的类别、换入与换出资产的类别及金额、换入资产成本的确定方式、换出资产账面价值与公允价值及确认的损益。换入资产后续按其类别的准则计量（折旧、摊销、减值照常）。</p>
 
+<h4 id="ex15"><span class="sec">加练</span>例题加练：换出金融资产与多项资产交换含补价</h4>
+<div class="eg-box"><div class="eg-tag">加练 1 · 以交易性金融资产换入设备（金额单位：万元）</div>
+<p>甲公司以持有的交易性金融资产换入一台设备，该金融资产账面价值 280 万元、公允价值 300 万元，甲公司另支付补价 20 万元和相关税费 5 万元。交换具有商业实质。要求：换入设备成本、损益与分录。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p>公允价值计量：换入成本＝换出资产公允价值 300＋补价 20＋相关税费 5＝325 万元。换出金融资产处置损益＝300−280＝20 万元，计入投资收益。</p>
+<div class="entry"><span class="dr">借</span> 固定资产 325
+<span class="cr">贷</span> 交易性金融资产 280　银行存款 25　投资收益 20</div>
+<p>换出资产不同，差额去向不同：换出存货确认收入结转成本，换出固定资产、无形资产进资产处置损益，换出金融资产、长期股权投资进投资收益。换入成本的公式始终是「换出公允价值±补价＋相关税费」。</p>
+</div></details></div>
+<div class="eg-box"><div class="eg-tag">加练 2 · 多项资产交换含补价（公允价值计量，金额单位：万元，不考虑增值税）</div>
+<p>甲公司以一台设备和一批存货换入乙公司一项专利权和一批原材料，收到补价 50 万元。换出设备账面 400 万元、公允价值 500 万元；换出存货账面 150 万元、公允价值 200 万元。换入专利权公允价值 390 万元、原材料公允价值 260 万元。交换具有商业实质。要求：补价比例、换入资产成本分摊与分录。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>认定：</b>补价比例＝50÷（500＋200）≈7.1%＜25%，属于非货币性资产交换。</p>
+<p><b>换入总成本</b>＝换出公允价值合计 700−收到补价 50＝650 万元。按换入资产公允价值比例分摊：专利权 650×390÷650＝390 万元，原材料 260 万元（本例分摊结果恰与各自公允价值相等）。</p>
+<p><b>损益：</b>设备处置收益 100 万元；存货按销售处理，收入 200 万元、成本 150 万元。</p>
+<div class="entry"><span class="dr">借</span> 无形资产 390　原材料 260　银行存款 50　主营业务成本 150
+<span class="cr">贷</span> 固定资产 400　资产处置损益 100　主营业务收入 200　库存商品 150</div>
+<p>勾稽：借方合计 850＝贷方合计 850。多项交换三步：算补价比例定性→算换入总成本→按公允价值比例分摊。换出存货单独走收入成本，不要把存货差额并进资产处置损益。</p>
+</div></details></div>
+
 <h4 id="g156"><span class="sec">清单</span>易错清单：考前逐条过一遍</h4>
 <div class="kv">
 <div class="kv-row"><div>补价比例两个公式</div><div>收到补价：补价÷换出资产公允价值；支付补价：补价÷（补价＋换出资产公允价值）。分母别记反，25% 本身（等于）就不算非货币性资产交换。</div></div>
@@ -4285,7 +4748,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p><b>读图法：</b>本章配 4 张图解（四种重组方式、资产清偿双边对照、修改条款后账面价值递增、组合方式拆分）。先分清方式，再套双方规则。</p>
 </div>
 <nav class="deep-nav" aria-label="第十六章小节导航">
-<a href="#g160">16.0 定义与方式</a><a href="#g161">16.1 以资产清偿</a><a href="#g162">16.2 以权益工具清偿</a><a href="#g163">16.3 修改其他条款</a><a href="#g164">16.4 组合方式</a><a href="#g165">16.5 综合例题</a><a href="#g166">易错清单</a><a href="#g167">本章自测</a>
+<a href="#g160">16.0 定义与方式</a><a href="#g161">16.1 以资产清偿</a><a href="#g162">16.2 以权益工具清偿</a><a href="#g163">16.3 修改其他条款</a><a href="#g164">16.4 组合方式</a><a href="#g165">16.5 综合例题</a><a href="#ex16">例题加练</a><a href="#g166">易错清单</a><a href="#g167">本章自测</a>
 </nav>
 
 <h4 id="g160"><span class="sec">16.0</span>全景：不改变交易对手方，重新谈清偿条件</h4>
@@ -4450,6 +4913,28 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 </div></details></div>
 <p>列报与披露：附注披露债务重组的方式、确认的损益、债权转为权益工具导致的股本（实收资本）增加额、或有应付金额等。重组后新债务/新债权按金融工具准则后续计量。</p>
 
+<h4 id="ex16"><span class="sec">加练</span>例题加练：多项资产组合清偿与修改条款双边分录</h4>
+<div class="eg-box"><div class="eg-tag">加练 1 · 以多项资产组合清偿债务（金额单位：万元，不考虑增值税）</div>
+<p>甲公司欠乙公司货款账面价值 1,000 万元。债务重组协议约定：甲公司以一台设备（公允价值 600 万元、账面 500 万元）、一批存货（公允价值 200 万元、账面 160 万元）和现金 100 万元清偿全部债务。乙公司该债权账面余额 1,050 万元，已计提坏账准备 50 万元。要求：双方分录。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>债务人甲：</b>清偿对价公允价值合计＝600＋200＋100＝900 万元，债务账面 1,000 万元，差额 100 万元计入投资收益。设备处置收益 100 万元；存货确认收入 200 万元、成本 160 万元。</p>
+<div class="entry"><span class="dr">借</span> 应付账款 1,000　主营业务成本 160
+<span class="cr">贷</span> 固定资产 500　资产处置损益 100　主营业务收入 200　库存商品 160　银行存款 100　投资收益 100</div>
+<p><b>债权人乙：</b>受让资产按公允价值入账，债权账面价值＝1,050−50＝1,000 万元，与受让对价 900 万元的差额 100 万元计入投资损失。</p>
+<div class="entry"><span class="dr">借</span> 固定资产 600　库存商品 200　银行存款 100　坏账准备 50　投资收益 100
+<span class="cr">贷</span> 应收账款 1,050</div>
+<p>勾稽：甲借方 1,160＝贷方 1,160；乙借方 1,050＝贷方 1,050。债务重组差额双方都进「投资收益」科目（债务人是收益、债权人是损失），不再用营业外收支，这是新准则的固定口径。</p>
+</div></details></div>
+<div class="eg-box"><div class="eg-tag">加练 2 · 修改其他条款：新债务与新债权按公允价值计量（金额单位：万元）</div>
+<p>甲公司欠乙公司款项账面价值 800 万元。重组协议修改条款：延期 2 年，甲公司到期偿还本金 700 万元及利息。重组日新债务公允价值 680 万元。乙公司债权账面余额 800 万元，已计提坏账准备 80 万元，新债权公允价值 680 万元。要求：双方重组日分录。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>债务人甲：</b>终止确认原债务 800 万元，按公允价值确认新债务 680 万元，差额 120 万元计入投资收益。</p>
+<div class="entry"><span class="dr">借</span> 应付账款 800　<span class="cr">贷</span> 长期应付款 680　投资收益 120</div>
+<p><b>债权人乙：</b>终止确认原债权（账面价值 800−80＝720 万元），按公允价值确认新债权 680 万元，差额 40 万元计入投资损失，坏账准备一并结转。</p>
+<div class="entry"><span class="dr">借</span> 长期应收款 680　坏账准备 80　投资收益 40　<span class="cr">贷</span> 应收账款 800</div>
+<p>修改条款的本质是「旧债消灭、新债诞生」：双方都按新债权的公允价值重新入账，差额当期进损益；后续新债务、新债权按实际利率法摊销。不要沿用原账面价值只改到期日。</p>
+</div></details></div>
+
 <h4 id="g166"><span class="sec">清单</span>易错清单：考前逐条过一遍</h4>
 <div class="kv">
 <div class="kv-row"><div>不改变交易对手方</div><div>债务转移给第三方、债权人换了债务人，不属于债务重组。定义三要素：不改变对手方、协定或法院裁定、重新达成协议。</div></div>
@@ -4513,7 +4998,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p><b>读图法：</b>本章配 7 张图解（四步法、账面价值与计税基础对照、差异类型四格、递延所得税资产确认上限、对应科目去向、应纳税所得额调整漏斗、跨年综合例题时间轴）。先把四步法刻进脑子，所有例题都是这四步的重复。</p>
 </div>
 <nav class="deep-nav" aria-label="第十七章小节导航">
-<a href="#g170">17.0 全景与四步法</a><a href="#g171">17.1 计税基础</a><a href="#g172">17.2 暂时性差异</a><a href="#g173">17.3 递延资产确认与减记</a><a href="#g174">17.4 递延负债例外</a><a href="#g175">17.5 特殊交易或事项</a><a href="#g176">17.6 当期所得税与所得税费用</a><a href="#g177">17.7 税率变动</a><a href="#g178">17.8 跨年综合例题</a><a href="#g179">易错清单</a><a href="#g17a">本章自测</a>
+<a href="#g170">17.0 全景与四步法</a><a href="#g171">17.1 计税基础</a><a href="#g172">17.2 暂时性差异</a><a href="#g173">17.3 递延资产确认与减记</a><a href="#g174">17.4 递延负债例外</a><a href="#g175">17.5 特殊交易或事项</a><a href="#g176">17.6 当期所得税与所得税费用</a><a href="#g177">17.7 税率变动</a><a href="#g178">17.8 跨年综合例题</a><a href="#ex17">例题加练</a><a href="#g179">易错清单</a><a href="#g17a">本章自测</a>
 </nav>
 
 <h4 id="g170"><span class="sec">17.0</span>全景：会计和税法两本账，只算暂时性差异</h4>
@@ -4815,6 +5300,29 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <figcaption><b>怎么读这张图：</b>跨年题不要逐笔追踪每项差异的转回，而是每年重算期末余额、与上年末相减。余额的增减就是当年的递延所得税发生额，方向由公式决定，不需要单独判断「这笔是确认还是转回」。</figcaption>
 </figure>
 
+<h4 id="ex17"><span class="sec">加练</span>例题加练：内部交易递延所得税与亏损结转加税率变动</h4>
+<div class="eg-box"><div class="eg-tag">加练 1 · 合并报表内部交易未实现利润的所得税（金额单位：万元，税率 25%）</div>
+<p>母公司甲向子公司乙销售存货，成本 80 万元、售价 100 万元，乙公司当年未对外出售。甲、乙均为独立纳税主体。要求：合并报表中未实现利润抵销与递延所得税处理；次年乙公司将该存货全部对外出售时的转回。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p>合并报表抵销未实现利润 20 万元后，存货账面价值＝80 万元；计税基础为乙公司的购入成本 100 万元（税法按独立主体计税）。账面小于计税基础，产生可抵扣暂时性差异 20 万元，确认递延所得税资产 5 万元。</p>
+<div class="entry"><span class="dr">借</span> 营业收入 100　<span class="cr">贷</span> 营业成本 80　存货 20（抵销分录）
+<span class="dr">借</span> 递延所得税资产 5　<span class="cr">贷</span> 所得税费用 5</div>
+<p><b>次年对外出售：</b>未实现利润实现，暂时性差异转回。</p>
+<div class="entry"><span class="dr">借</span> 所得税费用 5　<span class="cr">贷</span> 递延所得税资产 5</div>
+<p>个别报表中甲已就 20 万元利润缴税、乙存货计税基础 100 万元，合并口径利润未实现——递延所得税资产正是把「已缴的税」暂存起来，等利润真正实现时再释放。</p>
+</div></details></div>
+<div class="eg-box"><div class="eg-tag">加练 2 · 可抵扣亏损确认、税率变动重计量与转回（金额单位：万元）</div>
+<p>甲公司本年发生可结转以后年度弥补的亏损 400 万元，预计未来期间能够产生足够应纳税所得额，适用税率 25%。次年税率降为 20%，且当年实现应纳税所得额 150 万元用于弥补亏损。要求：三年（确认、重计量、转回）的递延所得税资产金额与分录。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>确认：</b>递延所得税资产＝400×25%＝100 万元（以预计可弥补金额为限确认）。</p>
+<div class="entry"><span class="dr">借</span> 递延所得税资产 100　<span class="cr">贷</span> 所得税费用 100</div>
+<p><b>税率变动重计量：</b>余额应调整为 400×20%＝80 万元，调减 20 万元计入所得税费用。</p>
+<div class="entry"><span class="dr">借</span> 所得税费用 20　<span class="cr">贷</span> 递延所得税资产 20</div>
+<p><b>弥补亏损转回：</b>当年抵亏 150 万元，转回递延所得税资产＝150×20%＝30 万元；期末余额＝80−30＝50 万元，对应剩余可结转亏损 250 万元×20%。</p>
+<div class="entry"><span class="dr">借</span> 所得税费用 30　<span class="cr">贷</span> 递延所得税资产 30</div>
+<p>递延所得税永远按<b>预期转回期间的税率</b>计量，税率一变、余额重算，差额进当期所得税费用（当初确认进权益的，差额跟随进权益）。</p>
+</div></details></div>
+
 <h4 id="g179"><span class="sec">清单</span>易错清单：考前逐条过一遍</h4>
 <div class="kv">
 <div class="kv-row"><div>永久与暂时先分开</div><div>罚款、国债利息、招待费超标是永久性差异，只调应纳税所得额，不确认递延；减值、预计负债、公允价值变动是暂时性差异，既调当期又确认递延。</div></div>
@@ -4882,7 +5390,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p><b>读图法：</b>本章配 5 张图解（两条线与差额去向、货币性与非货币性对照、期末调整金额、报表折算汇率地图、折算差额倒挤）。先记住一句话：<b>盯着钱的项目跟汇率走，盯着货的项目守住历史汇率；自己业务的差额进损益，整套报表折算的差额进权益</b>。</p>
 </div>
 <nav class="deep-nav" aria-label="第十八章小节导航">
-<a href="#g180">18.0 全景与两条线</a><a href="#g181">18.1 记账本位币</a><a href="#g182">18.2 交易日初始确认</a><a href="#g183">18.3 期末调整与结算</a><a href="#g184">18.4 汇兑差额去向</a><a href="#g185">18.5 境外经营报表折算</a><a href="#g186">18.6 综合例题</a><a href="#g187">易错清单</a><a href="#g18a">本章自测</a>
+<a href="#g180">18.0 全景与两条线</a><a href="#g181">18.1 记账本位币</a><a href="#g182">18.2 交易日初始确认</a><a href="#g183">18.3 期末调整与结算</a><a href="#g184">18.4 汇兑差额去向</a><a href="#g185">18.5 境外经营报表折算</a><a href="#g186">18.6 综合例题</a><a href="#ex18">例题加练</a><a href="#g187">易错清单</a><a href="#g18a">本章自测</a>
 </nav>
 
 <h4 id="g180"><span class="sec">18.0</span>全景：外币交易与报表折算两条线</h4>
@@ -5059,6 +5567,28 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p>勾稽：借方合计 51.6 万元，贷方合计 51.6 万元。对当期利润的影响：财务费用净增加 11.2 万元（损失 6.6＋15－收益 10.4），利润减少 11.2 万元；专门借款汇兑损失 30 万元进了资产成本，将来通过折旧逐年进损益。</p>
 </div></details></div>
 
+<h4 id="ex18"><span class="sec">加练</span>例题加练：外币借款汇兑差额去向与处置境外经营</h4>
+<div class="eg-box"><div class="eg-tag">加练 1 · 外币专门借款汇兑差额：资本化还是费用化（金额单位：万元）</div>
+<p>甲公司借入美元专门借款 200 万美元用于建造厂房，借入日汇率 7.0。资本化期间年末汇率 7.15；厂房完工后下一年年末汇率 7.25。另有美元一般借款 100 万美元，同期汇率由 7.0 升至 7.15。要求：三笔汇兑差额的金额与去向。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<ul>
+<li><b>专门借款资本化期间：</b>汇兑损失＝200×（7.15−7.0）＝30 万元，计入在建工程。</li>
+<li><b>专门借款完工后：</b>汇兑损失＝200×（7.25−7.15）＝20 万元，计入财务费用。</li>
+<li><b>一般借款：</b>汇兑损失＝100×（7.15−7.0）＝15 万元，无论是否用于工程，一律计入财务费用。</li>
+</ul>
+<div class="entry"><span class="dr">借</span> 在建工程 30　财务费用 35　<span class="cr">贷</span> 长期借款 65</div>
+<p>汇兑差额资本化是专门借款的专属待遇，且只在资本化期间有效。判断顺序：先分专门还是一般，再看是否处于资本化期间。</p>
+</div></details></div>
+<div class="eg-box"><div class="eg-tag">加练 2 · 处置境外经营时折算差额的结转（金额单位：万元）</div>
+<p>甲公司境外子公司乙，其他综合收益中外币报表折算差额贷方余额 120 万元。情形一：甲公司出售乙公司 40% 股权并丧失控制；情形二：甲公司出售乙公司 10% 股权，仍保持控制。分别说明折算差额的处理。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>情形一（丧失控制）：</b>按处置比例将折算差额 120×40%＝48 万元转入当期损益（计入处置损益）。</p>
+<div class="entry"><span class="dr">借</span> 其他综合收益 48　<span class="cr">贷</span> 投资收益 48</div>
+<p><b>情形二（不丧失控制）：</b>属于权益性交易，折算差额按比例 120×10%＝12 万元转入少数股东权益，不进损益。</p>
+<div class="entry"><span class="dr">借</span> 其他综合收益 12　<span class="cr">贷</span> 少数股东权益 12</div>
+<p>控制权仍是分水岭：丧失控制时暂存权益按比例释放进损益；不丧失控制时只在权益内部搬家。与处置子公司、其他综合收益结转的逻辑完全一致。</p>
+</div></details></div>
+
 <h4 id="g187"><span class="sec">清单</span>易错清单：考前逐条过一遍</h4>
 <ol>
 <li><b>预收、预付账款是非货币性项目</b>，期末不调汇率；应收、应付账款是货币性项目，期末要调。</li>
@@ -5119,7 +5649,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p><b>读图法：</b>本章配 6 张图解（双模型对照、识别判断树、使用权资产成本构成、租金拆分、售后租回利得拆分、综合例题时间轴）。先记住三句话：<b>承租人租进来就是分期付款买使用权；出租人先分类再记账；售后租回的利得只确认卖出去的那部分</b>。</p>
 </div>
 <nav class="deep-nav" aria-label="第十九章小节导航">
-<a href="#g190">19.0 全景</a><a href="#g191">19.1 租赁识别</a><a href="#g192">19.2 承租人初始计量</a><a href="#g193">19.3 承租人后续计量</a><a href="#g194">19.4 简化处理</a><a href="#g195">19.5 租赁变更</a><a href="#g196">19.6 售后租回</a><a href="#g197">19.7 出租人</a><a href="#g198">19.8 综合例题</a><a href="#g199">易错清单</a><a href="#g19a">本章自测</a>
+<a href="#g190">19.0 全景</a><a href="#g191">19.1 租赁识别</a><a href="#g192">19.2 承租人初始计量</a><a href="#g193">19.3 承租人后续计量</a><a href="#g194">19.4 简化处理</a><a href="#g195">19.5 租赁变更</a><a href="#g196">19.6 售后租回</a><a href="#g197">19.7 出租人</a><a href="#g198">19.8 综合例题</a><a href="#ex19">例题加练</a><a href="#g199">易错清单</a><a href="#g19a">本章自测</a>
 </nav>
 
 <h4 id="g190"><span class="sec">19.0</span>全景：承租人不分家，出租人先分家</h4>
@@ -5411,6 +5941,22 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 </figure>
 <div class="key"><b>主观题答题模板：</b>① 先判合同是否包含租赁、我是承租人还是出租人；② 承租人依次写租赁期、付款额构成、折现率选择、负债与资产初始金额；③ 后续逐年列利息（期初余额×利率）、折旧（折旧期判断）、可变付款去向；④ 有变更、重新计量、售后租回的，先写判断结论再写分录；⑤ 最后做勾稽：利息合计＝未确认融资费用、费用总额＝租金总额＋初始直接费用。判断结论写在分录前面，阅卷按点给分。</div>
 
+<h4 id="ex19"><span class="sec">加练</span>例题加练：承租人重新计量与售后租回不构成销售</h4>
+<div class="eg-box"><div class="eg-tag">加练 1 · 续租选择权评估变化的重新计量（金额单位：万元）</div>
+<p>甲公司租赁办公楼，租赁负债账面价值 800 万元、使用权资产账面价值 750 万元。因经营计划变化，甲公司合理确定将行使续租选择权，重新计量后租赁负债增加 150 万元。要求：重新计量分录，并说明租金指数变动、部分终止租赁的处理差异。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<div class="entry"><span class="dr">借</span> 使用权资产 150　<span class="cr">贷</span> 租赁负债 150</div>
+<p>重新计量的差额原则上调整使用权资产：续租选择权评估变化、购买选择权评估变化、余值担保预计应付金额变化、租金指数或比率变动导致的付款额变化，都是这个套路。</p>
+<p>例外是<b>租赁范围缩小</b>（部分或全部终止）：先按比例调减使用权资产账面价值，与租赁负债调减金额的差额计入当期损益。判断先问一句：是「付款额变了」还是「租的东西少了」——前者调资产，后者差额进损益。</p>
+</div></details></div>
+<div class="eg-box"><div class="eg-tag">加练 2 · 售后租回不构成销售：按融资处理（金额单位：万元）</div>
+<p>甲公司将账面价值 600 万元的设备以 800 万元出售给乙公司，并立即租回，租期覆盖设备主要使用寿命，甲公司保留了回购选择权，乙公司不能主导该设备的使用。要求：判断是否构成销售及甲公司的账务处理。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>判断：</b>乙公司未取得设备控制权（不能主导使用、甲公司保留回购权），资产转让<b>不构成销售</b>。甲公司不终止确认设备、不确认处置损益，收到的 800 万元确认为金融负债，后续按实际利率法摊销。</p>
+<div class="entry"><span class="dr">借</span> 银行存款 800　<span class="cr">贷</span> 长期应付款 800</div>
+<p>设备继续按原账面价值 600 万元计提折旧；每期支付的「租金」拆分为利息费用与本金偿还。对比构成销售的情形：只确认与转让给出租人的权利相关的利得，保留使用权部分不确认利得。售后租回第一步永远先判销售成不成立，再谈数字。</p>
+</div></details></div>
+
 <h4 id="g199"><span class="sec">清单</span>易错清单：考前逐条过一遍</h4>
 <ol>
 <li>承租人<b>不再分</b>经营/融资租赁，全部上表；只有短期租赁、低价值资产租赁可选择豁免。出租人才分类。</li>
@@ -5479,7 +6025,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p><b>读图法：</b>本章配 6 张图解（划分判断树、孰低计量四步、处置组减值分摊、转回上限、列报对照、综合例题时间轴）。先记住三句话：<b>卖得出且卖得成才能划；计量只看卖价减出售费用；减值能转回但有天花板</b>。</p>
 </div>
 <nav class="deep-nav" aria-label="第二十章小节导航">
-<a href="#g200">20.0 全景与三段主线</a><a href="#g201">20.1 划分条件</a><a href="#g202">20.2 划分时计量</a><a href="#g203">20.3 后续计量与转回</a><a href="#g204">20.4 停止划分与出售</a><a href="#g205">20.5 列报与终止经营</a><a href="#g206">20.6 综合例题</a><a href="#g207">易错清单</a><a href="#g20a">本章自测</a>
+<a href="#g200">20.0 全景与三段主线</a><a href="#g201">20.1 划分条件</a><a href="#g202">20.2 划分时计量</a><a href="#g203">20.3 后续计量与转回</a><a href="#g204">20.4 停止划分与出售</a><a href="#g205">20.5 列报与终止经营</a><a href="#g206">20.6 综合例题</a><a href="#ex20">例题加练</a><a href="#g207">易错清单</a><a href="#g20a">本章自测</a>
 </nav>
 
 <h4 id="g200"><span class="sec">20.0</span>全景：从「拿来用」到「拿来卖」，身份变了规矩全变</h4>
@@ -5665,6 +6211,25 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <figcaption><b>怎么读这张图：</b>持有待售期间确认的减值、转回和处置损益加总，必然等于原账面与最终净收款之差——计量只是把损失的确认时点提前，改变不了总金额。</figcaption>
 </figure>
 
+<h4 id="ex20"><span class="sec">加练</span>例题加练：处置组含商誉的减值顺序与终止经营列报</h4>
+<div class="eg-box"><div class="eg-tag">加练 1 · 处置组减值：先冲商誉、存货不分摊（金额单位：万元）</div>
+<p>甲公司处置组账面价值：商誉 200 万元、设备 500 万元、存货 300 万元，合计 1,000 万元（存货可变现净值等于账面价值）。情形一：处置组公允价值减出售费用后的净额为 820 万元；情形二：净额为 740 万元。分别计算减值分摊。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>情形一：</b>减值＝1,000−820＝180 万元，先冲减商誉 180 万元，商誉剩 20 万元，设备、存货不减值。</p>
+<div class="entry"><span class="dr">借</span> 资产减值损失 180　<span class="cr">贷</span> 商誉减值准备 180</div>
+<p><b>情形二：</b>减值＝1,000−740＝260 万元。先冲商誉 200 万元至零；剩余 60 万元在处置组非流动资产之间分摊——存货按存货准则单独计量、不参与分摊，故 60 万元全部分摊给设备。</p>
+<div class="entry"><span class="dr">借</span> 资产减值损失 260
+<span class="cr">贷</span> 商誉减值准备 200　持有待售资产减值准备 60</div>
+<p>顺序与资产组减值一致：先商誉、后其他非流动资产；流动资产（存货、应收款项）先按各自准则计量，不进分摊池。后续价值回升时，商誉减值不得转回，设备减值可在已计提范围内转回。</p>
+</div></details></div>
+<div class="eg-box"><div class="eg-tag">加练 2 · 终止经营损益列报与比较报表重述（金额单位：万元）</div>
+<p>甲公司本年处置子公司乙，构成终止经营。乙公司本年处置前收入 800 万元、费用 950 万元，处置利得 100 万元（均为税后口径简化）。上年乙公司实现净利润 80 万元，原列报在持续经营损益中。要求：本年终止经营净利润与比较期间处理。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>本年终止经营净利润</b>＝800−950＋100＝−50 万元，在利润表中单独一行列示（税后净额），持续经营损益与终止经营损益分开呈现。</p>
+<p><b>比较期间重述：</b>上年乙公司净利润 80 万元从持续经营损益重分类至终止经营损益列报，比较报表持续经营净利润相应调减 80 万元、终止经营净利润调增 80 万元，净利润总额不变。</p>
+<p>终止经营列报的目的是让报表使用者看清「留下来的业务」赚多少。注意资产负债表比较期间<b>不</b>重述（持有待售资产只在当期单独列示），重述只发生在利润表——这是高频判断陷阱。</p>
+</div></details></div>
+
 <h4 id="g207"><span class="sec">清单</span>易错清单：考前逐条过一遍</h4>
 <ol>
 <li>划分两条件缺一不可：<b>当前状况可立即出售＋出售极可能发生</b>；只有意向、没找买家、预计超一年，都不能划分。</li>
@@ -5725,7 +6290,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p><b>读图法：</b>本章配 9 张图解（合并判断树、三种入账尺子、商誉漏斗、或有对价后续判断、反向购买结构、分步实现双报表对照、合并报表编制四步、长投勾稽、综合例题时间轴）。先记住三句话：<b>一家人内部过户按账面、对外收购按公允；商誉只在非同一控制合并的合并报表里出现；合并报表只认对外交易，内部利润一分不算</b>。本章例题有一条主线：甲公司取得乙公司 80% 股权（例题 3），之后例题 6、10、11、12 都承接这组数字，请顺着读。</p>
 </div>
 <nav class="deep-nav" aria-label="第二十一章小节导航">
-<a href="#g210">21.0 全景与判断入口</a><a href="#g211">21.1 同一控制下企业合并</a><a href="#g212">21.2 非同一控制与合并成本</a><a href="#g213">21.3 商誉与负商誉</a><a href="#g214">21.4 或有对价</a><a href="#g215">21.5 反向购买</a><a href="#g216">21.6 购买日后调整（计量期）</a><a href="#g217">21.7 多次交易分步实现</a><a href="#g218">21.8 合并报表范围与程序</a><a href="#g219">21.9 核心抵销分录</a><a href="#g21a">21.10 综合例题</a><a href="#g21b">21.11 处置与增减持</a><a href="#g21c">易错清单</a><a href="#g21d">本章自测</a>
+<a href="#g210">21.0 全景与判断入口</a><a href="#g211">21.1 同一控制下企业合并</a><a href="#g212">21.2 非同一控制与合并成本</a><a href="#g213">21.3 商誉与负商誉</a><a href="#g214">21.4 或有对价</a><a href="#g215">21.5 反向购买</a><a href="#g216">21.6 购买日后调整（计量期）</a><a href="#g217">21.7 多次交易分步实现</a><a href="#g218">21.8 合并报表范围与程序</a><a href="#g219">21.9 核心抵销分录</a><a href="#g21a">21.10 综合例题</a><a href="#g21b">21.11 处置与增减持</a><a href="#ex21">例题加练</a><a href="#g21c">易错清单</a><a href="#g21d">本章自测</a>
 </nav>
 
 <h4 id="g210"><span class="sec">21.0</span>全景：先判断「买的是什么、跟谁买」，再谈怎么记账</h4>
@@ -6047,6 +6612,26 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 </div></details></div>
 <div class="warn"><b>易错：</b>处置子公司时个别报表与合并报表的处置收益<b>金额不同</b>（825 万元 vs 620 万元），题目问哪张报表就答哪张。合并公式里别漏减商誉，也别漏加剩余股权公允价值；不丧失控制时更不要在合并报表确认投资收益。</div>
 
+<h4 id="ex21"><span class="sec">加练</span>例题加练：内部存货抵销连续编制与不丧失控制减持</h4>
+<div class="eg-box"><div class="eg-tag">加练 1 · 内部存货交易抵销：当年与次年连续编制（金额单位：万元，税率 25%）</div>
+<p>母公司甲向子公司乙销售存货，售价 500 万元、成本 400 万元。乙当年对外售出 60%，次年将剩余存货全部对外售出。要求：合并报表两年抵销分录（含所得税影响）。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>当年：</b>未实现利润＝（500−400）×40%＝40 万元，抵销收入 500 万元、成本 460 万元（400＋40）、存货 40 万元；存货账面小于计税基础，确认递延所得税资产 10 万元。</p>
+<div class="entry"><span class="dr">借</span> 营业收入 500　<span class="cr">贷</span> 营业成本 460　存货 40
+<span class="dr">借</span> 递延所得税资产 10　<span class="cr">贷</span> 所得税费用 10</div>
+<p><b>次年：</b>剩余存货对外售出，未实现利润实现。连续编制先承接期初：</p>
+<div class="entry"><span class="dr">借</span> 未分配利润—年初 40　<span class="cr">贷</span> 营业成本 40
+<span class="dr">借</span> 所得税费用 10　<span class="cr">贷</span> 未分配利润—年初 10</div>
+<p>次年分录的本质：上年多抵销的成本 40 万元在本年转回（贷记营业成本），所得税影响同步转回。连续编制的口诀：<b>上年抵销分录中涉及损益的科目，次年一律换成「未分配利润—年初」</b>。</p>
+</div></details></div>
+<div class="eg-box"><div class="eg-tag">加练 2 · 不丧失控制减持：差额进资本公积（金额单位：万元）</div>
+<p>甲公司持有乙公司 80% 股权并控制乙公司，合并报表中乙公司净资产账面价值为 2,000 万元。甲公司出售乙公司 10% 股权取得价款 260 万元，出售后持股 70%，仍保持控制。要求：合并报表处理。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p>不丧失控制的股权处置是权益性交易：处置价款 260 万元与处置股权相对应净资产份额 2,000×10%＝200 万元的差额 60 万元，计入资本公积（资本溢价），<b>不确认投资收益</b>。</p>
+<div class="entry"><span class="dr">借</span> 银行存款 260　<span class="cr">贷</span> 少数股东权益 200　资本公积—资本溢价 60</div>
+<p>增持同理：购买价款与新增份额净资产的差额冲减资本公积，资本公积不足冲减留存收益。控制权不变时，母子公司之间只是「一家人内部股权比例调整」，不能产生损益——与丧失控制时按公允价值重估剩余股权、确认处置损益形成鲜明对比。</p>
+</div></details></div>
+
 <h4 id="g21c"><span class="sec">清单</span>易错清单：考前逐条过一遍</h4>
 <ol>
 <li>判断顺序不能乱：<b>构成业务吗 → 取得控制吗 → 同一控制吗</b>。不构成业务是资产购买，不确认商誉；仅同受国家控制不构成同一控制。</li>
@@ -6115,7 +6700,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p><b>读图法：</b>本章配 9 张图解（四表勾稽地图、流动划分判断树、资产负债表结构、利润表漏斗、现金流量三分类、间接法调整桥、权益变动瀑布、报告分部 10% 测试、稀释顺序阶梯）。先记住三句话：<b>资产负债表是时点照片、利润表和现金流量表是期间录像；利润是权责发生制的「应赚」，现金流量是收付实现制的「实收」，两者差额全在补充资料里交代；每股收益、分部、关联方都是把报表数字「切开看、挑明说」</b>。本章有一条主线例题：甲公司 2×24 年度四张报表数字全部前后衔接（例题 2、3、6、7、8、9、11、13 与综合例题 15 共用一组数），请顺着读，最后用综合例题把勾稽关系一次验完。</p>
 </div>
 <nav class="deep-nav" aria-label="第二十二章小节导航">
-<a href="#h220">22.0 全景与四表勾稽</a><a href="#h221">22.1 列报基本要求</a><a href="#h222">22.2 资产负债表</a><a href="#h223">22.3 利润表</a><a href="#h224">22.4 现金流量分类与直接法</a><a href="#h225">22.5 间接法与补充资料</a><a href="#h226">22.6 所有者权益变动表</a><a href="#h227">22.7 附注</a><a href="#h228">22.8 分部报告</a><a href="#h229">22.9 关联方披露</a><a href="#h22a">22.10 基本每股收益</a><a href="#h22b">22.11 稀释每股收益</a><a href="#h22c">22.12 综合例题</a><a href="#h22d">易错清单</a><a href="#h22e">本章自测</a>
+<a href="#h220">22.0 全景与四表勾稽</a><a href="#h221">22.1 列报基本要求</a><a href="#h222">22.2 资产负债表</a><a href="#h223">22.3 利润表</a><a href="#h224">22.4 现金流量分类与直接法</a><a href="#h225">22.5 间接法与补充资料</a><a href="#h226">22.6 所有者权益变动表</a><a href="#h227">22.7 附注</a><a href="#h228">22.8 分部报告</a><a href="#h229">22.9 关联方披露</a><a href="#h22a">22.10 基本每股收益</a><a href="#h22b">22.11 稀释每股收益</a><a href="#h22c">22.12 综合例题</a><a href="#ex22">例题加练</a><a href="#h22d">易错清单</a><a href="#h22e">本章自测</a>
 </nav>
 
 <h4 id="h220"><span class="sec">22.0</span>全景：四表一注，各答一个问题，数字互相咬合</h4>
@@ -6523,6 +7108,27 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p>做综合题的收尾动作：写完分录后，沿五条勾稽线各验一遍——净利润进未分配利润、综合收益进权益、现金进货币资金、权益两表相等、附注明细合计数对报表。五条全通，报表列报部分基本满分。</p>
 </div></details></div>
 
+<h4 id="ex22"><span class="sec">加练</span>例题加练：间接法调节与稀释每股收益反稀释判断</h4>
+<div class="eg-box"><div class="eg-tag">加练 1 · 间接法：从净利润调节到经营现金流（金额单位：万元）</div>
+<p>甲公司本年净利润 500 万元。补充资料：固定资产折旧 80 万元，资产减值损失 30 万元，投资收益 60 万元（已收现，计入投资活动），财务费用中利息支出 20 万元（计入筹资活动），存货增加 40 万元，应收账款减少 25 万元，应付账款增加 15 万元。要求：计算经营活动现金流量净额并逐项说明方向。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p>经营活动现金流量净额＝500＋80＋30−60＋20−40＋25＋15＝<b>570 万元</b>。</p>
+<ul>
+<li><b>加回非现金费用：</b>折旧 80、减值 30 扣了利润但没付现金，加回。</li>
+<li><b>剔除非经营损益：</b>投资收益 60 是投资活动现金流，从经营口径中减去；利息支出 20 已计入筹资活动，加回经营口径。</li>
+<li><b>营运资金变动：</b>存货增加占用现金 40，减去；应收账款减少收回现金 25，加上；应付账款增加少付现金 15，加上。</li>
+</ul>
+<p>方向口诀：<b>资产增加减、资产减少加；负债增加加、负债减少减</b>（经营性项目）。间接法与直接法算出的经营现金流净额必须相等，考试中可用一种方法验算另一种。</p>
+</div></details></div>
+<div class="eg-box"><div class="eg-tag">加练 2 · 稀释每股收益：逐项判断反稀释（金额单位：万元，股数单位：万股）</div>
+<p>甲公司本年净利润 1,000 万元，发行在外普通股加权平均数 500 万股。潜在普通股：可转换债券 A，税后利息 60 万元、可转股 100 万股；认股权证行权价格 12 元，当期普通股平均市价 10 元；可转换债券 B，税后利息 90 万元、可转股 30 万股。要求：基本与稀释每股收益。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>基本每股收益</b>＝1,000÷500＝2 元/股。</p>
+<p><b>逐项测试增量每股收益：</b>可转债 A：60÷100＝0.6 元＜2 元，具有稀释性，计入。可转债 B：90÷30＝3 元＞2 元，反稀释，剔除。认股权证行权价 12 元高于市价 10 元，价外期权不产生稀释，剔除。</p>
+<p><b>稀释每股收益</b>＝（1,000＋60）÷（500＋100）＝1,060÷600≈1.77 元/股。</p>
+<p>潜在普通股要逐项按增量每股收益从小到大排序依次计入，每计入一项后重新比较——顺序错了，反稀释判断就会错。稀释每股收益永远不高于基本每股收益。</p>
+</div></details></div>
+
 <h4 id="h22d"><span class="sec">清单</span>易错清单：考前逐条过一遍</h4>
 <ol>
 <li>四表一注分工：资产负债表是<b>时点</b>数，利润表、现金流量表、权益变动表是<b>期间</b>数；除现金流量表外都用权责发生制。</li>
@@ -6595,7 +7201,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p><b>读图法：</b>本章配 5 张图解（三类变更判断树、追溯调整时间轴、未来适用法示意、差错更正阶梯、三法对比）。先记住三句话：<b>换方法（政策）要回头重算，改猜测（估计）只往前走，算错账（差错）视同从未发生</b>。例题数字前后衔接：例题 2 的存货政策变更、例题 5 的差错更正在综合例题 7 中与投资性房地产政策变更、折旧估计变更汇总，请顺着读。</p>
 </div>
 <nav class="deep-nav" aria-label="第二十三章小节导航">
-<a href="#i230">23.0 全景与定性</a><a href="#i231">23.1 会计政策与变更条件</a><a href="#i232">23.2 追溯调整法</a><a href="#i233">23.3 估计变更与未来适用法</a><a href="#i234">23.4 前期差错更正</a><a href="#i235">23.5 所得税、报表与披露</a><a href="#i236">23.6 综合例题</a><a href="#i237">易错清单</a><a href="#i238">本章自测</a>
+<a href="#i230">23.0 全景与定性</a><a href="#i231">23.1 会计政策与变更条件</a><a href="#i232">23.2 追溯调整法</a><a href="#i233">23.3 估计变更与未来适用法</a><a href="#i234">23.4 前期差错更正</a><a href="#i235">23.5 所得税、报表与披露</a><a href="#i236">23.6 综合例题</a><a href="#ex23">例题加练</a><a href="#i237">易错清单</a><a href="#i238">本章自测</a>
 </nav>
 
 <h4 id="i230"><span class="sec">23.0</span>全景：先定性，再动手——三类「改账」三种命运</h4>
@@ -6819,6 +7425,24 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p><b>验算：</b>期初资产调增 300 万元（投资性房地产），负债调增 75＋200－50＝225 万元，留存收益调增 75 万元，225＋75＝300 ✓。答题模板记住顺序：<b>定性 → 方法 → 累积影响（税后）→ 盈余公积 10% → 分录 → 报表与披露</b>。</p>
 </div></details></div>
 
+<h4 id="ex23"><span class="sec">加练</span>例题加练：投房模式变更追溯调整与差错更正涉税</h4>
+<div class="eg-box"><div class="eg-tag">加练 1 · 投资性房地产成本模式转公允价值模式（金额单位：万元，税率 25%）</div>
+<p>甲公司投资性房地产原采用成本模式，原值 1,000 万元、累计折旧 200 万元。现满足条件变更为公允价值模式，变更日公允价值 1,100 万元。要求：追溯调整分录（盈余公积按 10% 计提）。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p>计量模式变更属于会计政策变更，追溯调整：账面价值 800 万元调至公允价值 1,100 万元，差额 300 万元调整期初留存收益；确认递延所得税负债 300×25%＝75 万元；留存收益净增加 225 万元，其中盈余公积 22.5 万元、未分配利润 202.5 万元。</p>
+<div class="entry"><span class="dr">借</span> 投资性房地产—成本 1,100　投资性房地产累计折旧 200
+<span class="cr">贷</span> 投资性房地产 1,000　递延所得税负债 75　盈余公积 22.5　未分配利润—年初 202.5</div>
+<p>勾稽：借方 1,300＝贷方 1,300。追溯调整三件套：调资产账面、调所得税、调期初留存收益（先盈余公积后未分配利润），比较报表同步重述。公允价值模式转回成本模式则不允许。</p>
+</div></details></div>
+<div class="eg-box"><div class="eg-tag">加练 2 · 重要前期差错更正含所得税（金额单位：万元，税率 25%）</div>
+<p>甲公司本年发现上年漏记管理费用 200 万元，款项尚未支付；该费用税前可扣除，所得税汇算清缴可更正申报。盈余公积按 10% 计提。要求：追溯重述分录。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<div class="entry"><span class="dr">借</span> 以前年度损益调整 200　<span class="cr">贷</span> 其他应付款 200
+<span class="dr">借</span> 应交税费—应交所得税 50　<span class="cr">贷</span> 以前年度损益调整 50
+<span class="dr">借</span> 未分配利润—年初 135　盈余公积 15　<span class="cr">贷</span> 以前年度损益调整 150</div>
+<p>「以前年度损益调整」先归集差错对上年利润的影响（200−50＝150 万元），再结转期初留存收益：盈余公积冲回 15 万元、未分配利润冲回 135 万元。比较报表上年管理费用、所得税费用、净利润同步重述。若差错不重要，则直接调整本年损益，不追溯。</p>
+</div></details></div>
+
 <h4 id="i237"><span class="sec">清单</span>易错清单：考前逐条过一遍</h4>
 <ol>
 <li>折旧方法、摊销方法、使用寿命、预计净残值变更都是<b>估计变更</b>，不是政策变更；存货计价方法、投房计量模式变更才是政策变更。</li>
@@ -6882,7 +7506,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p><b>读图法：</b>本章配 5 张图解（日后期间时间轴、调整判断树、调整分录漏斗、现金流量表落点、股利与每股收益判断）。先记住一句话：<b>证明报表日状况的，改报表；报表日后新发生的，只披露</b>。例题数字前后衔接：例题 3 诉讼、例题 4 应收账款、例题 5 销售退回在综合例题 7 中汇总，请顺着读。</p>
 </div>
 <nav class="deep-nav" aria-label="第二十四章小节导航">
-<a href="#j240">24.0 期间与全景</a><a href="#j241">24.1 调整与非调整判断</a><a href="#j242">24.2 调整事项账务处理</a><a href="#j243">24.3 诉讼与资产减值</a><a href="#j244">24.4 销售退回与差错舞弊</a><a href="#j245">24.5 非调整事项与股利</a><a href="#j246">24.6 综合例题</a><a href="#j247">易错清单</a><a href="#j248">本章自测</a>
+<a href="#j240">24.0 期间与全景</a><a href="#j241">24.1 调整与非调整判断</a><a href="#j242">24.2 调整事项账务处理</a><a href="#j243">24.3 诉讼与资产减值</a><a href="#j244">24.4 销售退回与差错舞弊</a><a href="#j245">24.5 非调整事项与股利</a><a href="#j246">24.6 综合例题</a><a href="#ex24">例题加练</a><a href="#j247">易错清单</a><a href="#j248">本章自测</a>
 </nav>
 
 <h4 id="j240"><span class="sec">24.0</span>全景：报表日到批准报出日之间，照片冲洗期发现了什么</h4>
@@ -7082,6 +7706,28 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p><b>答题模板：</b>逐项「定性（理由）→ 分录（损益、所得税、结转、盈余公积）→ 报表影响」；最后汇总净利润影响，并单独交代非调整事项的披露。定性理由必须写「报表日已存在/日后新发生」，只写结论不给理由会丢判断分。</p>
 </div></details></div>
 
+<h4 id="ex24"><span class="sec">加练</span>例题加练：日后事项组合调整总额与判断组</h4>
+<div class="eg-box"><div class="eg-tag">加练 1 · 调整事项组合：利润影响一次算清（金额单位：万元，税率 25%）</div>
+<p>甲公司资产负债表日后至批准报出前发生：①未决诉讼判决赔偿 300 万元，报表日已确认预计负债 200 万元；②客户破产，应收账款 500 万元无法收回，报表日已计提坏账准备 100 万元（该客户报表日已陷入财务困难）；③宣告分派现金股利 200 万元。要求：逐项定性并计算对报表年度净利润与盈余公积的影响。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p>①②均为调整事项（报表日已存在状况的新证据）；③为非调整事项，只披露、不确认负债。</p>
+<p><b>补提金额：</b>诉讼补提 100 万元，坏账补提 400 万元，利润总额减少 500 万元。所得税影响＝500×25%＝125 万元（设可抵扣），净利润减少 375 万元，盈余公积减少 37.5 万元。</p>
+<div class="entry"><span class="dr">借</span> 以前年度损益调整 500　预计负债 200　坏账准备 100
+<span class="cr">贷</span> 其他应付款 300　应收账款 500
+<span class="dr">借</span> 应交税费—应交所得税（或递延所得税资产）125　<span class="cr">贷</span> 以前年度损益调整 125
+<span class="dr">借</span> 未分配利润 337.5　盈余公积 37.5　<span class="cr">贷</span> 以前年度损益调整 375</div>
+<p>调整事项涉损益一律走「以前年度损益调整」，涉及货币资金收付的现金流量表正表不调整、只调补充资料。股利 200 万元在批准报出后宣告时才确认应付股利。</p>
+</div></details></div>
+<div class="eg-box"><div class="eg-tag">加练 2 · 调整还是非调整：判断组</div>
+<p>逐项判断下列资产负债表日后事项的性质：（1）日后火灾烧毁仓库；（2）日后发现报表日存货已毁损的证据；（3）日后汇率大幅变动；（4）日后子公司破产清算，报表日该子公司已资不抵债；（5）日后发行公司债券；（6）日后退回上年销售商品，质量问题在报表日已存在。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<ul>
+<li><b>调整事项：（2）（4）（6）。</b>共同点是报表日状况已存在（存货已毁损、子公司已资不抵债、质量问题已存在），日后只是取得新证据，要调整报表数字。</li>
+<li><b>非调整事项：（1）（3）（5）。</b>火灾、汇率变动、发行债券都是报表日后新发生的事项，不调整数字，重要的在附注披露性质与财务影响。</li>
+</ul>
+<p>只问一句：<b>报表日那天，这个状况存在了吗？</b>存在→调整；不存在→非调整。事项发生在日后不等于非调整，关键看状况的「出生日期」。</p>
+</div></details></div>
+
 <h4 id="j247"><span class="sec">清单</span>易错清单：考前逐条过一遍</h4>
 <ol>
 <li>日后期间＝报表日至<b>批准报出日</b>；批准报出日之后的事不属于本章，按下期事项或前期差错处理。</li>
@@ -7145,7 +7791,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p><b>读图法：</b>本章配 5 张图解（双账结构、平行记账判断树、财政拨款支付通道、净资产构成、差异调节漏斗）。例题数字前后衔接：例题 2 财政拨款、例题 3 事业收入在例题 6 年末结转与例题 7 综合调节中汇总，请顺着读。金额单位除注明外均为万元。</p>
 </div>
 <nav class="deep-nav" aria-label="第二十五章小节导航">
-<a href="#j250">25.0 双基础双报告</a><a href="#j251">25.1 平行记账</a><a href="#j252">25.2 财政拨款</a><a href="#j253">25.3 典型业务双分录</a><a href="#j254">25.4 净资产与年末结转</a><a href="#j255">25.5 衔接与报表</a><a href="#j256">25.6 综合例题</a><a href="#j257">易错清单</a><a href="#j258">本章自测</a>
+<a href="#j250">25.0 双基础双报告</a><a href="#j251">25.1 平行记账</a><a href="#j252">25.2 财政拨款</a><a href="#j253">25.3 典型业务双分录</a><a href="#j254">25.4 净资产与年末结转</a><a href="#j255">25.5 衔接与报表</a><a href="#j256">25.6 综合例题</a><a href="#ex25">例题加练</a><a href="#j257">易错清单</a><a href="#j258">本章自测</a>
 </nav>
 
 <h4 id="j250"><span class="sec">25.0</span>全景：一套制度、两套账、回答两个问题</h4>
@@ -7400,6 +8046,24 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p><b>答题模板：</b>先分两套账各算各的（预算结余看收付、盈余看权责），再用调节表把两者对上，最后落到净资产。分录题逐笔标注「财务／预算」，只写一套账最多得一半分。</p>
 </div></details></div>
 
+<h4 id="ex25"><span class="sec">加练</span>例题加练：财政直接支付双账与年末差异调节</h4>
+<div class="eg-box"><div class="eg-tag">加练 1 · 财政直接支付购置设备（金额单位：万元）</div>
+<p>某事业单位通过财政直接支付方式购置设备一台，价款 500 万元，财政部门已将款项直接支付给供应商。要求：财务会计与预算会计分录，并说明与授权支付的区别。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p>纳入预算管理的现金收支业务平行记账：</p>
+<div class="entry">财务账：<span class="dr">借</span> 固定资产 500　<span class="cr">贷</span> 财政拨款收入 500
+预算账：<span class="dr">借</span> 事业支出 500　<span class="cr">贷</span> 财政拨款预算收入 500</div>
+<p>直接支付下单位不见现金，收入与支出同时确认。授权支付则先收到用款额度：财务账借记「零余额账户用款额度」、贷记财政拨款收入，预算账借记资金结存、贷记财政拨款预算收入，实际支出时再冲减额度。后续计提折旧只记财务账，不涉及预算会计。</p>
+</div></details></div>
+<div class="eg-box"><div class="eg-tag">加练 2 · 本期盈余与预算结余的差异调节（金额单位：万元）</div>
+<p>某事业单位本年：财政拨款收入 1,000 万元，事业收入 600 万元（其中 20 万元年末未收现），其他收入 50 万元；业务活动费用 900 万元（含折旧 60 万元），管理费用 200 万元，其他费用 30 万元，费用中年末应付未付 50 万元。预算口径：财政拨款预算收入 1,000 万元，事业预算收入 580 万元，其他预算收入 50 万元；事业支出 1,050 万元（含购置设备支出 40 万元、预付下年租金 20 万元），其他支出 30 万元。要求：计算本期盈余、预算结余并编制差异调节。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<p><b>本期盈余</b>＝（1,000＋600＋50）−（900＋200＋30）＝1,650−1,130＝520 万元。</p>
+<p><b>预算结余</b>＝（1,000＋580＋50）−（1,050＋30）＝1,630−1,080＝550 万元。</p>
+<p><b>差异调节（本期盈余→预算结余）：</b>520−20（事业收入确认未收现）＋60（折旧是非现金费用）＋50（费用已确认未付现）−40（购置设备是预算支出、不是费用）−20（预付下年租金已支出、未计费用）＝550 万元，与预算结余一致。</p>
+<p>验算现金口径：费用合计 1,130 万元中，折旧 60 万元、应付未付 50 万元不涉及现金，付现费用＝1,020 万元；预算支出 1,080 万元＝付现费用 1,020＋设备 40＋预付租金 20，两边咬合。差异调节的常见项目就四类：<b>收入确认未收现、费用确认未付现、非现金费用（折旧摊销）、资本性支出与预付款项</b>，逐项排查、不要硬凑。</p>
+</div></details></div>
+
 <h4 id="j257"><span class="sec">清单</span>易错清单：考前逐条过一遍</h4>
 <ol>
 <li>双基础不能记反：财务会计<b>权责发生制</b>、预算会计<b>收付实现制</b>；财务五要素无利润，预算三要素无净资产。</li>
@@ -7463,7 +8127,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <p><b>读图法：</b>本章配 5 张图解（与企业会计对比、限定判断树、捐赠计量阶梯、净资产变动、业务活动表结构）。例题数字前后衔接：例题 2 捐赠、例题 3 限定使用、例题 4 其他收支在例题 7 综合业务活动表中汇总，请顺着读。金额单位除注明外均为万元。</p>
 </div>
 <nav class="deep-nav" aria-label="第二十六章小节导航">
-<a href="#j260">26.0 特征与要素</a><a href="#j261">26.1 限定与非限定</a><a href="#j262">26.2 捐赠收入</a><a href="#j263">26.3 收入与费用</a><a href="#j264">26.4 受托代理与特殊业务</a><a href="#j265">26.5 业务活动表与三表</a><a href="#j266">26.6 综合例题</a><a href="#j267">易错清单</a><a href="#j268">本章自测</a>
+<a href="#j260">26.0 特征与要素</a><a href="#j261">26.1 限定与非限定</a><a href="#j262">26.2 捐赠收入</a><a href="#j263">26.3 收入与费用</a><a href="#j264">26.4 受托代理与特殊业务</a><a href="#j265">26.5 业务活动表与三表</a><a href="#j266">26.6 综合例题</a><a href="#ex26">例题加练</a><a href="#j267">易错清单</a><a href="#j268">本章自测</a>
 </nav>
 
 <h4 id="j260"><span class="sec">26.0</span>全景：不以赚钱为目的，账就不能按赚钱的逻辑记</h4>
@@ -7669,6 +8333,28 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 　<span class="cr">贷</span> 非限定性净资产 20</div>
 <p><b>③ 业务活动表：</b>收入合计非限定 210、限定 280、合计 490；费用合计非限定 123、限定 215、合计 338；限定性净资产转为非限定性净资产非限定栏 ＋20、限定栏 －20、合计 0；净资产变动额非限定 107、限定 45、合计 <b>152 万元</b>。验算：490－338＝152 ✓；期末限定 145＝期初 100＋助学剩余 30＋养老剩余 15 ✓。</p>
 <p><b>答题模板：</b>先按限定性拆收入费用，再处理重分类，最后三栏验算。把限定性费用误记为非限定性费用、把重分类当收入，是本章主观题两大丢分点。</p>
+</div></details></div>
+
+<h4 id="ex26"><span class="sec">加练</span>例题加练：限定捐赠全程与受托代理判断</h4>
+<div class="eg-box"><div class="eg-tag">加练 1 · 限定性捐赠的确认、使用、撤销与结转（金额单位：万元）</div>
+<p>某基金会收到捐赠人指定用于助学的捐款 200 万元。本年实际助学支出 150 万元，捐赠人同意撤销其中 20 万元的限制。要求：确认、支出、限制解除与年末限定性净资产变动。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<div class="entry"><span class="dr">借</span> 银行存款 200　<span class="cr">贷</span> 捐赠收入—限定性收入 200
+<span class="dr">借</span> 业务活动成本—限定性费用 150　<span class="cr">贷</span> 银行存款 150</div>
+<p><b>限制解除：</b>已支出部分 150 万元与撤销限制部分 20 万元，合计 170 万元由限定性净资产重分类转入非限定性净资产（通过结转时限定性收入、费用与重分类实现）。</p>
+<p><b>年末限定性净资产净增</b>＝200−150−20＝30 万元。注意两种减少的区别：支出 150 万元使净资产总额减少；撤销限制 20 万元只是重分类，净资产总额不变。业务活动表中重分类单独一栏列示。</p>
+</div></details></div>
+<div class="eg-box"><div class="eg-tag">加练 2 · 受托代理、服务捐赠与名义金额判断（金额单位：万元）</div>
+<p>某慈善组织发生：①受托代管救灾物资 300 万元，委托人指定具体受益地区，组织无权改变用途；②志愿者提供服务估值 50 万元，无相关凭据；③接受捐赠旧设备一台，无凭据且公允价值无法可靠计量。逐项说明会计处理。</p>
+<details class="ans"><summary>展开解答</summary><div class="ans-body">
+<ul>
+<li><b>①受托代理：</b>确认受托代理资产与受托代理负债各 300 万元，发放时同减，<b>不确认收入费用</b>。组织只是中介，过手的钱不是自己的钱。</li>
+<li><b>②服务捐赠：</b>无凭据，不确认捐赠收入，在附注中披露接受服务捐赠情况。</li>
+<li><b>③旧设备：</b>按名义金额 1 元入账并在附注披露，不计提折旧。</li>
+</ul>
+<div class="entry"><span class="dr">借</span> 受托代理资产 300　<span class="cr">贷</span> 受托代理负债 300
+<span class="dr">借</span> 固定资产 0.0001　<span class="cr">贷</span> 捐赠收入 0.0001（名义金额 1 元）</div>
+<p>判断分野：委托人指定受益人、组织无权改变用途的是受托代理；组织能自主决定用途的才是捐赠。捐赠计量阶梯：现金按金额、票据股权按面值或公允价值、有凭据按凭据、无凭据按公允价值、都无法确定按名义金额 1 元。</p>
 </div></details></div>
 
 <h4 id="j267"><span class="sec">清单</span>易错清单：考前逐条过一遍</h4>
@@ -7938,7 +8624,7 @@ eg:"例子：基金会收到无指定用途的捐款直接记非限定性捐赠�
 ];
 
 var FILTERS=["全部","必考重难点","资产","负债与权益","收入与费用","特殊业务","报表与调整","政府与非营利","基础"];
-var activeFilter="全部", query="", mastered={}; try{mastered=JSON.parse(localStorage.getItem("acct-mastered")||"{}");}catch(e){mastered={};}
+var activeFilter="全部", query="", mastered={}; try{mastered=JSON.parse(localStorage.getItem("acct-mastered")||"{}");}catch(e){mastered={};};
 
 function stars(l){return l===3?"★★★":(l===2?"★★☆":"★☆☆");}
 function levelBadge(l){
@@ -7993,22 +8679,119 @@ var DEEP_KEYWORDS={
 25:"政府会计双功能双基础双报告双要素财务会计权责发生制预算会计收付实现制平行记账纳入预算管理现金收支资金结存财政拨款收入财政拨款预算收入直接支付授权支付零余额账户用款额度财政应返还额度事业收入事业预算收入经营结余债务预算收入债务还本支出行政支出事业支出净资产累计盈余专用基金专用结余本期盈余本年盈余分配无偿调拨净资产以前年度盈余调整财政拨款结转财政拨款结余非财政拨款结转非财政拨款结余其他结余结转资金结余资金差异调节预算结余收入费用表净资产变动表决算报告预算收入支出表公共基础设施政府储备物资受托代理应缴财政款资产处置费用",
 26:"民间非营利组织基金会社会团体社会服务机构宗教活动场所非营利目的净资产限定性净资产非限定性净资产时间限制用途限制永久限制理事会限定捐赠收入会费收入提供服务收入政府补助收入商品销售收入投资收益总部拨款收入其他收入业务活动成本税金及附加管理费用筹资费用资产减值损失所得税费用限定性收入非限定性收入限定性费用非限定性费用限制解除重分类注册资金受托代理资产受托代理负债服务捐赠名义金额公允价值捐赠票据附条件捐赠业务活动表现金流量表业务活动文物资源慈善信托"
 };
-function renderChapters(){
- var list=CHAPTERS.filter(function(c){
+function matchedChapters(){
+ return CHAPTERS.filter(function(c){
    var okF = activeFilter==="全部" || (activeFilter==="必考重难点" ? c.level===3 : c.group===activeFilter);
-   var text=(c.title+c.one+c.points.join("")+c.plainTitle+c.plain.join("")+(DEEP_KEYWORDS[c.id]||"")).replace(/<[^>]+>/g,"");
+   var text=(c.title+c.one+c.points.join("")+c.plainTitle+c.plain.join("")+(DEEP_KEYWORDS[c.id]||"")
+     +"第"+c.id+"章例题加练").replace(/<[^>]+>/g,"");
    var okQ = !query || text.indexOf(query)>-1;
    return okF&&okQ;
  });
- document.getElementById("chapterList").innerHTML=list.map(chapterHTML).join("");
+}
+function dirCardHTML(c){
+ var done=!!mastered[c.id];
+ return '<a class="dir-card" href="#/ch/'+c.id+'" data-dir="'+c.id+'">'
+  +'<div class="dir-top"><span class="dir-no">'+c.id+'</span>'
+  +'<span class="dir-title">'+c.title+'</span>'
+  +'<span class="dir-status'+(done?" done":"")+'" data-dir-status="'+c.id+'">'+(done?"✓ 已掌握":"未标记")+'</span></div>'
+  +'<div class="badges">'+levelBadge(c.level)
+  +'<span class="badge deep-badge">详细版</span>'
+  +(c.id===6?'<span class="badge train-badge">含做题训练 8 题</span>':"")
+  +'<span class="badge">'+c.group+'</span>'
+  +'<span class="stars" aria-label="重要程度'+c.level+'星">'+stars(c.level)+'</span></div>'
+  +'<p class="dir-one">'+c.one+'</p></a>';
+}
+function renderDirectory(){
+ var list=matchedChapters();
+ document.getElementById("dirList").innerHTML=list.map(dirCardHTML).join("");
  document.getElementById("emptyState").style.display=list.length?"none":"block";
- list.forEach(function(c){
-   if(mastered[c.id]){
-     var b=document.querySelector('[data-master="'+c.id+'"]');
-     if(b){b.setAttribute("aria-pressed","true");b.textContent="✓ 已掌握";}
-   }
- });
+ document.getElementById("dirCount").textContent=
+   (activeFilter==="全部"&&!query)?"共 26 章 · 点任意一章进入单独页面":"匹配 "+list.length+" 章";
+}
+/* ---------- hash 路由：#/ 目录，#/ch/N 章节页，#/ch/N/锚点 章内定位 ---------- */
+var curView="home", curChapterId=0, scrollMemory={}, lastHash=null;
+var HOME_TITLE="中级会计实务学习手册";
+function scrollInstant(y){
+ var de=document.documentElement, old=de.style.scrollBehavior;
+ de.style.scrollBehavior="auto";
+ try{window.scrollTo({top:y,left:0,behavior:"instant"});}
+ catch(e){window.scrollTo(0,y);}
+ requestAnimationFrame(function(){de.style.scrollBehavior=old;});
+}
+function rememberScroll(){
+ scrollMemory[curView==="ch"?("ch"+curChapterId):"home"]=window.scrollY||0;
+}
+function scrollToAnchor(id){
+ var el=id&&document.getElementById(id);
+ if(el){
+   var y=el.getBoundingClientRect().top+(window.scrollY||0)-70;
+   scrollInstant(Math.max(0,y));
+   return true;
+ }
+ return false;
+}
+function showHome(anchorId){
+ rememberScroll();
+ curView="home"; curChapterId=0;
+ document.getElementById("viewChapter").hidden=true;
+ document.getElementById("chapterMount").innerHTML="";
+ document.getElementById("viewHome").hidden=false;
+ renderDirectory(); updateProgress();
+ document.title=HOME_TITLE;
+ if(anchorId&&scrollToAnchor(anchorId))return;
+ scrollInstant(scrollMemory.home||0);
+}
+function pagerHTML(c){
+ var prev=CHAPTERS[c.id-2], next=CHAPTERS[c.id];
+ var h="";
+ if(prev)h+='<a class="prev" href="#/ch/'+prev.id+'"><span class="pg-dir">← 上一章 · 第 '+prev.id+' 章</span>'
+   +'<span class="pg-title">'+prev.title+'</span></a>';
+ else h+='<a class="prev" href="#/"><span class="pg-dir">← 返回</span><span class="pg-title">章节目录</span></a>';
+ if(next)h+='<a class="next" href="#/ch/'+next.id+'"><span class="pg-dir">下一章 · 第 '+next.id+' 章 →</span>'
+   +'<span class="pg-title">'+next.title+'</span></a>';
+ else h+='<a class="next" href="#/"><span class="pg-dir">全册学完 →</span><span class="pg-title">返回章节目录</span></a>';
+ return h;
+}
+function showChapter(id,anchorId){
+ var c=CHAPTERS[id-1];
+ if(!c){showHome();return;}
+ rememberScroll();
+ curView="ch"; curChapterId=id;
+ document.getElementById("viewHome").hidden=true;
+ document.getElementById("viewChapter").hidden=false;
+ document.getElementById("chNavTitle").textContent="第 "+c.id+" 章 · "+c.title;
+ var prev=document.getElementById("prevLink"), next=document.getElementById("nextLink");
+ if(id>1){prev.href="#/ch/"+(id-1);prev.classList.remove("disabled");prev.removeAttribute("aria-disabled");}
+ else{prev.removeAttribute("href");prev.classList.add("disabled");prev.setAttribute("aria-disabled","true");}
+ if(id<26){next.href="#/ch/"+(id+1);next.classList.remove("disabled");next.removeAttribute("aria-disabled");}
+ else{next.removeAttribute("href");next.classList.add("disabled");next.setAttribute("aria-disabled","true");}
+ document.getElementById("chapterMount").innerHTML=chapterHTML(c);
+ document.getElementById("pager").innerHTML=pagerHTML(c);
+ if(mastered[c.id]){
+   var b=document.querySelector('[data-master="'+c.id+'"]');
+   if(b){b.setAttribute("aria-pressed","true");b.textContent="✓ 已掌握";}
+ }
  bindChapterButtons();
+ document.title="第"+c.id+"章 "+c.title+" · "+HOME_TITLE;
+ if(anchorId&&scrollToAnchor(anchorId))return;
+ scrollInstant(scrollMemory["ch"+id]||0);
+}
+function route(){
+ var h=location.hash||"";
+ if(h===lastHash)return;
+ lastHash=h;
+ var m=h.match(/^#\/ch\/(\d{1,2})(?:\/([\w-]+))?$/);
+ if(m){showChapter(parseInt(m[1],10),m[2]||null);return;}
+ if(h===""||h==="#"||h==="#/"){showHome();return;}
+ var legacy=h.match(/^#ch(\d{1,2})$/);
+ if(legacy){
+   history.replaceState(null,"","#/ch/"+legacy[1]);
+   lastHash=location.hash;
+   showChapter(parseInt(legacy[1],10),null);return;
+ }
+ var anchorId=h.slice(1);
+ if(document.getElementById(anchorId)){showHome(anchorId);return;}
+ showHome();
 }
 function bindChapterButtons(){
  document.querySelectorAll("[data-plain]").forEach(function(btn){
@@ -8047,8 +8830,10 @@ function updateProgress(){
  var n=Object.keys(mastered).filter(function(k){return mastered[k];}).length;
  document.getElementById("doneCount").textContent=n;
  document.getElementById("progBar").style.width=(n/26*100)+"%";
- document.querySelectorAll(".toc a").forEach(function(a){
-   a.classList.toggle("done",!!mastered[a.getAttribute("data-toc")]);
+ document.querySelectorAll("[data-dir-status]").forEach(function(s){
+   var done=!!mastered[s.getAttribute("data-dir-status")];
+   s.classList.toggle("done",done);
+   s.textContent=done?"✓ 已掌握":"未标记";
  });
 }
 /* ---------- 第六章做题训练模式 ---------- */
@@ -8708,9 +9493,6 @@ function bindTraining(){
  });
 }
 
-document.getElementById("tocList").innerHTML=CHAPTERS.map(function(c){
- return '<a href="#ch'+c.id+'" data-toc="'+c.id+'"><span class="n">'+c.id+'</span><span>'+c.title+((c.id>=1&&c.id<=26)?'（详细版）':'')+'</span></a>';
-}).join("");
 document.getElementById("filterChips").innerHTML=FILTERS.map(function(f){
  return '<button type="button" class="chip" data-filter="'+f+'" aria-pressed="'+(f==="全部")+'">'+f+'</button>';
 }).join("");
@@ -8718,11 +9500,11 @@ document.querySelectorAll("[data-filter]").forEach(function(chip){
  chip.onclick=function(){
    activeFilter=chip.getAttribute("data-filter");
    document.querySelectorAll("[data-filter]").forEach(function(x){x.setAttribute("aria-pressed",x===chip?"true":"false");});
-   renderChapters();
+   renderDirectory();
  };
 });
 document.getElementById("searchInput").addEventListener("input",function(e){
- query=e.target.value.trim(); renderChapters();
+ query=e.target.value.trim(); renderDirectory();
 });
 document.getElementById("expandAll").onclick=function(){
  document.querySelectorAll(".plain-body").forEach(function(b){b.hidden=false;});
@@ -8732,7 +9514,39 @@ document.getElementById("collapseAll").onclick=function(){
  document.querySelectorAll(".plain-body").forEach(function(b){b.hidden=true;});
  document.querySelectorAll("[data-plain]").forEach(function(b){b.setAttribute("aria-expanded","false");});
 };
-renderChapters();
+renderDirectory();
+route();
+window.addEventListener("hashchange",route);
+window.addEventListener("popstate",route);
+/* 章内/页内锚点：不触发路由重渲染，改为深链 hash + 平滑滚动 */
+document.addEventListener("click",function(e){
+ var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+ if(!a)return;
+ var href=a.getAttribute("href");
+ if(!href||href.indexOf("#/")===0)return;
+ var id=href.slice(1);
+ var el=id&&document.getElementById(id);
+ if(!el)return;
+ e.preventDefault();
+ var newHash=(curView==="ch")?("#/ch/"+curChapterId+"/"+id):href;
+ history.pushState(null,"",newHash);
+ lastHash=newHash;
+ var dist=Math.abs(el.getBoundingClientRect().top);
+ if(dist>2500){
+   var y=el.getBoundingClientRect().top+(window.scrollY||0)-70;
+   scrollInstant(Math.max(0,y));
+ }else{
+   el.scrollIntoView({behavior:"smooth",block:"start"});
+ }
+});
+/* 章节页左右方向键翻章 */
+document.addEventListener("keydown",function(e){
+ if(curView!=="ch")return;
+ var t=e.target;
+ if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT"||t.isContentEditable))return;
+ if(e.key==="ArrowLeft"&&curChapterId>1)location.hash="#/ch/"+(curChapterId-1);
+ else if(e.key==="ArrowRight"&&curChapterId<26)location.hash="#/ch/"+(curChapterId+1);
+});
 
 /* ---------- 对比表 ---------- */
 var COMPARE=[
