@@ -412,6 +412,10 @@ document.querySelectorAll('#arch .blk').forEach(b=>b.addEventListener('click',()
   document.getElementById('arch-pop-text').textContent=b.dataset.note;
   document.getElementById('arch-pop').classList.add('open');
 }));
+document.getElementById('arch-pop-x').addEventListener('click',()=>{
+  document.getElementById('arch-pop').classList.remove('open');
+  document.querySelectorAll('#arch .blk').forEach(x=>x.classList.remove('sel'));
+});
 // 4.2 LayerNorm
 let lnSeed=7,lnVec=[];
 function newLnVec(){
