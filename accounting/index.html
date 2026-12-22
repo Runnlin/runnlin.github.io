@@ -376,6 +376,142 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
   .pager{grid-template-columns:1fr}
   .pager a.next{text-align:left}
 }
+
+/* ---------- 互动实验室 ---------- */
+.lab-strip{margin:18px 0 4px;background:linear-gradient(135deg,var(--amber-bg),var(--panel) 75%);
+ border:1.5px solid var(--amber-line);border-radius:18px;padding:18px 20px 16px;box-shadow:var(--shadow)}
+.lab-strip h2{font-family:"Noto Serif SC",serif;font-size:21px;margin:0 0 4px;color:var(--amber-ink)}
+.lab-strip p{margin:0 0 14px;font-size:14px;color:var(--muted);max-width:46em}
+.lab-strip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.lab-entry{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--amber-line);
+ border-radius:14px;padding:13px 15px;min-height:44px}
+.lab-entry:hover{border-color:var(--teal)}
+.lab-entry b{display:block;font-size:15px;margin-bottom:3px}
+.lab-entry span{font-size:12.5px;color:var(--muted);line-height:1.55;display:block}
+.lab-entry .lab-tag{color:var(--amber-ink);font-weight:700;font-size:11.5px;letter-spacing:.04em}
+.badge.lab-badge{color:var(--amber-ink);background:var(--amber-bg);border-color:var(--amber-line);font-weight:700}
+.lab-banner{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--amber-bg);
+ border:1.5px solid var(--amber-line);border-radius:14px;padding:13px 16px;margin:14px 0 4px}
+.lab-banner .lb-text{flex:1 1 220px;font-size:14px;color:var(--amber-ink);line-height:1.6}
+.lab-banner .lb-text b{font-size:15px}
+.lab-banner a{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border-radius:99px;
+ background:var(--teal);color:#fff;text-decoration:none;font-weight:700;font-size:14px}
+.lab-banner a.ghost{background:var(--panel);color:var(--teal);border:1px solid var(--teal)}
+.lab-head{margin:6px 0 16px}
+.lab-head h2{font-family:"Noto Serif SC",serif;font-size:clamp(24px,4.5vw,32px);margin:0 0 6px}
+.lab-head p{margin:0;color:var(--muted);font-size:14.5px;max-width:48em}
+.lab-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.lab-tab{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 16px;
+ font-size:14.5px;min-height:46px;font-weight:500}
+.lab-tab[aria-selected=true]{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:700}
+.lab-panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.lab-panel[hidden]{display:none}
+.lab-panel h3{font-family:"Noto Serif SC",serif;font-size:20px;margin:0 0 6px}
+.lab-intro{color:var(--muted);font-size:14px;margin:0 0 18px;max-width:48em;line-height:1.7}
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.lab-ctl{margin-bottom:20px}
+.lab-ctl>label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+ font-size:14px;font-weight:700;margin-bottom:2px}
+.lab-ctl .val{font-family:"Noto Serif SC",serif;font-size:22px;font-weight:900;color:var(--teal);
+ font-variant-numeric:tabular-nums;white-space:nowrap}
+.lab-ctl .hint{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.55}
+input[type=range].lab-range{-webkit-appearance:none;appearance:none;width:100%;height:48px;background:transparent;
+ margin:0;cursor:pointer;touch-action:pan-y}
+input[type=range].lab-range::-webkit-slider-runnable-track{height:10px;border-radius:99px;background:var(--line)}
+input[type=range].lab-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:34px;height:34px;
+ border-radius:50%;background:var(--teal);border:3px solid var(--panel);box-shadow:0 2px 8px rgba(0,0,0,.25);margin-top:-12px}
+input[type=range].lab-range::-moz-range-track{height:10px;border-radius:99px;background:var(--line)}
+input[type=range].lab-range::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--teal);
+ border:3px solid var(--panel);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.lab-numrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.lab-numrow .field{margin-bottom:0}
+.zone-scale{display:flex;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin:6px 0 4px;font-size:12px}
+.zone-scale div{padding:7px 4px;text-align:center;line-height:1.45;color:var(--muted);background:var(--panel2)}
+.zone-scale div.on{background:var(--teal);color:#fff;font-weight:700}
+.zone-scale .z1{flex:15}.zone-scale .z2{flex:30}.zone-scale .z3{flex:50}
+.zone-ticks{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.verdict{border-radius:14px;padding:16px 18px;background:var(--green-bg);border:1px solid var(--green);margin-bottom:14px}
+.verdict .v-rel{font-family:"Noto Serif SC",serif;font-size:21px;font-weight:900;line-height:1.4}
+.verdict .v-method{font-size:14.5px;margin-top:2px}
+.verdict p{margin:8px 0 0;font-size:13.5px;line-height:1.7}
+.threshold-alert{display:none;border-radius:14px;padding:14px 18px;margin-bottom:14px;
+ background:var(--amber-bg);border:2px solid var(--amber-line);color:var(--amber-ink);font-size:14px;line-height:1.75}
+.threshold-alert.show{display:block}
+.threshold-alert b{font-size:15px}
+.lab-out{background:var(--panel2);border-radius:14px;padding:16px 18px;font-size:14.5px;line-height:1.85}
+.lab-out .big{font-family:"Noto Serif SC",serif;font-size:25px;font-weight:900;color:var(--teal);font-variant-numeric:tabular-nums}
+.lab-compare{width:100%;border-collapse:collapse;font-size:14px;margin-top:16px}
+.lab-compare th,.lab-compare td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.6}
+.lab-compare th{background:var(--panel2);white-space:normal}
+.lab-compare td:first-child{font-weight:700;white-space:normal}
+.lab-compare .cur-col{background:var(--green-bg)}
+.lab-compare th.cur-col{color:var(--green)}
+.bar-row{display:grid;grid-template-columns:86px 1fr 92px;gap:10px;align-items:center;margin:8px 0;font-size:13px}
+.bar-row .bar-track{height:20px;background:var(--panel2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.bar-row .bar-fill{height:100%;background:var(--teal);border-radius:99px;transition:width .25s}
+.bar-row .bar-fill.alt{background:var(--gold)}
+.bar-row .bar-num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.seg button{flex:1 1 auto;border:1px solid var(--line);background:var(--panel2);border-radius:12px;
+ padding:11px 12px;font-size:14px;min-height:48px;line-height:1.5;text-align:center}
+.seg button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:700}
+.seg button small{display:block;font-size:12px;opacity:.85;font-weight:400}
+.preset-row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.preset-row button{border:1px solid var(--amber-line);background:var(--amber-bg);color:var(--amber-ink);
+ border-radius:99px;padding:8px 14px;font-size:13px;min-height:40px;font-weight:700}
+.sched{margin-top:14px;font-size:13px;font-variant-numeric:tabular-nums}
+.sched-row{display:grid;grid-template-columns:44px 1fr 1fr 1fr 1fr;gap:6px;padding:7px 4px;
+ border-bottom:1px solid var(--line);text-align:right}
+.sched-row.head{font-weight:700;color:var(--muted);border-bottom:2px solid var(--line)}
+.sched-row span:first-child{text-align:left}
+.stack{display:flex;height:18px;border-radius:6px;overflow:hidden;border:1px solid var(--line);margin:4px 0 10px}
+.stack .st-int{background:var(--red)}
+.stack .st-pri{background:var(--teal)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:2px 0 8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+/* flashcards */
+.fc-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.fc-toolbar select{border:1px solid var(--line);background:var(--panel2);border-radius:10px;
+ padding:10px 12px;min-height:46px;font-size:14px;max-width:100%}
+.fc-progress{font-size:13.5px;color:var(--muted)}
+.fc-progress b{color:var(--teal);font-size:16px}
+.fc{perspective:1200px;margin:6px auto 16px;max-width:640px}
+.fc-inner{position:relative;min-height:280px;transform-style:preserve-3d;transition:transform .45s}
+.fc.flipped .fc-inner{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+ border-radius:18px;padding:24px;display:flex;flex-direction:column;overflow:auto}
+.fc-front{background:linear-gradient(150deg,var(--teal2),var(--teal) 75%);color:#eef6f2}
+.fc-back{background:var(--panel2);border:1.5px solid var(--teal);transform:rotateY(180deg)}
+.fc-ch{font-size:12.5px;letter-spacing:.06em;opacity:.85;margin-bottom:12px;font-weight:700}
+.fc-back .fc-ch{color:var(--teal);opacity:1}
+.fc-q{font-family:"Noto Serif SC",serif;font-size:clamp(19px,3.4vw,24px);font-weight:700;line-height:1.6}
+.fc-a{font-size:16.5px;line-height:1.85}
+.fc-a b{color:var(--teal)}
+.fc-tip{margin-top:auto;padding-top:16px;font-size:13px;opacity:.85}
+.fc-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:640px;margin:0 auto}
+.fc-actions button{border-radius:99px;padding:12px 22px;font-size:15px;min-height:50px;
+ border:1px solid var(--line);background:var(--panel)}
+.fc-actions .fc-know{background:var(--green);border-color:var(--green);color:#fff;font-weight:700;flex:1 1 140px}
+.fc-actions .fc-dont{background:var(--red-bg);border-color:var(--red);color:var(--red);font-weight:700;flex:1 1 140px}
+.fc-actions button:disabled{opacity:.45;cursor:default}
+.fc-nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.fc-nav button{border:1px solid var(--line);background:var(--panel);border-radius:99px;
+ padding:9px 16px;font-size:13.5px;min-height:42px}
+.fc-done{text-align:center;padding:28px 16px;font-size:15px;line-height:1.9}
+.fc-done .big{font-family:"Noto Serif SC",serif;font-size:28px;font-weight:900;color:var(--teal)}
+.lab-note{font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.7}
+@media (max-width:900px){
+  .lab-grid{grid-template-columns:1fr}
+  .lab-panel{padding:18px 16px}
+  .lab-numrow{grid-template-columns:1fr 1fr 1fr}
+}
+@media (max-width:560px){
+  .lab-numrow{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:70px 1fr 80px}
+  .fc-inner{min-height:300px}
+  .lab-tab{flex:1 1 42%;padding:10px 8px;font-size:14px}
+  .sched-row{grid-template-columns:36px 1fr 1fr 1fr 1fr;font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -386,7 +522,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
   <div class="hero-grid">
     <div>
       <h1>中级会计实务，先把账想通，再把分录写对</h1>
-      <p>全科 26 章按 2025 年考试大纲编排（大纲 25 章，另单列「财务报告」一章）。每章先给框架、公式与典型分录，再把最容易卡住的重难点，留一个「大白话」按钮——点开，用生活例子讲透，不点开也不耽误快速过一遍。<b>全册 26 章均为详细版</b>：逐节讲解＋图解＋完整分录例题＋易错清单＋本章自测＋考前默写清单，学完可直接做主观题；每章末尾另有「例题加练」补充主观题常考事项，第 6 章另有「做题训练模式」8 道递进题（先判断关系与方法、再分录填空、最后看解析与错题分类）。点下面任意章节进入该章单独页面，链接可直接分享到具体章节。</p>
+      <p>全科 26 章按 2025 年考试大纲编排（大纲 25 章，另单列「财务报告」一章）。每章先给框架、公式与典型分录，再把最容易卡住的重难点，留一个「大白话」按钮——点开，用生活例子讲透，不点开也不耽误快速过一遍。<b>全册 26 章均为详细版</b>：逐节讲解＋图解＋完整分录例题＋易错清单＋本章自测＋考前默写清单，学完可直接做主观题；每章末尾另有「例题加练」补充主观题常考事项，第 6 章另有「做题训练模式」8 道递进题（先判断关系与方法、再分录填空、最后看解析与错题分类）。点下面任意章节进入该章单独页面，链接可直接分享到具体章节。新增「互动实验室」：持股比例模拟器、全册闪卡和三章小实验，拖动数字看结论怎么变。</p>
       <div class="route">
         <div><b>第一遍 · 搭骨架</b><span>总论 → 资产类（存货、固定、无形、投房）→ 负债与薪酬，先建立借贷直觉。</span></div>
         <div><b>第二遍 · 攻大山</b><span>长投、金融资产、收入、所得税、租赁、企业合并——主观题主战场，逐章做题。</span></div>
@@ -401,6 +537,19 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
     </div>
   </div>
 </header>
+
+<section class="lab-strip" aria-label="互动实验室入口">
+  <h2>互动实验室 · 动手拖一拖，记得更牢</h2>
+  <p>看懂不等于记住。把持股比例从 5% 拖到 100%、把账面价值和计税基础拉开、改一改租赁付款——数字一变，结论跟着变，阈值和口诀就长在手上了。</p>
+  <div class="lab-strip-grid">
+    <a class="lab-entry" href="#/lab/equity"><span class="lab-tag">第 6 章 · 重点实验</span><b>持股比例模拟器</b><span>拖动持股比例，看关系判定、核算方法、投资收益和长投账面如何变，跨过 20% / 50% 会怎样。</span></a>
+    <a class="lab-entry" href="#/lab/cards"><span class="lab-tag">全册 26 章</span><b>闪卡记忆模式</b><span>每章核心分录与判断口诀，先想后翻；标记「还不会」的自动进入复习队列。</span></a>
+    <a class="lab-entry" href="#/lab/finasset"><span class="lab-tag">第 8 章</span><b>金融资产分类判断器</b><span>点选 SPPI 与业务模式，实时给出三分类结论与后续计量。</span></a>
+    <a class="lab-entry" href="#/lab/tax"><span class="lab-tag">第 17 章</span><b>暂时性差异模拟器</b><span>拉开账面价值与计税基础，看递延所得税资产 / 负债怎么冒出来。</span></a>
+    <a class="lab-entry" href="#/lab/lease"><span class="lab-tag">第 19 章</span><b>租赁负债现值模拟</b><span>调年付款、年限、折现率，看使用权资产与每期利息分布。</span></a>
+  </div>
+</section>
+
 
 <div class="toolbar" id="toolbar">
   <div class="toolbar-row">
@@ -417,7 +566,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
     <h2>章节目录</h2>
     <span class="dir-count" id="dirCount"></span>
     <nav class="quick-links" aria-label="工具区跳转">
-      <a href="#compare">易混对比</a><a href="#calc">动手算一算</a><a href="#quiz">自测 12 题</a>
+      <a href="#/lab/equity" style="border-color:var(--amber-line);background:var(--amber-bg);color:var(--amber-ink);font-weight:700">互动实验室</a><a href="#compare">易混对比</a><a href="#calc">动手算一算</a><a href="#quiz">自测 12 题</a>
     </nav>
   </div>
   <div class="dir-grid" id="dirList"></div>
@@ -461,6 +610,30 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
   </div>
   <main id="chapterMount"></main>
   <nav class="pager" id="pager" aria-label="章节翻页"></nav>
+</div>
+
+<div class="view" id="viewLab" hidden>
+  <div class="ch-nav">
+    <a class="nav-btn" href="#/">← 目录</a>
+    <span class="ch-nav-title">互动实验室</span>
+    <a class="nav-btn" href="#/lab/cards">闪卡记忆</a>
+  </div>
+  <div class="lab-head">
+    <h2>互动实验室</h2>
+    <p>五个小实验，对应全册最容易「看懂了、做题又错」的判断点。每个实验都可以随便拖、随便改数字——先猜结论，再看结果，猜错的地方就是要回章节补的地方。</p>
+  </div>
+  <div class="lab-tabs" role="tablist" aria-label="互动实验选择">
+    <button type="button" class="lab-tab" role="tab" data-lab-tab="equity" aria-selected="true">持股比例模拟器 · 第6章</button>
+    <button type="button" class="lab-tab" role="tab" data-lab-tab="cards" aria-selected="false">闪卡记忆 · 全册</button>
+    <button type="button" class="lab-tab" role="tab" data-lab-tab="finasset" aria-selected="false">金融资产分类 · 第8章</button>
+    <button type="button" class="lab-tab" role="tab" data-lab-tab="tax" aria-selected="false">暂时性差异 · 第17章</button>
+    <button type="button" class="lab-tab" role="tab" data-lab-tab="lease" aria-selected="false">租赁现值 · 第19章</button>
+  </div>
+  <section class="lab-panel" data-lab-panel="equity" aria-label="第六章持股比例模拟器"></section>
+  <section class="lab-panel" data-lab-panel="cards" aria-label="全册闪卡记忆" hidden></section>
+  <section class="lab-panel" data-lab-panel="finasset" aria-label="第八章金融资产分类判断器" hidden></section>
+  <section class="lab-panel" data-lab-panel="tax" aria-label="第十七章暂时性差异模拟器" hidden></section>
+  <section class="lab-panel" data-lab-panel="lease" aria-label="第十九章租赁负债现值模拟" hidden></section>
 </div>
 
 <footer>
@@ -8640,6 +8813,7 @@ function chapterHTML(c){
  +'<div><h3>'+c.title+'</h3><div class="badges">'+levelBadge(c.level)
  +(c.id===6?'<span class="badge deep-badge">详细版样章 · 可直接备考</span>':((c.id>=1&&c.id<=26)?'<span class="badge deep-badge">详细版 · 可直接备考</span>':''))
  +'<span class="badge">'+c.group+'</span><span class="stars" aria-label="重要程度'+c.level+'星">'+stars(c.level)+'</span></div></div></div>'
+ +labBannerHTML(c)
  +'<p class="one">'+c.one+'</p>'
  +'<ul class="points">'+pts+'</ul>'
  +'<div class="entry">'+c.entry+'</div>'
@@ -8697,6 +8871,7 @@ function dirCardHTML(c){
   +'<div class="badges">'+levelBadge(c.level)
   +'<span class="badge deep-badge">详细版</span>'
   +(c.id===6?'<span class="badge train-badge">含做题训练 8 题</span>':"")
+  +((c.id===6||c.id===8||c.id===17||c.id===19)?'<span class="badge lab-badge">含互动实验</span>':"")
   +'<span class="badge">'+c.group+'</span>'
   +'<span class="stars" aria-label="重要程度'+c.level+'星">'+stars(c.level)+'</span></div>'
   +'<p class="dir-one">'+c.one+'</p></a>';
@@ -8734,6 +8909,7 @@ function showHome(anchorId){
  rememberScroll();
  curView="home"; curChapterId=0;
  document.getElementById("viewChapter").hidden=true;
+ document.getElementById("viewLab").hidden=true;
  document.getElementById("chapterMount").innerHTML="";
  document.getElementById("viewHome").hidden=false;
  renderDirectory(); updateProgress();
@@ -8758,6 +8934,7 @@ function showChapter(id,anchorId){
  rememberScroll();
  curView="ch"; curChapterId=id;
  document.getElementById("viewHome").hidden=true;
+ document.getElementById("viewLab").hidden=true;
  document.getElementById("viewChapter").hidden=false;
  document.getElementById("chNavTitle").textContent="第 "+c.id+" 章 · "+c.title;
  var prev=document.getElementById("prevLink"), next=document.getElementById("nextLink");
@@ -8780,6 +8957,8 @@ function route(){
  var h=location.hash||"";
  if(h===lastHash)return;
  lastHash=h;
+ var lm=h.match(/^#\/lab(?:\/(equity|cards|finasset|tax|lease))?(?:\/(\d{1,2}))?$/);
+ if(lm){showLab(lm[1]||"equity",lm[2]?parseInt(lm[2],10):null);return;}
  var m=h.match(/^#\/ch\/(\d{1,2})(?:\/([\w-]+))?$/);
  if(m){showChapter(parseInt(m[1],10),m[2]||null);return;}
  if(h===""||h==="#"||h==="#/"){showHome();return;}
@@ -9514,6 +9693,575 @@ document.getElementById("collapseAll").onclick=function(){
  document.querySelectorAll(".plain-body").forEach(function(b){b.hidden=true;});
  document.querySelectorAll("[data-plain]").forEach(function(b){b.setAttribute("aria-expanded","false");});
 };
+
+/* ---------- 互动实验室 ---------- */
+function fmtW(n){
+ var r=Math.round(n*10)/10;
+ var s=Math.abs(r).toLocaleString("zh-CN",{maximumFractionDigits:1});
+ return (r<0?"−":"")+s;
+}
+var LAB_EXP={6:["equity","持股比例模拟器","拖动持股比例，看关系、方法、投资收益和长投账面怎么变"],
+ 8:["finasset","金融资产分类判断器","点选 SPPI 与业务模式，实时定分类与后续计量"],
+ 17:["tax","暂时性差异模拟器","拉开账面价值与计税基础，看递延所得税怎么产生"],
+ 19:["lease","租赁负债现值模拟","调付款、年限、折现率，看使用权资产与利息分布"]};
+function labBannerHTML(c){
+ var h="";
+ if(LAB_EXP[c.id]){
+  var e=LAB_EXP[c.id];
+  h+='<div class="lab-banner"><div class="lb-text"><b>互动实验室 · 本章实验：'+e[1]+'</b><br>'+e[2]+'。先读本章框架，再去拖一拖，效果最好。</div>'
+   +'<a href="#/lab/'+e[0]+'">开始实验 →</a>'
+   +'<a class="ghost" href="#/lab/cards/'+c.id+'">本章闪卡</a></div>';
+ }else{
+  h+='<div class="lab-banner"><div class="lb-text"><b>闪卡记忆 · 第 '+c.id+' 章</b><br>本章核心分录与判断口诀，先想后翻，「还不会」的进复习队列。</div>'
+   +'<a href="#/lab/cards/'+c.id+'">开始闪卡 →</a></div>';
+ }
+ return h;
+}
+var labCur="equity", labBuilt={};
+function showLab(exp,chId){
+ rememberScroll();
+ curView="lab"; curChapterId=0;
+ document.getElementById("viewHome").hidden=true;
+ document.getElementById("viewChapter").hidden=true;
+ document.getElementById("viewLab").hidden=false;
+ document.title="互动实验室 · "+HOME_TITLE;
+ openLab(exp||"equity",chId);
+ scrollInstant(0);
+}
+function openLab(exp,chId){
+ if(!document.querySelector('[data-lab-panel="'+exp+'"]'))exp="equity";
+ labCur=exp;
+ document.querySelectorAll("[data-lab-tab]").forEach(function(t){
+  t.setAttribute("aria-selected",t.getAttribute("data-lab-tab")===exp?"true":"false");
+ });
+ document.querySelectorAll("[data-lab-panel]").forEach(function(p){
+  p.hidden=p.getAttribute("data-lab-panel")!==exp;
+ });
+ if(!labBuilt[exp]){LAB_BUILD[exp]();labBuilt[exp]=true;}
+ if(exp==="cards"&&chId)fcSetChapter(chId);
+}
+document.querySelectorAll("[data-lab-tab]").forEach(function(t){
+ t.onclick=function(){
+  var exp=t.getAttribute("data-lab-tab");
+  openLab(exp);
+  var h="#/lab/"+exp;
+  history.replaceState(null,"",h); lastHash=h;
+ };
+});
+
+/* ===== 实验一：第 6 章持股比例模拟器 ===== */
+var eqState={pct:30,cost:1000,profit:400,div:200,zone:null};
+function eqZone(p){return p<20?"none":(p<=50?"influence":"control");}
+var EQ_INFO={
+ none:{rel:"三无投资（无控制 / 共同控制 / 重大影响）",method:"不确认长期股权投资 → 按金融资产核算（第 8 章）",
+  say:"持股不到 20%，一般推定不能参与对方的财务和经营决策——你只是个普通股东。股权按金融资产处理：交易性金融资产涨跌进当期损益，或指定为其他权益工具投资、涨跌进其他综合收益。对方分红时确认投资收益。",
+  memo:"口诀：20% 以下先当路人，比例只是线索、决策权才是结论——有证据能参与决策，5% 也可能重大影响。"},
+ influence:{rel:"重大影响 → 联营企业",method:"长期股权投资 · 权益法",
+  say:"持股 20%–50%，一般推定能参与对方财务和经营政策的讨论，但不能单独拍板。权益法像合伙开店：对方赚了钱，按你的份额确认投资收益、长投账面跟着涨；对方分红只是把已确认的收益变现，冲减长投账面，不再确认收益。",
+  memo:"口诀：权益法「赚了就记、分红冲账」，千万别把分红再记一次收益。"},
+ control:{rel:"控制 → 子公司",method:"长期股权投资 · 成本法（个别报表）＋ 纳入合并报表",
+  say:"持股超过 50%，一般推定能主导对方的相关活动。个别报表用成本法：长投账面基本不动，对方实现净利润你不确认收益，只有宣告分红时才确认投资收益。对方的全部资产、负债、收入、费用则在合并报表里体现（第 21 章）。",
+  memo:"口诀：成本法「存钱罐，拿出来才算赚」；利润不在个别报表、在合并报表。"}
+};
+var EQ_CROSS={
+ "none>influence":"<b>跨过 20%：金融资产 → 权益法。</b>增持后取得重大影响，原持有的股权按转换日公允价值加上新增投资成本，作为权益法长投的初始投资成本；原计入其他综合收益的金额相应结转。从这一刻起，对方赚钱你要按份额确认收益了。",
+ "influence>none":"<b>跌破 20%：权益法 → 金融资产。</b>处置后丧失重大影响，剩余股权按金融资产准则以公允价值计量，账面与公允价值的差额计入当期损益；原其他综合收益、资本公积按处置比例结转。以后对方赚多少，与你的账面再无关系。",
+ "influence>control":"<b>跨过 50%：权益法 → 成本法（取得控制）。</b>个别报表里，原权益法长投账面价值加上新增投资成本，作为成本法初始成本，不重新计量；合并报表则要把原持有股权按购买日公允价值重新计量，差额计投资收益，并确认商誉或负商誉。个别报表从此「分红才确认收益」。",
+ "none>control":"<b>一次跨过 20% 和 50%：金融资产 → 成本法（直接取得控制）。</b>原持有股权按购买日公允价值重新计量（合并报表），个别报表以原股权公允价值加新增投资成本作为成本法初始成本；原其他综合收益相应结转。从此个别报表分红才确认收益，对方整体纳入合并报表。",
+ "control>none":"<b>一次跌破 50% 和 20%：成本法 → 金融资产（丧失控制且无重大影响）。</b>剩余股权按公允价值计量计入金融资产，与账面的差额计入当期损益；合并报表中处置价款与剩余股权公允价值之和减原子公司净资产份额的差额计投资收益。以后对方盈亏与你的账面无关，只剩公允价值涨跌和分红。",
+ "control>influence":"<b>跌破 50%：成本法 → 权益法（丧失控制、保留重大影响）。</b>个别报表里，剩余股权视同自取得时一直采用权益法追溯调整；合并报表里剩余股权按丧失控制日公允价值重新计量，处置价款与剩余股权公允价值之和减原净资产份额的差额计投资收益。以后对方赚钱，你又要按份额确认了。"
+};
+function buildEquity(){
+ var el=document.querySelector('[data-lab-panel="equity"]');
+ el.innerHTML='<h3>持股比例模拟器 · 第 6 章</h3>'
+ +'<p class="lab-intro">假设你买入一家公司股权，初始投资成本、对方今年净利润和宣告分红都可改。拖动持股比例，观察四件事：<b>什么关系、什么方法、今年确认多少投资收益、长投账面变成多少</b>。慢慢拖过 20% 和 50% 两条线，看方法转换的提示。</p>'
+ +'<div class="lab-grid"><div>'
+ +'<div class="lab-ctl"><label for="eqPct">持股比例 <span class="val" id="eqPctVal">30%</span></label>'
+ +'<input type="range" class="lab-range" id="eqPct" min="5" max="100" step="1" value="30" aria-label="持股比例">'
+ +'<div class="zone-scale" aria-hidden="true"><div class="z1" data-zone="none">5%–&lt;20%<br>三无 · 金融资产</div>'
+ +'<div class="z2" data-zone="influence">20%–50%<br>重大影响 · 权益法</div>'
+ +'<div class="z3" data-zone="control">&gt;50%–100%<br>控制 · 成本法</div></div>'
+ +'<div class="zone-ticks"><span>5%</span><span>20% 线</span><span>50% 线</span><span>100%</span></div></div>'
+ +'<div class="lab-numrow">'
+ +'<div class="field"><label for="eqCost">初始投资成本（万元）</label><input id="eqCost" type="number" inputmode="decimal" value="1000" min="0"></div>'
+ +'<div class="field"><label for="eqProfit">对方今年净利润（万元）</label><input id="eqProfit" type="number" inputmode="decimal" value="400"></div>'
+ +'<div class="field"><label for="eqDiv">对方宣告分红总额（万元）</label><input id="eqDiv" type="number" inputmode="decimal" value="200" min="0"></div>'
+ +'</div><p class="hint" style="font-size:12.5px;color:var(--muted)">净利润可填负数，试试对方亏损时权益法账面怎么减、减到零为止的规则。</p>'
+ +'</div><div>'
+ +'<div class="threshold-alert" id="eqAlert" role="status"></div>'
+ +'<div class="verdict" id="eqVerdict"></div>'
+ +'<div class="lab-out" id="eqOut"></div>'
+ +'</div></div>'
+ +'<div id="eqCompare"></div>'
+ +'<p class="lab-note">说明：比例只是推定线索。20%–50% 推定重大影响、超过 50% 推定控制，但最终看决策权（保护性权利不算参与决策）；共同控制（合营）无法用比例判断，需看协议是否要求一致同意，本模拟器不演示。权益法下净利润实务中还要按公允价值调折旧、抵未实现内部交易，此处用调整后净利润示意。</p>';
+ ["eqPct","eqCost","eqProfit","eqDiv"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",updateEquity);
+ });
+ updateEquity();
+}
+function updateEquity(){
+ var pct=+document.getElementById("eqPct").value;
+ var cost=Math.max(0,+document.getElementById("eqCost").value||0);
+ var profit=+document.getElementById("eqProfit").value||0;
+ var div=Math.max(0,+document.getElementById("eqDiv").value||0);
+ document.getElementById("eqPctVal").textContent=pct+"%";
+ var zone=eqZone(pct), info=EQ_INFO[zone];
+ document.querySelectorAll(".zone-scale div").forEach(function(d){
+  d.classList.toggle("on",d.getAttribute("data-zone")===zone);
+ });
+ var alertEl=document.getElementById("eqAlert");
+ if(eqState.zone&&eqState.zone!==zone){
+  var key=eqState.zone+">"+zone;
+  alertEl.innerHTML=(EQ_CROSS[key]||"")+'<br><button type="button" class="reset" id="eqAlertClose" style="margin-top:8px">知道了</button>';
+  alertEl.classList.add("show");
+  document.getElementById("eqAlertClose").onclick=function(){alertEl.classList.remove("show");};
+ }
+ eqState.zone=zone;
+ var shareProfit=pct/100*profit, shareDiv=pct/100*div;
+ var costIncome=shareDiv, costBook=cost;
+ var eqIncome=shareProfit, eqBookRaw=cost+shareProfit-shareDiv;
+ var eqBook=Math.max(0,eqBookRaw);
+ document.getElementById("eqVerdict").innerHTML='<div class="v-rel">'+pct+'% · '+info.rel+'</div>'
+  +'<div class="v-method"><b>核算方法：</b>'+info.method+'</div><p>'+info.say+'</p><p><b>'+info.memo+'</b></p>';
+ var curIncome,curBook,curLine;
+ if(zone==="control"){curIncome=costIncome;curBook=costBook;
+  curLine="对方赚 "+fmtW(profit)+" 万与你个别报表无关；宣告分红 "+fmtW(div)+" 万，你按 "+pct+"% 确认投资收益。";}
+ else if(zone==="influence"){curIncome=eqIncome;curBook=eqBook;
+  curLine="按份额确认收益 "+fmtW(shareProfit)+" 万（"+fmtW(profit)+"×"+pct+"%），分红 "+fmtW(shareDiv)+" 万冲减账面、不确认收益。"
+   +(eqBookRaw<0?"<br><b>注意：</b>亏损份额已超过账面，权益法账面减记至零为限，超额亏损备查登记（有承担义务的除外）。":"");}
+ else{curIncome=shareDiv;curBook=cost;
+  curLine="分红按份额确认投资收益；股权本身按公允价值计量，涨跌进损益或其他综合收益（账面此处以成本示意）。";}
+ document.getElementById("eqOut").innerHTML='今年确认投资收益 <span class="big">'+fmtW(curIncome)+' 万元</span><br>'
+  +'年末账面价值 <span class="big">'+fmtW(curBook)+' 万元</span><br><span style="font-size:13.5px">'+curLine+'</span>';
+ var maxBook=Math.max(costBook,eqBook,1);
+ function bar(label,val,alt){
+  return '<div class="bar-row"><span>'+label+'</span><span class="bar-track"><span class="bar-fill'+(alt?" alt":"")
+   +'" style="display:block;width:'+Math.max(0,Math.min(100,val/maxBook*100))+'%"></span></span>'
+   +'<span class="bar-num">'+fmtW(val)+' 万</span></div>';
+ }
+ var cc=zone==="control"?' class="cur-col"':"", ec=zone==="influence"?' class="cur-col"':"";
+ document.getElementById("eqCompare").innerHTML='<h4 style="margin:20px 0 4px;font-size:16px">同一组数字，成本法 vs 权益法</h4>'
+  +'<p style="margin:0 0 6px;font-size:13.5px;color:var(--muted)">绿色列是当前持股比例下实际采用的方法。拖过阈值，看绿色列如何切换、两个方法的收益和账面差多少。</p>'
+  +bar("成本法账面",costBook,false)+bar("权益法账面",eqBook,true)
+  +'<table class="lab-compare"><thead><tr><th>对比项</th><th'+cc+'>成本法（控制）'+(zone==="control"?" ← 当前":"")+'</th>'
+  +'<th'+ec+'>权益法（联营/合营）'+(zone==="influence"?" ← 当前":"")+'</th></tr></thead><tbody>'
+  +'<tr><td>今年投资收益</td><td'+cc+'>'+fmtW(costIncome)+' 万元（分红份额 '+fmtW(div)+'×'+pct+'%）</td>'
+  +'<td'+ec+'>'+fmtW(eqIncome)+' 万元（净利润份额 '+fmtW(profit)+'×'+pct+'%）</td></tr>'
+  +'<tr><td>收到分红 '+fmtW(shareDiv)+' 万元</td><td'+cc+'>确认投资收益</td><td'+ec+'>冲减长投账面，不确认收益</td></tr>'
+  +'<tr><td>年末长投账面</td><td'+cc+'>'+fmtW(costBook)+' 万元（初始成本不变）</td>'
+  +'<td'+ec+'>'+fmtW(eqBook)+' 万元（'+fmtW(cost)+'＋'+fmtW(shareProfit)+'−'+fmtW(shareDiv)+'）</td></tr>'
+  +'<tr><td>一句话</td><td'+cc+'>存钱罐：拿出来才算赚</td><td'+ec+'>合伙开店：他赚了就有你一份</td></tr>'
+  +'</tbody></table>';
+}
+
+/* ===== 实验二：全册闪卡记忆 ===== */
+var FLASH=[
+[1,"计提坏账准备、存货跌价准备，体现哪条会计信息质量要求？","<b>谨慎性</b>：坏消息苗头可信就先记，好消息要等证据够硬。或有资产不能提前确认，也是同一条。"],
+[1,"融资租入的资产明明没买，为什么要入账？","<b>实质重于形式</b>：经济实质是控制了资产的使用权，就按自有资产确认，不看法律形式。"],
+[1,"资产确认的两个条件是什么？","① 与该资源有关的<b>经济利益很可能流入</b>企业；② 成本或价值能够<b>可靠计量</b>。缺一不可。"],
+[2,"可变现净值的公式？","<b>估计售价 − 至完工估计将发生的成本 − 估计销售费用和相关税费</b>。期末成本与可变现净值孰低计量。"],
+[2,"存货跌价准备转回的上限是多少？","转回金额<b>不超过原已计提的跌价准备</b>，转回后账面不能超过原成本。"],
+[2,"为执行销售合同持有的存货，可变现净值用哪个售价？","合同数量内用<b>合同价格</b>，超出合同数量的部分用<b>一般销售价格</b>，两部分分开比较。"],
+[3,"固定资产折旧的起止月份口诀？","<b>当月增加下月提，当月减少当月提</b>。和无形资产摊销正好相反，别记混。"],
+[3,"更新改造和日常修理，处理有什么不同？","更新改造：转入在建工程、<b>停折旧</b>，支出资本化；日常修理：<b>费用化</b>，不停折旧。"],
+[3,"固定资产出售与报废的净损益分别进哪？","出售、转让 → <b>资产处置损益</b>（影响营业利润）；报废、毁损 → <b>营业外收支</b>。"],
+[4,"无形资产摊销的起止月份？","<b>当月增加当月摊，当月减少当月不摊</b>，与固定资产正好反着。寿命不确定的不摊销，每年减值测试。"],
+[4,"内部研发支出什么时候能资本化？","研究阶段全部<b>费用化</b>；开发阶段同时满足<b>五条件</b>才资本化；无法区分研究与开发的，全部费用化。"],
+[4,"商誉是无形资产吗？","不是。商誉<b>不可辨认</b>，不属于无形资产，只在非同一控制企业合并中确认。"],
+[5,"公允价值模式的投资性房地产，折旧吗？涨跌进哪？","<b>不折旧、不摊销</b>；公允价值变动计入<b>公允价值变动损益</b>。租金仍计其他业务收入。"],
+[5,"投房计量模式能来回改吗？","成本模式 → 公允价值模式<b>可以</b>（差额调期初留存收益）；公允价值 → 成本<b>不可以</b>。防企业涨时用公允、跌时躲回成本。"],
+[5,"自用房地产转公允模式投房，涨了和跌了分别进哪？","转换日公允 > 账面：差额进<b>其他综合收益</b>；公允 < 账面：差额进<b>公允价值变动损益</b>。涨进权益、跌进损益，不对称。"],
+[6,"长投三关系对应什么方法？","控制（子公司）→ <b>成本法</b>；共同控制（合营）、重大影响（联营）→ <b>权益法</b>；三无 → <b>金融资产</b>。先判断关系，再定方法。"],
+[6,"权益法下被投资方宣告分红，分录怎么做？","借 应收股利，贷 <b>长期股权投资—损益调整</b>。冲减账面、<b>不确认投资收益</b>——收益在对方实现净利润时已按份额确认过。"],
+[6,"权益法初始成本小于应享有净资产公允价值份额，差额去哪？","调增长投账面，差额计入<b>营业外收入</b>（负商誉）；初始成本大于份额的，不调整，差额含在成本里（商誉）。"],
+[7,"可收回金额怎么确定？","<b>公允价值减处置费用</b>与<b>预计未来现金流量现值</b>两者取<b>高</b>者。账面高于它，高出部分提减值。"],
+[7,"本章长期资产减值能转回吗？","<b>一经计提，不得转回</b>。能转回的是存货跌价、坏账准备——选择题常拿来对比设陷阱。"],
+[7,"资产组减值损失先冲什么？","先冲减分摊至资产组的<b>商誉</b>账面，再按各资产账面比例分摊其余。"],
+[8,"金融资产三分类的两把尺子是什么？","<b>合同现金流量特征（SPPI）</b>＋<b>业务模式</b>（收取 / 出售 / 两者兼有）。SPPI＋收取 → 债权投资；SPPI＋收取出售 → 其他债权投资；其余 → 交易性金融资产。"],
+[8,"其他权益工具投资处置时，累计公允变动转去哪？","转入<b>留存收益</b>（盈余公积、未分配利润），<b>不进当期损益</b>。这是与股票投资最爱考的区别。"],
+[8,"交易性金融资产的交易费用进哪？重分类什么时候允许？","交易费用直接计入<b>投资收益</b>（当期损益），不进成本；金融资产重分类仅在<b>业务模式发生改变</b>时才允许。"],
+[9,"辞退福利进哪个科目？","全部计入<b>管理费用</b>，不按受益对象分摊——钱花了人走了，不产生未来产出。内退人员工资比照辞退福利。"],
+[9,"非货币性福利按什么计量？","按<b>公允价值</b>计量，并考虑增值税：自产产品发放视同销售确认收入、结转成本。"],
+[9,"设定提存计划与设定受益计划的区别？","提存计划<b>缴多少算多少</b>；受益计划要精算确定义务，确认净负债/净资产，重新计量进其他综合收益。"],
+[10,"权益结算与现金结算股份支付的计量区别？","权益结算按<b>授予日公允价值</b>定价、以后不回头；现金结算每期按公允价值<b>重新计量负债</b>，变动进损益。"],
+[10,"市场条件没达到，还确认股份支付费用吗？","只要服务期满，<b>照样确认</b>——市场条件只影响授予日公允价值；非市场业绩条件没达到，才冲回已确认费用。"],
+[10,"权益结算等待期每期的分录？","借 管理费用等，贷 <b>资本公积—其他资本公积</b>；行权时转股本与资本公积—股本溢价。"],
+[11,"借款费用开始资本化的三条件？","资产支出已发生、借款费用已发生、建造或生产活动已开始——<b>三者同时满足</b>才开始。"],
+[11,"专门借款资本化金额怎么算？","<b>实际利息 − 闲置资金投资收益</b>。一般借款用累计资产支出加权平均数 × 资本化率。"],
+[11,"什么情况下暂停资本化？","非正常中断连续超过 <b>3 个月</b>暂停；雨季等正常中断不停。"],
+[12,"确认预计负债的三个条件？","① <b>现时义务</b>；② <b>很可能</b>（概率 > 50%）导致经济利益流出；③ 金额能<b>可靠计量</b>。"],
+[12,"预期能拿到的补偿款怎么处理？","基本确定收到时<b>单独确认资产</b>（其他应收款），金额不超过预计负债账面，<b>不能直接抵减负债</b>。"],
+[12,"亏损合同先做什么、再做什么？","先看标的资产提<b>减值</b>，再就预计亏损超过减值的部分确认<b>预计负债</b>。"],
+[13,"收入五步法是哪五步？","识别合同 → 识别单项履约义务 → 确定交易价格 → 分摊至各义务 → 履约时确认收入。"],
+[13,"时段确认收入的三个条件（满足其一）？","① 履约时客户即取得并消耗经济利益；② 客户控制在建商品；③ 商品无替代用途且有权就已完成部分收款。"],
+[13,"合同资产与应收账款怎么区分？","收款权<b>只取决于时间流逝</b>的是应收账款；还附其他条件（如先交另一件商品）的是合同资产。"],
+[14,"与资产相关的政府补助（总额法）怎么记？","先记<b>递延收益</b>，在资产使用寿命内分期转入<b>其他收益</b>；净额法则冲减资产账面价值。"],
+[14,"政府补助进其他收益还是营业外收入？","与<b>日常活动</b>相关 → 其他收益（或冲减成本费用）；与日常活动无关 → <b>营业外收入</b>。"],
+[14,"哪些政府给的钱不算政府补助？","政府作为<b>股东的资本投入</b>、政府<b>购买商品或服务</b>的对价，都不是补助——补助必须无偿。"],
+[15,"补价比例多少以内才算非货币性资产交换？","补价占整个交换金额比例<b>低于 25%</b>。达到或超过 25% 的，按货币性交易处理。"],
+[15,"按公允价值计量换入资产的两个条件？","交换具有<b>商业实质</b>，且换入或换出资产公允价值能<b>可靠计量</b>；否则按账面价值计量、不确认损益。"],
+[15,"什么是商业实质？","换完之后未来现金流量的<b>时间、金额、风险</b>真的变了。互换几乎相同的资产没有商业实质，防靠互换造利润。"],
+[16,"债务重组差额计入哪个科目？","<b>投资收益</b>，不再是营业外收支——新准则的高频改动点。"],
+[16,"债权人受让资产按什么入账？","按受让资产的<b>公允价值</b>入账（另加相关税费），放弃债权公允与账面的差额计投资收益。"],
+[16,"债务人以资产抵债的收益怎么算？","清偿债务账面价值 − 转让资产账面价值（或权益工具公允价值），差额计<b>投资收益</b>。"],
+[17,"资产账面 > 计税基础，产生什么？","<b>应纳税暂时性差异</b> → 确认<b>递延所得税负债</b>：今年少交的税，以后要补。"],
+[17,"资产账面 < 计税基础，产生什么？确认有限制吗？","<b>可抵扣暂时性差异</b> → 确认<b>递延所得税资产</b>，但以未来很可能取得足够应纳税所得额为限。"],
+[17,"永久性差异产生递延所得税吗？递延用哪个税率？","永久性差异（如罚款不许扣除）<b>不产生</b>递延；递延所得税按<b>转回期间适用税率</b>计量，税率变了要调整。"],
+[18,"期末哪些外币项目要按即期汇率调整？","<b>货币性项目</b>（应收、应付、借款、银行存款等）按期末即期汇率调整，汇兑差额进损益。"],
+[18,"预收、预付账款期末调汇率吗？","不调。它们以商品、劳务结算，是<b>非货币性项目</b>，守住入账时汇率——判断题高频坑。"],
+[18,"境外经营财务报表折算差额进哪？","进<b>其他综合收益</b>，处置境外经营时转入当期损益。"],
+[19,"租赁负债与使用权资产初始怎么计量？","租赁负债 = 租赁付款额的<b>现值</b>；使用权资产 = 负债 + 初始直接费用 + 预付租金 + 复原成本现值等。"],
+[19,"每期租赁利息怎么算？分布有什么特点？","利息 = 期初租赁负债 × 折现率，<b>前高后低</b>；加上直线法折旧，总费用前高后低。"],
+[19,"哪些租赁可以豁免上表？","<b>短期租赁</b>（≤12 个月）和<b>低价值资产租赁</b>，租金在租赁期内直线计入费用。"],
+[20,"划分为持有待售的两个条件？","在当前状况下<b>可立即出售</b>，且出售<b>极可能</b>在一年内完成。"],
+[20,"持有待售资产怎么计量？还折旧吗？","按账面与<b>公允价值减出售费用净额孰低</b>计量，划分后<b>停止折旧摊销</b>。"],
+[20,"持有待售资产的减值能转回吗？","能转回（上限为原计提额），与第 7 章长期资产减值不得转回形成对比。"],
+[21,"同一控制与非同一控制合并的初始计量区别？","同一控制按被合并方<b>净资产账面份额</b>，差额调资本公积；非同一控制按<b>公允价值</b>，差额确认商誉或营业外收入。"],
+[21,"合并报表为什么要抵销内部交易未实现利润？","集团内部买卖没卖给外人，利润没真正实现，必须抵销——顺流、逆流都抵，逆流还要分给少数股东。"],
+[21,"处置子公司部分股权但不丧失控制，差额进哪？","属于<b>权益性交易</b>，差额调整<b>资本公积</b>（不足冲留存收益），不确认投资收益。"],
+[22,"财务报表列报的「不得抵销」指什么？","资产与负债、收入与费用<b>不得相互抵销</b>（准则另有规定的除外），要按总额列报。"],
+[22,"现金流量表三大活动？","<b>经营、投资、筹资</b>。补充资料用间接法把净利润调节为经营活动现金流量。"],
+[22,"基本每股收益怎么算？","归属于普通股股东的<b>净利润 ÷ 发行在外普通股加权平均数</b>；送股、转增要追溯重述。"],
+[23,"会计政策变更与估计变更分别用什么方法？","政策变更<b>追溯调整</b>（调期初留存收益）；估计变更<b>未来适用</b>，不追溯。"],
+[23,"折旧方法变更、投房成本转公允，分别是什么变更？","折旧方法变更是<b>估计变更</b>；投房计量模式变更是<b>政策变更</b>。难以区分的按估计变更处理。"],
+[23,"重要前期差错怎么更正？","<b>追溯重述法</b>：调整发现当期期初留存收益及报表相关项目比较数据。"],
+[24,"日后事项调整与非调整的分界？","报表日<b>已存在</b>的情况在日后得到证实 → 调整事项；日后<b>新发生</b>的 → 非调整事项，只披露。"],
+[24,"资产负债表日后宣告分派现金股利，是调整事项吗？","不是。股利义务在宣告时才产生，属于<b>非调整事项</b>，只披露不确认负债。"],
+[24,"日后事项期间指哪段时间？","资产负债表日后至<b>财务报告批准报出日</b>之间。"],
+[25,"政府会计的「双功能、双基础、双报告」？","财务会计（<b>权责发生制</b>）出财务报告，预算会计（<b>收付实现制</b>）出决算报告，同一单位两套账。"],
+[25,"什么是平行记账？","纳入预算管理的现金收支，财务会计与预算会计<b>同时记账</b>；不涉及预算现金的只记财务会计。"],
+[25,"财政拨款收入与财政拨款预算收入的区别？","前者是<b>财务会计</b>科目（权责发生制），后者是<b>预算会计</b>科目（收付实现制），收到拨款时平行记账。"],
+[26,"限定性净资产与非限定性净资产怎么转化？","捐款人指定用途的记<b>限定性</b>；用途实现、限制解除时，转入<b>非限定性</b>。"],
+[26,"民间非营利组织有所有者权益和利润吗？报表有哪些？","没有。报表是<b>资产负债表、业务活动表、现金流量表</b>，结余叫净资产变动。"],
+[26,"接受捐赠的资产按什么入账？","按<b>公允价值</b>；公允价值无法可靠取得的，按<b>名义金额</b>入账并在附注披露。"]
+];
+var CH_TITLES={1:"总论",2:"存货",3:"固定资产",4:"无形资产",5:"投资性房地产",6:"长期股权投资和合营安排",7:"资产减值",8:"金融资产和金融负债",9:"职工薪酬",10:"股份支付",11:"借款费用",12:"或有事项",13:"收入",14:"政府补助",15:"非货币性资产交换",16:"债务重组",17:"所得税费用",18:"外币折算",19:"租赁",20:"持有待售",21:"企业合并与合并财务报表",22:"财务报告",23:"会计政策、估计变更和差错更正",24:"资产负债表日后事项",25:"政府会计",26:"民间非营利组织会计"};
+var fcState={deck:[],pos:0,flipped:false,marks:{},filter:"all",finished:false}; try{fcState.marks=JSON.parse(localStorage.getItem("acct-flash")||"{}");}catch(e){fcState.marks={};}
+function fcDeckFor(filter){
+ var idx=[];
+ FLASH.forEach(function(c,i){
+  if(filter==="all")idx.push(i);
+  else if(filter==="review"){if(fcState.marks[i]==="dont")idx.push(i);}
+  else if(c[0]===+filter)idx.push(i);
+ });
+ return idx;
+}
+function buildCards(){
+ var el=document.querySelector('[data-lab-panel="cards"]');
+ var opts='<option value="all">全部 26 章 · '+FLASH.length+' 张</option><option value="review">只练复习队列（还不会的）</option>';
+ for(var n=1;n<=26;n++)opts+='<option value="'+n+'">第 '+n+' 章 · '+CH_TITLES[n]+'</option>';
+ el.innerHTML='<h3>闪卡记忆 · 全册 26 章</h3>'
+ +'<p class="lab-intro">每章 3 张核心卡：分录口诀与判断陷阱。用法是<b>先在心里说出答案，再点卡片翻面</b>对答案，然后诚实标记「会了 / 还不会」——「还不会」的自动进复习队列，练到队列清空为止。</p>'
+ +'<div class="fc-toolbar"><label style="font-size:14px;font-weight:700">范围 <select id="fcFilter" aria-label="闪卡范围">'+opts+'</select></label>'
+ +'<span class="fc-progress" id="fcProgress"></span></div>'
+ +'<div id="fcStage"></div>'
+ +'<p class="lab-note">进度保存在这台设备的浏览器里，关掉页面重新打开还在，复习队列不会丢。</p>';
+ document.getElementById("fcFilter").addEventListener("change",function(e){
+  fcState.filter=e.target.value;fcRestart(false);
+ });
+ fcRestart(false);
+}
+function fcRestart(shuffle){
+ fcState.deck=fcDeckFor(fcState.filter);
+ if(shuffle)for(var i=fcState.deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=fcState.deck[i];fcState.deck[i]=fcState.deck[j];fcState.deck[j]=t;}
+ fcState.pos=0;fcState.flipped=false;fcState.finished=false;
+ renderCard();
+}
+function fcSetChapter(chId){
+ var sel=document.getElementById("fcFilter");
+ if(!sel)return;
+ fcState.filter=String(chId);sel.value=String(chId);fcRestart(false);
+}
+function fcCounts(){
+ var know=0,dont=0;
+ Object.keys(fcState.marks).forEach(function(k){if(fcState.marks[k]==="know")know++;else dont++;});
+ return {know:know,dont:dont};
+}
+function renderCard(){
+ var stage=document.getElementById("fcStage");if(!stage)return;
+ var c=fcCounts();
+ document.getElementById("fcProgress").innerHTML='已会 <b>'+c.know+'</b> / '+FLASH.length+' 张 · 复习队列 <b>'+c.dont+'</b> 张';
+ if(!fcState.deck.length){
+  stage.innerHTML='<div class="fc-done"><div class="big">'+(fcState.filter==="review"?"复习队列是空的":"这一组没有卡片")+'</div>'
+   +(fcState.filter==="review"?"标记「还不会」的卡会出现在这里。现在没有，说明都过关了，去刷全册吧。":"换个范围试试。")
+   +'<div class="fc-nav"><button type="button" id="fcGoAll">刷全册 '+FLASH.length+' 张</button></div></div>';
+  document.getElementById("fcGoAll").onclick=function(){
+   fcState.filter="all";document.getElementById("fcFilter").value="all";fcRestart(false);};
+  return;
+ }
+ if(fcState.finished){
+  var inDeckDont=fcState.deck.filter(function(i){return fcState.marks[i]==="dont";}).length;
+  stage.innerHTML='<div class="fc-done"><div class="big">这一轮刷完了</div>'
+   +'本组 '+fcState.deck.length+' 张，其中还不会 <b>'+inDeckDont+'</b> 张已进复习队列。<br>'
+   +(inDeckDont?"趁热打铁，马上把还不会的再过一遍，记忆效果最好。":"全部会了，这一组的口诀已经长在脑子里了。")
+   +'<div class="fc-nav">'
+   +(inDeckDont?'<button type="button" id="fcGoReview">只练还不会的 '+inDeckDont+' 张</button>':"")
+   +'<button type="button" id="fcAgain">再刷一轮（打乱）</button>'
+   +'<button type="button" id="fcReset">重置全部进度</button></div></div>';
+  var gr=document.getElementById("fcGoReview");
+  if(gr)gr.onclick=function(){fcState.filter="review";document.getElementById("fcFilter").value="review";fcRestart(false);};
+  document.getElementById("fcAgain").onclick=function(){fcRestart(true);};
+  document.getElementById("fcReset").onclick=function(){fcState.marks={}; try{localStorage.removeItem("acct-flash");}catch(e){} fcRestart(false);};
+  return;
+ }
+ var idx=fcState.deck[fcState.pos],card=FLASH[idx];
+ var mark=fcState.marks[idx];
+ stage.innerHTML='<p style="text-align:center;color:var(--muted);font-size:13.5px;margin:0 0 8px">第 '+(fcState.pos+1)+' / '+fcState.deck.length+' 张'
+  +(mark==="know"?' · <span style="color:var(--green);font-weight:700">已标记会了</span>':mark==="dont"?' · <span style="color:var(--red);font-weight:700">在复习队列</span>':"")+'</p>'
+ +'<div class="fc'+(fcState.flipped?" flipped":"")+'" id="fcCard" role="button" tabindex="0" aria-label="闪卡，点击翻面">'
+ +'<div class="fc-inner">'
+ +'<div class="fc-face fc-front"><div class="fc-ch">第 '+card[0]+' 章 · '+CH_TITLES[card[0]]+'</div>'
+ +'<div class="fc-q">'+card[1]+'</div><div class="fc-tip">先在心里说出答案，再点卡片翻面 →</div></div>'
+ +'<div class="fc-face fc-back"><div class="fc-ch">答案 · 第 '+card[0]+' 章</div>'
+ +'<div class="fc-a">'+card[2]+'</div><div class="fc-tip"><a href="#/ch/'+card[0]+'">回第 '+card[0]+' 章看详细讲解</a></div></div>'
+ +'</div></div>'
+ +'<div class="fc-actions">'
+ +'<button type="button" class="fc-dont" id="fcDont" '+(fcState.flipped?"":"disabled")+'>还不会 · 进复习队列</button>'
+ +'<button type="button" class="fc-know" id="fcKnow" '+(fcState.flipped?"":"disabled")+'>会了 ✓</button></div>'
+ +'<div class="fc-nav"><button type="button" id="fcPrev" '+(fcState.pos===0?"disabled":"")+'>← 上一张</button>'
+ +'<button type="button" id="fcFlip">'+(fcState.flipped?"翻回正面":"翻面看答案")+'</button>'
+ +'<button type="button" id="fcNext">下一张 →</button>'
+ +'<button type="button" id="fcShuffle">打乱顺序</button></div>';
+ function flip(){fcState.flipped=!fcState.flipped;renderCard();}
+ document.getElementById("fcCard").onclick=function(e){
+  if(e.target.closest&&e.target.closest("a"))return;flip();};
+ document.getElementById("fcCard").onkeydown=function(e){
+  if(e.key==="Enter"||e.key===" "){e.preventDefault();flip();}};
+ document.getElementById("fcFlip").onclick=flip;
+ function markAndNext(m){
+  fcState.marks[idx]=m; try{localStorage.setItem("acct-flash",JSON.stringify(fcState.marks));}catch(e){}
+  if(fcState.pos>=fcState.deck.length-1)fcState.finished=true;
+  else{fcState.pos++;fcState.flipped=false;}
+  renderCard();
+ }
+ document.getElementById("fcKnow").onclick=function(){markAndNext("know");};
+ document.getElementById("fcDont").onclick=function(){markAndNext("dont");};
+ document.getElementById("fcPrev").onclick=function(){
+  if(fcState.pos>0){fcState.pos--;fcState.flipped=false;renderCard();}};
+ document.getElementById("fcNext").onclick=function(){
+  if(fcState.pos>=fcState.deck.length-1)fcState.finished=true;
+  else{fcState.pos++;fcState.flipped=false;}
+  renderCard();};
+ document.getElementById("fcShuffle").onclick=function(){fcRestart(true);};
+}
+
+/* ===== 实验三：第 8 章金融资产分类判断器 ===== */
+var faState={kind:"debt",sppi:null,mode:null,trade:null};
+function buildFinAsset(){
+ var el=document.querySelector('[data-lab-panel="finasset"]');
+ el.innerHTML='<h3>金融资产分类判断器 · 第 8 章</h3>'
+ +'<p class="lab-intro">分类只问两个问题：<b>合同现金流长什么样（SPPI）</b>、<b>企业打算怎么管它（业务模式）</b>。按顺序点选，结论和后续计量实时出现。试着只改业务模式，看同一张债券如何换口袋。</p>'
+ +'<div class="lab-grid"><div>'
+ +'<div class="lab-ctl"><label>第一步：买的是什么？</label><div class="seg" id="faKind">'
+ +'<button type="button" data-v="debt" aria-pressed="true">债务工具<small>债券、贷款等</small></button>'
+ +'<button type="button" data-v="equity" aria-pressed="false">权益工具<small>股票等</small></button></div></div>'
+ +'<div id="faDebtQ">'
+ +'<div class="lab-ctl"><label>第二步：合同现金流量是否仅为本金和利息（SPPI）？</label><div class="seg" id="faSppi">'
+ +'<button type="button" data-v="yes" aria-pressed="false">是<small>普通债券：到期还本、按票面付息</small></button>'
+ +'<button type="button" data-v="no" aria-pressed="false">否<small>可转债、与股价/商品价格挂钩等</small></button></div></div>'
+ +'<div class="lab-ctl"><label>第三步：企业的业务模式是？</label><div class="seg" id="faMode">'
+ +'<button type="button" data-v="collect" aria-pressed="false">收取合同现金流<small>持有到期收本息</small></button>'
+ +'<button type="button" data-v="both" aria-pressed="false">收取＋出售<small>两者兼有</small></button>'
+ +'<button type="button" data-v="sell" aria-pressed="false">出售赚差价<small>短期交易</small></button></div></div>'
+ +'</div>'
+ +'<div id="faEquityQ" hidden>'
+ +'<div class="lab-ctl"><label>第二步：持有目的是？</label><div class="seg" id="faTrade">'
+ +'<button type="button" data-v="trade" aria-pressed="false">短期交易<small>炒短线赚差价</small></button>'
+ +'<button type="button" data-v="hold" aria-pressed="false">非交易目的<small>长期持有、战略投资</small></button></div></div>'
+ +'</div>'
+ +'</div><div><div class="verdict" id="faVerdict"></div><div class="lab-out" id="faOut"></div></div></div>'
+ +'<p class="lab-note">记住顺序：先看 SPPI，不过关直接进交易性金融资产，业务模式再好也没用；SPPI 过关后，才由业务模式在「摊余成本 / 其他债权投资 / 交易性」之间分。重分类仅在业务模式改变时允许，不能随心所欲换口袋。</p>';
+ function seg(id,key,after){
+  document.querySelectorAll("#"+id+" button").forEach(function(b){
+   b.onclick=function(){
+    faState[key]=b.getAttribute("data-v");
+    document.querySelectorAll("#"+id+" button").forEach(function(x){
+     x.setAttribute("aria-pressed",x===b?"true":"false");});
+    if(after)after();
+    updateFinAsset();
+   };
+  });
+ }
+ seg("faKind","kind",function(){
+  document.getElementById("faDebtQ").hidden=faState.kind!=="debt";
+  document.getElementById("faEquityQ").hidden=faState.kind!=="equity";
+ });
+ seg("faSppi","sppi");seg("faMode","mode");seg("faTrade","trade");
+ updateFinAsset();
+}
+function updateFinAsset(){
+ var v=document.getElementById("faVerdict"),o=document.getElementById("faOut");
+ var title,rows;
+ if(faState.kind==="equity"){
+  if(!faState.trade){v.innerHTML='<div class="v-rel">权益工具</div><p>再选一步持有目的：股票没有 SPPI 一说，默认按公允价值计量且变动计入当期损益，非交易目的的可指定为其他权益工具投资。</p>';o.innerHTML="等待选择……";return;}
+  if(faState.trade==="trade"){title="交易性金融资产（FVTPL）";
+   rows=[["后续计量","公允价值计量，变动计入<b>公允价值变动损益</b>"],["股利","宣告时确认<b>投资收益</b>"],["交易费用","直接计入<b>投资收益</b>"],["处置","差额计投资收益，结转公允价值变动损益"]];}
+  else{title="其他权益工具投资（指定 FVOCI）";
+   rows=[["后续计量","公允价值计量，变动计入<b>其他综合收益</b>"],["股利","宣告时确认<b>投资收益</b>（不代表收回成本的除外）"],["交易费用","计入<b>初始成本</b>"],["处置","累计其他综合收益转入<b>留存收益</b>，永不进损益；指定后不可撤销"]];}
+ }else{
+  if(!faState.sppi){v.innerHTML='<div class="v-rel">先过 SPPI 这一关</div><p>合同现金流是不是「本金＋以未偿付本金为基础的利息」这种简单结构？选完再看业务模式。</p>';o.innerHTML="等待选择……";return;}
+  if(faState.sppi==="no"){title="交易性金融资产（FVTPL）";
+   rows=[["为什么","SPPI 不通过：现金流里混了股价、商品价格等风险，不是单纯的借贷关系，业务模式再保守也只能进这一类"],["后续计量","公允价值计量，变动计入<b>公允价值变动损益</b>"],["利息/股利","确认<b>投资收益</b>"],["减值","不计提预期信用损失（公允价值已反映）"]];}
+  else if(!faState.mode){v.innerHTML='<div class="v-rel">SPPI 通过 ✓</div><p>合同现金流是纯粹的本金＋利息。接下来由业务模式决定放哪个口袋：收取、收取＋出售、还是出售。</p>';o.innerHTML="等待选择业务模式……";return;}
+  else if(faState.mode==="collect"){title="债权投资（摊余成本）";
+   rows=[["后续计量","<b>摊余成本</b>计量，按实际利率法确认利息收入，市价涨跌不看"],["利息","借 应收利息，贷 投资收益（摊余成本×实际利率），差额摊销利息调整"],["减值","预期信用损失三阶段模型，计提<b>信用减值损失</b>"],["处置","差额计<b>投资收益</b>"]];}
+  else if(faState.mode==="both"){title="其他债权投资（FVOCI）";
+   rows=[["后续计量","<b>公允价值</b>计量，变动计入<b>其他综合收益</b>"],["利息","与债权投资一样按实际利率法确认<b>投资收益</b>"],["减值","预期信用损失计入损益，同时调其他综合收益（不减账面）"],["处置","累计其他综合收益转入<b>投资收益</b>（与股票版不同！）"]];}
+  else{title="交易性金融资产（FVTPL）";
+   rows=[["为什么","SPPI 虽通过，但业务模式是出售赚差价——管法决定口袋"],["后续计量","公允价值计量，变动计入<b>公允价值变动损益</b>"],["利息","确认<b>投资收益</b>"],["交易费用","直接计入<b>投资收益</b>"]];}
+ }
+ v.innerHTML='<div class="v-rel">'+title+'</div><p>分类结论如上，后续计量跟着分类走——考试先定分类，再写分录。</p>';
+ o.innerHTML=rows.map(function(r){return "<b>"+r[0]+"：</b>"+r[1];}).join("<br>");
+}
+
+/* ===== 实验四：第 17 章暂时性差异模拟器 ===== */
+var taxState={kind:"asset",book:600,base:1000,rate:25};
+function buildTax(){
+ var el=document.querySelector('[data-lab-panel="tax"]');
+ el.innerHTML='<h3>暂时性差异模拟器 · 第 17 章</h3>'
+ +'<p class="lab-intro">递延所得税只来自一件事：<b>账面价值与计税基础不一样</b>。拖动两个滑杆把它们拉开，看差异性质和递延所得税资产/负债如何产生；再切换资产/负债，看方向为什么反着。</p>'
+ +'<div class="preset-row" aria-label="典型场景">'
+ +'<button type="button" data-preset="inv">场景：存货提跌价</button>'
+ +'<button type="button" data-preset="fv">场景：交易性金融资产涨价</button>'
+ +'<button type="button" data-preset="prov">场景：计提预计负债</button>'
+ +'<button type="button" data-preset="adv">场景：预收账款</button></div>'
+ +'<div class="lab-grid"><div>'
+ +'<div class="lab-ctl"><label>这是什么项目？</label><div class="seg" id="taxKind">'
+ +'<button type="button" data-v="asset" aria-pressed="true">资产<small>存货、固定资产、金融资产…</small></button>'
+ +'<button type="button" data-v="liab" aria-pressed="false">负债<small>预计负债、预收账款…</small></button></div></div>'
+ +'<div class="lab-ctl"><label for="taxBook">账面价值 <span class="val" id="taxBookVal"></span></label>'
+ +'<input type="range" class="lab-range" id="taxBook" min="0" max="1500" step="10" value="600" aria-label="账面价值"></div>'
+ +'<div class="lab-ctl"><label for="taxBase">计税基础 <span class="val" id="taxBaseVal"></span></label>'
+ +'<input type="range" class="lab-range" id="taxBase" min="0" max="1500" step="10" value="1000" aria-label="计税基础">'
+ +'<div class="hint">资产计税基础＝未来可税前扣除金额；负债计税基础＝账面价值 − 未来可扣除金额。</div></div>'
+ +'<div class="lab-ctl"><label for="taxRate">所得税税率 <span class="val" id="taxRateVal"></span></label>'
+ +'<input type="range" class="lab-range" id="taxRate" min="5" max="40" step="1" value="25" aria-label="所得税税率"></div>'
+ +'</div><div><div class="verdict" id="taxVerdict"></div><div class="lab-out" id="taxOut"></div></div></div>'
+ +'<p class="lab-note">口诀：资产账面高 → 以后多交税 → 递延所得税负债；资产账面低 → 以后少交税 → 递延所得税资产。负债正好反过来。永久性差异（罚款、免税收入）账面与计税基础不产生暂时性差异，不确认递延。</p>';
+ document.querySelectorAll("#taxKind button").forEach(function(b){
+  b.onclick=function(){
+   taxState.kind=b.getAttribute("data-v");
+   document.querySelectorAll("#taxKind button").forEach(function(x){
+    x.setAttribute("aria-pressed",x===b?"true":"false");});
+   updateTax();
+  };
+ });
+ ["taxBook","taxBase","taxRate"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",updateTax);
+ });
+ var PRESETS={inv:["asset",600,1000],fv:["asset",1200,1000],prov:["liab",300,0],adv:["liab",200,0]};
+ document.querySelectorAll("[data-preset]").forEach(function(b){
+  b.onclick=function(){
+   var p=PRESETS[b.getAttribute("data-preset")];
+   taxState.kind=p[0];
+   document.querySelectorAll("#taxKind button").forEach(function(x){
+    x.setAttribute("aria-pressed",x.getAttribute("data-v")===p[0]?"true":"false");});
+   document.getElementById("taxBook").value=p[1];
+   document.getElementById("taxBase").value=p[2];
+   updateTax();
+  };
+ });
+ updateTax();
+}
+function updateTax(){
+ var book=+document.getElementById("taxBook").value;
+ var base=+document.getElementById("taxBase").value;
+ var rate=+document.getElementById("taxRate").value;
+ document.getElementById("taxBookVal").textContent=fmtW(book)+" 万元";
+ document.getElementById("taxBaseVal").textContent=fmtW(base)+" 万元";
+ document.getElementById("taxRateVal").textContent=rate+"%";
+ var diff=book-base, amt=Math.abs(diff)*rate/100;
+ var v=document.getElementById("taxVerdict"),o=document.getElementById("taxOut");
+ var maxV=Math.max(book,base,1);
+ function bar(label,val,alt){
+  return '<div class="bar-row"><span>'+label+'</span><span class="bar-track"><span class="bar-fill'+(alt?" alt":"")
+   +'" style="display:block;width:'+(val/maxV*100)+'%"></span></span><span class="bar-num">'+fmtW(val)+' 万</span></div>';
+ }
+ var bars=bar("账面价值",book,false)+bar("计税基础",base,true);
+ if(diff===0){
+  v.innerHTML='<div class="v-rel">无暂时性差异</div><p>账面价值等于计税基础，会计和税法这本账对齐了，不确认递延所得税。把滑杆拉开试试。</p>';
+  o.innerHTML=bars;return;
+ }
+ var taxable=taxState.kind==="asset"?diff>0:diff<0;
+ var kindName=taxState.kind==="asset"?"资产":"负债";
+ var cmp=diff>0?"账面价值高于计税基础":"账面价值低于计税基础";
+ if(taxable){
+  v.innerHTML='<div class="v-rel">应纳税暂时性差异 '+fmtW(Math.abs(diff))+' 万元</div>'
+   +'<div class="v-method">确认 <b>递延所得税负债 '+fmtW(amt)+' 万元</b>（'+fmtW(Math.abs(diff))+'×'+rate+'%）</div>'
+   +'<p>'+kindName+cmp+'：未来收回/清偿时应纳税所得额会变大，相当于<b>今年少交的税以后要补</b>，先记一笔负债。</p>';
+  o.innerHTML=bars+'分录：<span class="dr">借</span> 所得税费用 '+fmtW(amt)+'　<span class="cr">贷</span> 递延所得税负债 '+fmtW(amt);
+ }else{
+  v.innerHTML='<div class="v-rel">可抵扣暂时性差异 '+fmtW(Math.abs(diff))+' 万元</div>'
+   +'<div class="v-method">确认 <b>递延所得税资产 '+fmtW(amt)+' 万元</b>（'+fmtW(Math.abs(diff))+'×'+rate+'%）</div>'
+   +'<p>'+kindName+cmp+'：未来可税前扣除的金额更大，相当于<b>今年多交的税以后能抵</b>，先记一笔资产。注意：以未来很可能取得足够应纳税所得额为限确认。</p>';
+  o.innerHTML=bars+'分录：<span class="dr">借</span> 递延所得税资产 '+fmtW(amt)+'　<span class="cr">贷</span> 所得税费用 '+fmtW(amt);
+ }
+}
+
+/* ===== 实验五：第 19 章租赁负债现值模拟 ===== */
+function buildLease(){
+ var el=document.querySelector('[data-lab-panel="lease"]');
+ el.innerHTML='<h3>租赁负债现值模拟 · 第 19 章</h3>'
+ +'<p class="lab-intro">承租人先把未来每期付款<b>折现</b>成租赁负债，同时确认等额使用权资产；之后每期利息按期初负债乘折现率，<b>前高后低</b>。调一调付款、年限和折现率，看现值和利息分布怎么变。</p>'
+ +'<div class="lab-grid"><div>'
+ +'<div class="lab-ctl"><label for="lsPay">每年付款额 <span class="val" id="lsPayVal"></span></label>'
+ +'<input type="range" class="lab-range" id="lsPay" min="10" max="500" step="10" value="100" aria-label="每年付款额"></div>'
+ +'<div class="lab-ctl"><label for="lsYears">租赁期 <span class="val" id="lsYearsVal"></span></label>'
+ +'<input type="range" class="lab-range" id="lsYears" min="1" max="15" step="1" value="5" aria-label="租赁年限"></div>'
+ +'<div class="lab-ctl"><label for="lsRate">折现率（租赁内含利率/增量借款利率） <span class="val" id="lsRateVal"></span></label>'
+ +'<input type="range" class="lab-range" id="lsRate" min="0" max="15" step="0.5" value="6" aria-label="折现率"></div>'
+ +'<div class="lab-ctl"><label>付款时点</label><div class="seg" id="lsWhen">'
+ +'<button type="button" data-v="end" aria-pressed="true">每年年末付</button>'
+ +'<button type="button" data-v="begin" aria-pressed="false">每年年初付</button></div></div>'
+ +'</div><div><div class="verdict" id="lsVerdict"></div><div class="lab-out" id="lsOut"></div></div></div>'
+ +'<div id="lsSched"></div>'
+ +'<p class="lab-note">初始分录：借 使用权资产（现值＋初始直接费用等），贷 租赁负债（现值）。每期：借 财务费用（期初负债×折现率）、租赁负债（付款−利息），贷 银行存款；使用权资产通常按直线法折旧。折现率越高，现值越低、总利息越高——拖到 0% 看看，现值就等于付款总额。</p>';
+ ["lsPay","lsYears","lsRate"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",updateLease);
+ });
+ document.querySelectorAll("#lsWhen button").forEach(function(b){
+  b.onclick=function(){
+   document.querySelectorAll("#lsWhen button").forEach(function(x){
+    x.setAttribute("aria-pressed",x===b?"true":"false");});
+   updateLease();
+  };
+ });
+ updateLease();
+}
+function updateLease(){
+ var pay=+document.getElementById("lsPay").value;
+ var years=+document.getElementById("lsYears").value;
+ var rate=+document.getElementById("lsRate").value/100;
+ var begin=document.querySelector('#lsWhen button[aria-pressed="true"]').getAttribute("data-v")==="begin";
+ document.getElementById("lsPayVal").textContent=fmtW(pay)+" 万元/年";
+ document.getElementById("lsYearsVal").textContent=years+" 年";
+ document.getElementById("lsRateVal").textContent=(rate*100)+"%";
+ var pv=rate===0?pay*years:pay*(1-Math.pow(1+rate,-years))/rate*(begin?1+rate:1);
+ var total=pay*years, interest=total-pv;
+ document.getElementById("lsVerdict").innerHTML='<div class="v-rel">租赁负债（现值）'+fmtW(pv)+' 万元</div>'
+  +'<div class="v-method">使用权资产初始入账 ≈ <b>'+fmtW(pv)+' 万元</b>（未含初始直接费用等）</div>'
+  +'<p>付款总额 '+fmtW(total)+' 万元，其中本金 '+fmtW(pv)+' 万元、利息合计 '+fmtW(interest)+' 万元。直线法年折旧约 '+fmtW(pv/years)+' 万元，加上前高后低的利息，总费用前几年更高。</p>';
+ document.getElementById("lsOut").innerHTML='<div class="legend"><span><i style="background:var(--teal)"></i>本金（现值）'+fmtW(pv)+' 万</span>'
+  +'<span><i style="background:var(--red)"></i>利息合计 '+fmtW(interest)+' 万</span></div>'
+  +'<div class="stack"><div class="st-pri" style="width:'+(pv/total*100)+'%"></div>'
+  +'<div class="st-int" style="width:'+(interest/total*100)+'%"></div></div>'
+  +'每期付款 '+fmtW(pay)+' 万元 = 当期利息 + 偿还本金，利息逐期减少、本金逐期增加。';
+ var bal=pv,rows='<div class="sched"><div class="sched-row head"><span>年</span><span>期初负债</span><span>利息费用</span><span>偿还本金</span><span>期末负债</span></div>';
+ for(var y=1;y<=years;y++){
+  var intr,pri;
+  if(begin&&y===1){intr=0;pri=pay;}
+  else{intr=bal*rate;pri=pay-intr;}
+  if(y===years){pri=bal;intr=pay-pri;}
+  var end=bal-pri;
+  rows+='<div class="sched-row"><span>第'+y+'年</span><span>'+fmtW(bal)+'</span><span>'+fmtW(intr)+'</span><span>'+fmtW(pri)+'</span><span>'+fmtW(end)+'</span></div>';
+  bal=end;
+ }
+ rows+='</div>';
+ document.getElementById("lsSched").innerHTML='<h4 style="margin:20px 0 2px;font-size:16px">逐年摊销表（万元）</h4>'+rows;
+}
+var LAB_BUILD={equity:buildEquity,cards:buildCards,finasset:buildFinAsset,tax:buildTax,lease:buildLease};
+
+
 renderDirectory();
 route();
 window.addEventListener("hashchange",route);
