@@ -512,6 +512,81 @@ input[type=range].lab-range::-moz-range-thumb{width:28px;height:28px;border-radi
   .lab-tab{flex:1 1 42%;padding:10px 8px;font-size:14px}
   .sched-row{grid-template-columns:36px 1fr 1fr 1fr 1fr;font-size:12px}
 }
+
+/* ===== 改版：理论/训练页签 + 疏朗排版 ===== */
+.lab-note-strip p{margin:0;font-size:14.5px;line-height:1.85;color:var(--ink)}
+.lab-note-strip p a{font-weight:700;white-space:nowrap}
+.ch-tabs{display:flex;gap:10px;margin:20px 0 0;position:sticky;top:64px;z-index:15;background:var(--panel);padding:12px 0 10px}
+.ch-tab{flex:1 1 0;border:1.5px solid var(--line);background:var(--panel2);border-radius:14px;padding:12px 16px;min-height:56px;text-align:left;color:var(--muted)}
+.ch-tab b{display:block;font-size:17px;color:var(--ink);line-height:1.35}
+.ch-tab span{font-size:12.5px;line-height:1.5;display:block;margin-top:2px}
+.ch-tab[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#cfe4db}
+.ch-tab[aria-selected=true] b{color:#fff}
+.ch-panel{padding-top:6px}
+.ch-panel[hidden]{display:none}
+.train-nav{margin:6px 0 16px}
+.train-deep{border-top:0;margin-top:0;padding-top:0}
+.eg-section>h4{border-top:0;padding-top:6px;margin-top:26px}
+.lab-slot{margin:18px 0 26px;scroll-margin-top:176px}
+.lab-slot .lab-panel{box-shadow:none}
+.eg-jump{margin:14px 0}
+.eg-jump a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:7px 14px;border:1px dashed var(--teal);border-radius:99px;font-size:13.5px;font-weight:700;text-decoration:none;color:var(--teal);background:var(--panel2)}
+.eg-jump a:hover{background:var(--green-bg)}
+.deep .eg-box{scroll-margin-top:176px}
+.train-q,.train-box{scroll-margin-top:176px}
+.train-opt.dim{background:var(--panel2);color:var(--muted);border-color:var(--line);opacity:.5;font-weight:400}
+.train-opt.ok::after{content:" ✓";font-weight:900}
+.train-opt.bad::after{content:" ✗";font-weight:900}
+/* 疏朗：字号、行高、段距、阅读宽度 */
+.chapter{padding:28px 30px 22px}
+.one{font-size:16.5px;line-height:1.85;margin-top:18px;max-width:46em}
+.points{gap:12px 28px;margin-top:16px}
+.points li{font-size:14.5px;line-height:1.75}
+.entry{margin-top:18px;padding:16px 20px;font-size:14px;line-height:2}
+.trap{margin-top:16px;padding:14px 18px;font-size:14px;line-height:1.85}
+.plain{margin-top:18px}
+.plain-body{padding:18px 22px 20px;font-size:15px;line-height:1.9}
+.plain-body p{margin:0 0 14px;max-width:46em}
+.deep{margin-top:26px;padding-top:22px}
+.deep-intro{padding:20px 22px;font-size:15px;line-height:1.9}
+.deep-intro p{margin:0 0 14px;max-width:46em}
+.deep-nav{gap:9px;margin:18px 0 6px}
+.deep h4{font-size:20.5px;margin:46px 0 14px;padding-top:26px;border-top:1px solid var(--line);line-height:1.45;scroll-margin-top:176px}
+.deep h4:first-of-type{border-top:0;padding-top:6px;margin-top:26px}
+.deep h5{font-size:16px;margin:28px 0 10px;line-height:1.55}
+.deep p{font-size:15.5px;line-height:1.95;margin:0 0 15px;max-width:46em}
+.deep p b,.deep li b,.plain-body p b{color:var(--teal)}
+.deep .formula b,.deep .key b,.deep .warn b{color:inherit}
+.deep .key b{color:var(--green)}
+.deep .warn b{color:var(--red)}
+.deep ul,.deep ol{font-size:15px;line-height:1.9;margin:0 0 16px}
+.deep li{margin-bottom:9px;max-width:46em}
+.deep .formula,.deep .key,.deep .warn{padding:16px 20px;font-size:15px;line-height:1.9;margin:16px 0;max-width:50em}
+.kv{margin:16px 0}
+.kv-row{font-size:14.5px}
+.kv-row>div{padding:13px 16px;line-height:1.85}
+.fig{margin:20px 0}
+.deep .eg-box{padding:20px 22px 12px;margin:22px 0}
+.deep .eg-box>.eg-tag{font-size:13.5px;margin-bottom:10px}
+.deep details.ans{margin:16px 0}
+.deep .ans-body{padding:18px 22px 10px;font-size:15px}
+.deep .ans-body p{font-size:15px}
+.checklist li{margin-bottom:11px}
+.train-stem,.train-box{line-height:1.9}
+.lab-intro{font-size:14.5px;line-height:1.85}
+@media (max-width:640px){
+  .chapter{padding:20px 16px 16px}
+  .ch-tab{padding:10px 12px;min-height:52px}
+  .ch-tab b{font-size:16px}
+  .ch-tab span{font-size:12px}
+  .deep p{font-size:15px}
+  .deep h4{font-size:19px;margin-top:38px}
+  .kv-row{grid-template-columns:1fr}
+  .kv-row>div{padding:10px 14px}
+  .kv-row>div:first-child{padding-bottom:2px}
+  .kv-row>div:last-child{padding-top:2px}
+  .lab-note-strip p a{white-space:normal}
+}
 </style>
 </head>
 <body>
@@ -522,7 +597,7 @@ input[type=range].lab-range::-moz-range-thumb{width:28px;height:28px;border-radi
   <div class="hero-grid">
     <div>
       <h1>中级会计实务，先把账想通，再把分录写对</h1>
-      <p>全科 26 章按 2025 年考试大纲编排（大纲 25 章，另单列「财务报告」一章）。每章先给框架、公式与典型分录，再把最容易卡住的重难点，留一个「大白话」按钮——点开，用生活例子讲透，不点开也不耽误快速过一遍。<b>全册 26 章均为详细版</b>：逐节讲解＋图解＋完整分录例题＋易错清单＋本章自测＋考前默写清单，学完可直接做主观题；每章末尾另有「例题加练」补充主观题常考事项，第 6 章另有「做题训练模式」8 道递进题（先判断关系与方法、再分录填空、最后看解析与错题分类）。点下面任意章节进入该章单独页面，链接可直接分享到具体章节。新增「互动实验室」：持股比例模拟器、全册闪卡和三章小实验，拖动数字看结论怎么变。</p>
+      <p>全科 26 章按 2025 年考试大纲编排（大纲 25 章，另单列「财务报告」一章）。每章先给框架、公式与典型分录，再把最容易卡住的重难点，留一个「大白话」按钮——点开，用生活例子讲透，不点开也不耽误快速过一遍。<b>全册 26 章均为详细版</b>：逐节讲解＋图解＋完整分录例题＋易错清单＋本章自测＋考前默写清单，学完可直接做主观题；每章末尾另有「例题加练」补充主观题常考事项，第 6 章另有「做题训练模式」8 道递进题（先判断关系与方法、再分录填空、最后看解析与错题分类）。点下面任意章节进入该章单独页面，链接可直接分享到具体章节。每章分「理论讲解」和「例题训练」两个页签：先在理论页签读逐节讲解和图解，再到训练页签做例题、拖互动实验（第 6、8、17、19 章）、刷本章闪卡，数字一变结论跟着变。</p>
       <div class="route">
         <div><b>第一遍 · 搭骨架</b><span>总论 → 资产类（存货、固定、无形、投房）→ 负债与薪酬，先建立借贷直觉。</span></div>
         <div><b>第二遍 · 攻大山</b><span>长投、金融资产、收入、所得税、租赁、企业合并——主观题主战场，逐章做题。</span></div>
@@ -538,16 +613,9 @@ input[type=range].lab-range::-moz-range-thumb{width:28px;height:28px;border-radi
   </div>
 </header>
 
-<section class="lab-strip" aria-label="互动实验室入口">
-  <h2>互动实验室 · 动手拖一拖，记得更牢</h2>
-  <p>看懂不等于记住。把持股比例从 5% 拖到 100%、把账面价值和计税基础拉开、改一改租赁付款——数字一变，结论跟着变，阈值和口诀就长在手上了。</p>
-  <div class="lab-strip-grid">
-    <a class="lab-entry" href="#/lab/equity"><span class="lab-tag">第 6 章 · 重点实验</span><b>持股比例模拟器</b><span>拖动持股比例，看关系判定、核算方法、投资收益和长投账面如何变，跨过 20% / 50% 会怎样。</span></a>
-    <a class="lab-entry" href="#/lab/cards"><span class="lab-tag">全册 26 章</span><b>闪卡记忆模式</b><span>每章核心分录与判断口诀，先想后翻；标记「还不会」的自动进入复习队列。</span></a>
-    <a class="lab-entry" href="#/lab/finasset"><span class="lab-tag">第 8 章</span><b>金融资产分类判断器</b><span>点选 SPPI 与业务模式，实时给出三分类结论与后续计量。</span></a>
-    <a class="lab-entry" href="#/lab/tax"><span class="lab-tag">第 17 章</span><b>暂时性差异模拟器</b><span>拉开账面价值与计税基础，看递延所得税资产 / 负债怎么冒出来。</span></a>
-    <a class="lab-entry" href="#/lab/lease"><span class="lab-tag">第 19 章</span><b>租赁负债现值模拟</b><span>调年付款、年限、折现率，看使用权资产与每期利息分布。</span></a>
-  </div>
+<section class="lab-strip lab-note-strip" id="labNote" aria-label="互动实验入口说明">
+  <h2>互动实验 · 在对应章节的「例题训练」页签里</h2>
+  <p>实验不再单独成页，读完理论顺手就能拖：<a href="#/ch/6/train">第 6 章持股比例模拟器</a>、<a href="#/ch/8/train">第 8 章金融资产分类判断器</a>、<a href="#/ch/17/train">第 17 章暂时性差异模拟器</a>、<a href="#/ch/19/train">第 19 章租赁现值模拟</a>；闪卡按章放在每一章训练页签末尾，先想后翻，「还不会」的进复习队列。</p>
 </section>
 
 
@@ -566,7 +634,7 @@ input[type=range].lab-range::-moz-range-thumb{width:28px;height:28px;border-radi
     <h2>章节目录</h2>
     <span class="dir-count" id="dirCount"></span>
     <nav class="quick-links" aria-label="工具区跳转">
-      <a href="#/lab/equity" style="border-color:var(--amber-line);background:var(--amber-bg);color:var(--amber-ink);font-weight:700">互动实验室</a><a href="#compare">易混对比</a><a href="#calc">动手算一算</a><a href="#quiz">自测 12 题</a>
+      <a href="#labNote" style="border-color:var(--amber-line);background:var(--amber-bg);color:var(--amber-ink);font-weight:700">互动实验在哪</a><a href="#compare">易混对比</a><a href="#calc">动手算一算</a><a href="#quiz">自测 12 题</a>
     </nav>
   </div>
   <div class="dir-grid" id="dirList"></div>
@@ -612,28 +680,12 @@ input[type=range].lab-range::-moz-range-thumb{width:28px;height:28px;border-radi
   <nav class="pager" id="pager" aria-label="章节翻页"></nav>
 </div>
 
-<div class="view" id="viewLab" hidden>
-  <div class="ch-nav">
-    <a class="nav-btn" href="#/">← 目录</a>
-    <span class="ch-nav-title">互动实验室</span>
-    <a class="nav-btn" href="#/lab/cards">闪卡记忆</a>
-  </div>
-  <div class="lab-head">
-    <h2>互动实验室</h2>
-    <p>五个小实验，对应全册最容易「看懂了、做题又错」的判断点。每个实验都可以随便拖、随便改数字——先猜结论，再看结果，猜错的地方就是要回章节补的地方。</p>
-  </div>
-  <div class="lab-tabs" role="tablist" aria-label="互动实验选择">
-    <button type="button" class="lab-tab" role="tab" data-lab-tab="equity" aria-selected="true">持股比例模拟器 · 第6章</button>
-    <button type="button" class="lab-tab" role="tab" data-lab-tab="cards" aria-selected="false">闪卡记忆 · 全册</button>
-    <button type="button" class="lab-tab" role="tab" data-lab-tab="finasset" aria-selected="false">金融资产分类 · 第8章</button>
-    <button type="button" class="lab-tab" role="tab" data-lab-tab="tax" aria-selected="false">暂时性差异 · 第17章</button>
-    <button type="button" class="lab-tab" role="tab" data-lab-tab="lease" aria-selected="false">租赁现值 · 第19章</button>
-  </div>
+<div id="labHolder" hidden>
   <section class="lab-panel" data-lab-panel="equity" aria-label="第六章持股比例模拟器"></section>
-  <section class="lab-panel" data-lab-panel="cards" aria-label="全册闪卡记忆" hidden></section>
-  <section class="lab-panel" data-lab-panel="finasset" aria-label="第八章金融资产分类判断器" hidden></section>
-  <section class="lab-panel" data-lab-panel="tax" aria-label="第十七章暂时性差异模拟器" hidden></section>
-  <section class="lab-panel" data-lab-panel="lease" aria-label="第十九章租赁负债现值模拟" hidden></section>
+  <section class="lab-panel" data-lab-panel="cards" aria-label="本章闪卡记忆"></section>
+  <section class="lab-panel" data-lab-panel="finasset" aria-label="第八章金融资产分类判断器"></section>
+  <section class="lab-panel" data-lab-panel="tax" aria-label="第十七章暂时性差异模拟器"></section>
+  <section class="lab-panel" data-lab-panel="lease" aria-label="第十九章租赁负债现值模拟"></section>
 </div>
 
 <footer>
@@ -8813,7 +8865,12 @@ function chapterHTML(c){
  +'<div><h3>'+c.title+'</h3><div class="badges">'+levelBadge(c.level)
  +(c.id===6?'<span class="badge deep-badge">详细版样章 · 可直接备考</span>':((c.id>=1&&c.id<=26)?'<span class="badge deep-badge">详细版 · 可直接备考</span>':''))
  +'<span class="badge">'+c.group+'</span><span class="stars" aria-label="重要程度'+c.level+'星">'+stars(c.level)+'</span></div></div></div>'
- +labBannerHTML(c)
+ +'<div class="ch-tabs" role="tablist" aria-label="本章理论与训练切换">'
+ +'<button type="button" class="ch-tab" role="tab" data-ch-tab="theory" aria-selected="true"><b>理论讲解</b><span>逐节讲解 · 图解 · 大白话 · 易错与默写</span></button>'
+ +'<button type="button" class="ch-tab" role="tab" data-ch-tab="train" aria-selected="false"><b>例题训练</b><span>'
+ +(c.id===6?'做题训练 · 例题 · 互动实验 · 闪卡':(LAB_EXP[c.id]?'例题 · 互动实验 · 自测 · 闪卡':'例题 · 自测 · 本章闪卡'))
+ +'</span></button></div>'
+ +'<div class="ch-panel" data-ch-panel="theory">'
  +'<p class="one">'+c.one+'</p>'
  +'<ul class="points">'+pts+'</ul>'
  +'<div class="entry">'+c.entry+'</div>'
@@ -8822,6 +8879,14 @@ function chapterHTML(c){
  +'<span>大白话讲透：'+c.plainTitle+'</span><span class="arr">▾</span></button>'
  +'<div class="plain-body" id="plain'+c.id+'" hidden>'+paras+'<p class="eg">'+c.eg+'</p></div></div>'
  +((c.id>=1&&c.id<=26)&&document.getElementById("ch"+c.id+"Detail")?document.getElementById("ch"+c.id+"Detail").innerHTML:"")
+ +'</div>'
+ +'<div class="ch-panel" data-ch-panel="train" hidden>'
+ +'<div data-train-top></div>'
+ +'<nav class="deep-nav train-nav" aria-label="本章训练导航"></nav>'
+ +(LAB_EXP[c.id]?'<div class="lab-slot" id="labSlot-'+LAB_EXP[c.id][0]+'" data-lab-slot="'+LAB_EXP[c.id][0]+'"></div>':"")
+ +'<div class="deep train-deep" data-train-body></div>'
+ +'<div class="lab-slot" id="labSlot-cards" data-lab-slot="cards"></div>'
+ +'</div>'
  +'<div class="ch-foot"><button type="button" class="master-btn" aria-pressed="false" data-master="'+c.id+'">标记已掌握</button></div>'
  +'</article>';
 }
@@ -8857,7 +8922,7 @@ function matchedChapters(){
  return CHAPTERS.filter(function(c){
    var okF = activeFilter==="全部" || (activeFilter==="必考重难点" ? c.level===3 : c.group===activeFilter);
    var text=(c.title+c.one+c.points.join("")+c.plainTitle+c.plain.join("")+(DEEP_KEYWORDS[c.id]||"")
-     +"第"+c.id+"章例题加练").replace(/<[^>]+>/g,"");
+     +({6:"持股比例模拟器互动实验",8:"金融资产分类判断器互动实验",17:"暂时性差异模拟器互动实验",19:"租赁现值模拟互动实验"}[c.id]||"")+"闪卡记忆例题训练理论讲解第"+c.id+"章例题加练").replace(/<[^>]+>/g,"");
    var okQ = !query || text.indexOf(query)>-1;
    return okF&&okQ;
  });
@@ -8884,7 +8949,7 @@ function renderDirectory(){
    (activeFilter==="全部"&&!query)?"共 26 章 · 点任意一章进入单独页面":"匹配 "+list.length+" 章";
 }
 /* ---------- hash 路由：#/ 目录，#/ch/N 章节页，#/ch/N/锚点 章内定位 ---------- */
-var curView="home", curChapterId=0, scrollMemory={}, lastHash=null;
+var curView="home", curChapterId=0, curTab="theory", scrollMemory={}, lastHash=null;
 var HOME_TITLE="中级会计实务学习手册";
 function scrollInstant(y){
  var de=document.documentElement, old=de.style.scrollBehavior;
@@ -8894,12 +8959,12 @@ function scrollInstant(y){
  requestAnimationFrame(function(){de.style.scrollBehavior=old;});
 }
 function rememberScroll(){
- scrollMemory[curView==="ch"?("ch"+curChapterId):"home"]=window.scrollY||0;
+ scrollMemory[curView==="ch"?("ch"+curChapterId+"-"+curTab):"home"]=window.scrollY||0;
 }
 function scrollToAnchor(id){
  var el=id&&document.getElementById(id);
  if(el){
-   var y=el.getBoundingClientRect().top+(window.scrollY||0)-70;
+   var y=el.getBoundingClientRect().top+(window.scrollY||0)-(curView==="ch"?176:70);
    scrollInstant(Math.max(0,y));
    return true;
  }
@@ -8909,7 +8974,7 @@ function showHome(anchorId){
  rememberScroll();
  curView="home"; curChapterId=0;
  document.getElementById("viewChapter").hidden=true;
- document.getElementById("viewLab").hidden=true;
+ parkLabPanels();
  document.getElementById("chapterMount").innerHTML="";
  document.getElementById("viewHome").hidden=false;
  renderDirectory(); updateProgress();
@@ -8934,7 +8999,6 @@ function showChapter(id,anchorId){
  rememberScroll();
  curView="ch"; curChapterId=id;
  document.getElementById("viewHome").hidden=true;
- document.getElementById("viewLab").hidden=true;
  document.getElementById("viewChapter").hidden=false;
  document.getElementById("chNavTitle").textContent="第 "+c.id+" 章 · "+c.title;
  var prev=document.getElementById("prevLink"), next=document.getElementById("nextLink");
@@ -8942,23 +9006,41 @@ function showChapter(id,anchorId){
  else{prev.removeAttribute("href");prev.classList.add("disabled");prev.setAttribute("aria-disabled","true");}
  if(id<26){next.href="#/ch/"+(id+1);next.classList.remove("disabled");next.removeAttribute("aria-disabled");}
  else{next.removeAttribute("href");next.classList.add("disabled");next.setAttribute("aria-disabled","true");}
+ parkLabPanels();
  document.getElementById("chapterMount").innerHTML=chapterHTML(c);
  document.getElementById("pager").innerHTML=pagerHTML(c);
+ splitChapter(c);
  if(mastered[c.id]){
    var b=document.querySelector('[data-master="'+c.id+'"]');
    if(b){b.setAttribute("aria-pressed","true");b.textContent="✓ 已掌握";}
  }
  bindChapterButtons();
  document.title="第"+c.id+"章 "+c.title+" · "+HOME_TITLE;
- if(anchorId&&scrollToAnchor(anchorId))return;
- scrollInstant(scrollMemory["ch"+id]||0);
+ var tab="theory",anchorEl=null;
+ if(anchorId==="train"||anchorId==="theory")tab=anchorId;
+ else if(anchorId){
+   anchorEl=document.getElementById(anchorId);
+   var panel=anchorEl&&anchorEl.closest?anchorEl.closest("[data-ch-panel]"):null;
+   if(panel)tab=panel.getAttribute("data-ch-panel");
+ }
+ activateTab(tab,false,false);
+ if(anchorEl&&scrollToAnchor(anchorId))return;
+ if(anchorId==="train"||anchorId==="theory"){activateTab(tab,true,false);return;}
+ scrollInstant(scrollMemory["ch"+id+"-"+tab]||0);
 }
 function route(){
  var h=location.hash||"";
  if(h===lastHash)return;
  lastHash=h;
  var lm=h.match(/^#\/lab(?:\/(equity|cards|finasset|tax|lease))?(?:\/(\d{1,2}))?$/);
- if(lm){showLab(lm[1]||"equity",lm[2]?parseInt(lm[2],10):null);return;}
+ if(lm){
+   var exp=lm[1]||"equity",labCh={equity:6,finasset:8,tax:17,lease:19};
+   if(exp==="cards"&&!lm[2]){history.replaceState(null,"","#/");lastHash="#/";showHome("labNote");return;}
+   var chId=exp==="cards"?parseInt(lm[2],10):labCh[exp];
+   var anchor="labSlot-"+exp,newHash="#/ch/"+chId+"/"+anchor;
+   history.replaceState(null,"",newHash);lastHash=newHash;
+   showChapter(chId,anchor);return;
+ }
  var m=h.match(/^#\/ch\/(\d{1,2})(?:\/([\w-]+))?$/);
  if(m){showChapter(parseInt(m[1],10),m[2]||null);return;}
  if(h===""||h==="#"||h==="#/"){showHome();return;}
@@ -9461,8 +9543,11 @@ function trainStarted(i){
  return !!(s.relSel||s.methodSel||s.steps.some(function(x){return x.done||Object.keys(x.sel).length;}));
 }
 function trainErrTotal(s){return s.errors.judge+s.errors.calc+s.errors.account;}
-function trainOptBtn(qi,group,key,text,sel,ok,locked){
- var cls="train-opt"+(locked?(ok?" ok":" bad"):"");
+function optState(checked,isCorrect,isSel){
+ return !checked?"":(isCorrect?"ok":(isSel?"bad":"dim"));
+}
+function trainOptBtn(qi,group,key,text,sel,state,locked){
+ var cls="train-opt"+(state?" "+state:"");
  return '<button type="button" class="'+cls+'" aria-pressed="'+(sel===key)+'" '
   +'data-train-'+group+'="'+key+'" data-tq="'+qi+'"'+(locked?" disabled":"")+">"+text+"</button>";
 }
@@ -9505,10 +9590,10 @@ function renderTraining(scrollToId){
    h+='<div class="train-box" id="train-q'+(i+1)+'-s1"><div class="tb-title">第 1 步 · 先判断（选对才展开分录）</div>'
     +'<p class="tb-prompt">'+q.step1q+"</p>"
     +'<div class="train-group-label">什么关系？</div><div class="train-opts">'
-    +TRAIN_REL.map(function(o){return trainOptBtn(i,"rel",o.k,o.t,s.relSel,s.relOk,s.relOk);}).join("")+"</div>"
+    +TRAIN_REL.map(function(o){return trainOptBtn(i,"rel",o.k,o.t,s.relSel,optState(s.relOk||!!s.relHint,o.k===q.rel,o.k===s.relSel),s.relOk);}).join("")+"</div>"
     +(s.relHint?'<div class="train-hint" aria-live="polite">'+s.relHint+"</div>":"")
     +'<div class="train-group-label">什么方法？</div><div class="train-opts">'
-    +TRAIN_METHOD.map(function(o){return trainOptBtn(i,"method",o.k,o.t,s.methodSel,s.methodOk,s.methodOk);}).join("")+"</div>"
+    +TRAIN_METHOD.map(function(o){return trainOptBtn(i,"method",o.k,o.t,s.methodSel,optState(s.methodOk||!!s.methodHint,o.k===q.method,o.k===s.methodSel),s.methodOk);}).join("")+"</div>"
     +(s.methodHint?'<div class="train-hint" aria-live="polite">'+s.methodHint+"</div>":"");
    if(s.relOk&&s.methodOk)h+='<div class="train-okbox" aria-live="polite"><b>判断对了。</b>'+q.step1Why+"</div>";
    else h+='<div class="train-actions"><button type="button" class="train-check" data-train-check1="'+i+'"'
@@ -9529,7 +9614,8 @@ function renderTraining(scrollToId){
           +'<div class="train-opts">'
           +blank.opts.map(function(o,oi){
               var locked=!!ss.locked[bi];
-              var cls="train-opt"+(locked?" ok":"");
+              var st=optState(locked||!!ss.hints[bi],oi===blank.ans,ss.sel[bi]===oi);
+              var cls="train-opt"+(st?" "+st:"");
               return '<button type="button" class="'+cls+'" aria-pressed="'+(ss.sel[bi]===oi)+'" '
                +'data-train-blank="'+oi+'" data-tq="'+i+'" data-ts="'+si+'" data-tb="'+bi+'"'
                +(locked?" disabled":"")+">"+o.t+"</button>";
@@ -9686,6 +9772,7 @@ document.getElementById("searchInput").addEventListener("input",function(e){
  query=e.target.value.trim(); renderDirectory();
 });
 document.getElementById("expandAll").onclick=function(){
+ if(curView==="ch"&&curTab!=="theory"){rememberScroll();activateTab("theory",true,true);}
  document.querySelectorAll(".plain-body").forEach(function(b){b.hidden=false;});
  document.querySelectorAll("[data-plain]").forEach(function(b){b.setAttribute("aria-expanded","true");});
 };
@@ -9704,50 +9791,175 @@ var LAB_EXP={6:["equity","持股比例模拟器","拖动持股比例，看关系
  8:["finasset","金融资产分类判断器","点选 SPPI 与业务模式，实时定分类与后续计量"],
  17:["tax","暂时性差异模拟器","拉开账面价值与计税基础，看递延所得税怎么产生"],
  19:["lease","租赁负债现值模拟","调付款、年限、折现率，看使用权资产与利息分布"]};
-function labBannerHTML(c){
- var h="";
- if(LAB_EXP[c.id]){
-  var e=LAB_EXP[c.id];
-  h+='<div class="lab-banner"><div class="lb-text"><b>互动实验室 · 本章实验：'+e[1]+'</b><br>'+e[2]+'。先读本章框架，再去拖一拖，效果最好。</div>'
-   +'<a href="#/lab/'+e[0]+'">开始实验 →</a>'
-   +'<a class="ghost" href="#/lab/cards/'+c.id+'">本章闪卡</a></div>';
- }else{
-  h+='<div class="lab-banner"><div class="lb-text"><b>闪卡记忆 · 第 '+c.id+' 章</b><br>本章核心分录与判断口诀，先想后翻，「还不会」的进复习队列。</div>'
-   +'<a href="#/lab/cards/'+c.id+'">开始闪卡 →</a></div>';
- }
- return h;
-}
-var labCur="equity", labBuilt={};
-function showLab(exp,chId){
- rememberScroll();
- curView="lab"; curChapterId=0;
- document.getElementById("viewHome").hidden=true;
- document.getElementById("viewChapter").hidden=true;
- document.getElementById("viewLab").hidden=false;
- document.title="互动实验室 · "+HOME_TITLE;
- openLab(exp||"equity",chId);
- scrollInstant(0);
-}
-function openLab(exp,chId){
- if(!document.querySelector('[data-lab-panel="'+exp+'"]'))exp="equity";
- labCur=exp;
- document.querySelectorAll("[data-lab-tab]").forEach(function(t){
-  t.setAttribute("aria-selected",t.getAttribute("data-lab-tab")===exp?"true":"false");
- });
+/* 实验面板节点在章节之间搬运：状态（滑杆位置、闪卡进度）不丢 */
+var labBuilt={};
+function parkLabPanels(){
+ var holder=document.getElementById("labHolder");if(!holder)return;
  document.querySelectorAll("[data-lab-panel]").forEach(function(p){
-  p.hidden=p.getAttribute("data-lab-panel")!==exp;
+  if(p.parentNode!==holder)holder.appendChild(p);
  });
- if(!labBuilt[exp]){LAB_BUILD[exp]();labBuilt[exp]=true;}
- if(exp==="cards"&&chId)fcSetChapter(chId);
 }
-document.querySelectorAll("[data-lab-tab]").forEach(function(t){
- t.onclick=function(){
-  var exp=t.getAttribute("data-lab-tab");
-  openLab(exp);
-  var h="#/lab/"+exp;
-  history.replaceState(null,"",h); lastHash=h;
- };
-});
+function mountLabPanel(exp,slot){
+ var p=document.querySelector('[data-lab-panel="'+exp+'"]');
+ if(!p||!slot)return;
+ slot.appendChild(p);p.hidden=false;
+ if(!labBuilt[exp]){LAB_BUILD[exp]();labBuilt[exp]=true;}
+}
+function activateTab(name,scroll,updateHash){
+ curTab=name;
+ document.querySelectorAll("#chapterMount [data-ch-tab]").forEach(function(t){
+  t.setAttribute("aria-selected",t.getAttribute("data-ch-tab")===name?"true":"false");
+ });
+ document.querySelectorAll("#chapterMount [data-ch-panel]").forEach(function(p){
+  p.hidden=p.getAttribute("data-ch-panel")!==name;
+ });
+ if(updateHash&&curView==="ch"){
+  var h="#/ch/"+curChapterId+"/"+name;
+  if(location.hash!==h){history.replaceState(null,"",h);lastHash=h;}
+ }
+ if(scroll){
+  var tabs=document.querySelector("#chapterMount .ch-tabs");
+  if(tabs){
+   var y=tabs.getBoundingClientRect().top+(window.scrollY||0)-72;
+   scrollInstant(Math.max(0,y));
+  }
+ }
+}
+/* 把章节拆成「理论讲解 / 例题训练」：例题、加练、自测、做题训练进训练页签，
+   逐节讲解、图解、大白话、易错、默写留理论页签；实验与闪卡挂进训练页签 */
+function splitChapter(c){
+ var art=document.querySelector("#chapterMount .chapter");if(!art)return;
+ var theory=art.querySelector('[data-ch-panel="theory"]');
+ var train=art.querySelector('[data-ch-panel="train"]');
+ var deep=theory.querySelector(".deep");
+ var trainBody=train.querySelector("[data-train-body]");
+ var trainTop=train.querySelector("[data-train-top]");
+ var egWrap=null,egSeq=0;
+ if(deep){
+  var groups=[],cur=null;
+  Array.prototype.slice.call(deep.children).forEach(function(el){
+   if(el.tagName==="H4"){cur={head:el,nodes:[el]};groups.push(cur);}
+   else if(cur)cur.nodes.push(el);
+   else groups.push({head:null,nodes:[el]});
+  });
+  groups.forEach(function(g){
+   if(!g.head){
+    if(g.nodes[0].classList.contains("train-banner"))trainTop.appendChild(g.nodes[0]);
+    return;
+   }
+   var title=g.head.textContent;
+   if(/例题加练|本章自测|做题训练|综合例题/.test(title)){
+    if(/本章自测/.test(title)){
+     var memo=[];
+     g.nodes=g.nodes.filter(function(el){
+      if((el.tagName==="H5"&&/默写/.test(el.textContent))||
+         (el.classList&&el.classList.contains("checklist"))){memo.push(el);return false;}
+      return true;
+     });
+     memo.forEach(function(el){deep.appendChild(el);});
+    }
+    g.nodes.forEach(function(el){trainBody.appendChild(el);});
+   }else{
+    var egs=g.nodes.filter(function(el){return el.classList&&el.classList.contains("eg-box");});
+    if(!egs.length)return;
+    if(!egWrap){
+     egWrap=document.createElement("div");
+     egWrap.className="eg-section";egWrap.id="egSection";
+     egWrap.innerHTML='<h4><span class="sec">练</span>随节例题：跟着理论一节一节练</h4>'
+      +'<p>下面是逐节讲解里嵌的例题，已按小节顺序排好。读完一节理论，回来做对应小节的例题；理论页签里每道例题的原位置都留了跳转链接。</p>';
+     trainBody.insertBefore(egWrap,trainBody.firstChild);
+    }
+    var sub=document.createElement("h5");
+    sub.textContent="随节例题 · "+title;
+    egWrap.appendChild(sub);
+    egs.forEach(function(eg){
+     if(!eg.id)eg.id="eg"+c.id+"x"+(++egSeq);
+     var jump=document.createElement("p");
+     jump.className="eg-jump";
+     var tag=eg.querySelector(".eg-tag");
+     jump.innerHTML='<a href="#'+eg.id+'">例题训练 → '+(tag?tag.textContent:"本节例题")+'</a>';
+     eg.parentNode.insertBefore(jump,eg);
+     egWrap.appendChild(eg);
+    });
+   }
+  });
+  /* 小节导航按目标所在页签拆分 */
+  var nav=deep.querySelector(".deep-nav");
+  var trainNav=train.querySelector(".train-nav");
+  if(nav&&trainNav){
+   Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]')).forEach(function(a){
+    var target=document.getElementById(a.getAttribute("href").slice(1));
+    if(target&&train.contains(target))trainNav.appendChild(a);
+   });
+   var extra=[];
+   if(LAB_EXP[c.id])extra.push(['#labSlot-'+LAB_EXP[c.id][0],"★ 互动实验："+LAB_EXP[c.id][1]]);
+   if(egWrap)extra.push(["#egSection","随节例题"]);
+   extra.reverse().forEach(function(pair){
+    var a=document.createElement("a");
+    a.href=pair[0];a.textContent=pair[1];a.className="train-link";
+    trainNav.insertBefore(a,trainNav.firstChild);
+   });
+   var fc=document.createElement("a");
+   fc.href="#labSlot-cards";fc.textContent="闪卡记忆（本章）";fc.className="train-link";
+   trainNav.appendChild(fc);
+  }
+ }
+ /* 挂实验与本章闪卡 */
+ train.querySelectorAll("[data-lab-slot]").forEach(function(slot){
+  mountLabPanel(slot.getAttribute("data-lab-slot"),slot);
+ });
+ fcSetChapter(c.id);
+ splitLongParagraphs(art);
+ art.querySelectorAll("[data-ch-tab]").forEach(function(t){
+  t.onclick=function(){
+   var name=t.getAttribute("data-ch-tab");
+   if(name===curTab)return;
+   rememberScroll();
+   activateTab(name,false,true);
+   var saved=scrollMemory["ch"+c.id+"-"+name];
+   if(saved)scrollInstant(saved);
+   else activateTab(name,true,false);
+  };
+ });
+}
+/* 长段落按句拆短：只在句号/问号/感叹号/分号后断开，保留加粗等内联标记 */
+function splitLongParagraphs(root){
+ root.querySelectorAll(".deep p,.plain-body p").forEach(function(p){
+  if(p.closest&&p.closest(".lab-panel"))return;
+  if(p.textContent.length<=170)return;
+  var units=[];
+  Array.prototype.slice.call(p.childNodes).forEach(function(node){
+   if(node.nodeType===3){
+    var txt=node.textContent,start=0;
+    for(var i=0;i<txt.length;i++){
+     if("。！？；".indexOf(txt[i])>-1){units.push({text:txt.slice(start,i+1)});start=i+1;}
+    }
+    if(start<txt.length)units.push({text:txt.slice(start)});
+   }else if(node.nodeType===1){
+    units.push({node:node});
+   }
+  });
+  function ulen(u){return u.text?u.text.length:u.node.textContent.length;}
+  var chunks=[],cur=[],len=0;
+  units.forEach(function(u){
+   if(len>0&&len+ulen(u)>150){chunks.push(cur);cur=[];len=0;}
+   cur.push(u);len+=ulen(u);
+  });
+  if(cur.length)chunks.push(cur);
+  if(chunks.length<2)return;
+  var lastLen=chunks[chunks.length-1].reduce(function(a,u){return a+ulen(u);},0);
+  if(lastLen<36&&chunks.length>1)
+   chunks[chunks.length-2]=chunks[chunks.length-2].concat(chunks.pop());
+  var frag=document.createDocumentFragment();
+  chunks.forEach(function(chunk){
+   var np=document.createElement("p");
+   if(p.className)np.className=p.className;
+   chunk.forEach(function(u){np.appendChild(u.text?document.createTextNode(u.text):u.node);});
+   frag.appendChild(np);
+  });
+  p.parentNode.replaceChild(frag,p);
+ });
+}
 
 /* ===== 实验一：第 6 章持股比例模拟器 ===== */
 var eqState={pct:30,cost:1000,profit:400,div:200,zone:null};
@@ -9950,12 +10162,12 @@ function buildCards(){
  var el=document.querySelector('[data-lab-panel="cards"]');
  var opts='<option value="all">全部 26 章 · '+FLASH.length+' 张</option><option value="review">只练复习队列（还不会的）</option>';
  for(var n=1;n<=26;n++)opts+='<option value="'+n+'">第 '+n+' 章 · '+CH_TITLES[n]+'</option>';
- el.innerHTML='<h3>闪卡记忆 · 全册 26 章</h3>'
- +'<p class="lab-intro">每章 3 张核心卡：分录口诀与判断陷阱。用法是<b>先在心里说出答案，再点卡片翻面</b>对答案，然后诚实标记「会了 / 还不会」——「还不会」的自动进复习队列，练到队列清空为止。</p>'
+ el.innerHTML='<h3>闪卡记忆 · 先练本章</h3>'
+ +'<p class="lab-intro">默认练本章 3 张核心卡，范围可切换到全部 26 章或只练复习队列；卡面是分录口诀与判断陷阱。用法是<b>先在心里说出答案，再点卡片翻面</b>对答案，然后诚实标记「会了 / 还不会」——「还不会」的自动进复习队列，练到队列清空为止。</p>'
  +'<div class="fc-toolbar"><label style="font-size:14px;font-weight:700">范围 <select id="fcFilter" aria-label="闪卡范围">'+opts+'</select></label>'
  +'<span class="fc-progress" id="fcProgress"></span></div>'
  +'<div id="fcStage"></div>'
- +'<p class="lab-note">进度保存在这台设备的浏览器里，关掉页面重新打开还在，复习队列不会丢。</p>';
+ +'<p class="lab-note">进度保存在这台设备的浏览器里；关掉页面重新打开还在。</p>';
  document.getElementById("fcFilter").addEventListener("change",function(e){
   fcState.filter=e.target.value;fcRestart(false);
  });
@@ -10276,12 +10488,14 @@ document.addEventListener("click",function(e){
  var el=id&&document.getElementById(id);
  if(!el)return;
  e.preventDefault();
+ var panel=el.closest?el.closest("[data-ch-panel]"):null;
+ if(panel&&panel.hidden){rememberScroll();activateTab(panel.getAttribute("data-ch-panel"),false,false);}
  var newHash=(curView==="ch")?("#/ch/"+curChapterId+"/"+id):href;
  history.pushState(null,"",newHash);
  lastHash=newHash;
  var dist=Math.abs(el.getBoundingClientRect().top);
  if(dist>2500){
-   var y=el.getBoundingClientRect().top+(window.scrollY||0)-70;
+   var y=el.getBoundingClientRect().top+(window.scrollY||0)-(curView==="ch"?176:70);
    scrollInstant(Math.max(0,y));
  }else{
    el.scrollIntoView({behavior:"smooth",block:"start"});
