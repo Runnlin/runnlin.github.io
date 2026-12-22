@@ -415,6 +415,7 @@ document.querySelectorAll('#arch .blk').forEach(b=>b.addEventListener('click',()
   document.getElementById('arch-pop-title').textContent=b.querySelector('b').textContent;
   document.getElementById('arch-pop-text').textContent=b.dataset.note;
   const pop=document.getElementById('arch-pop');
+  if(pop.parentElement!==document.body)document.body.appendChild(pop);
   pop.classList.add('open');
   const r=b.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight,gap=16;
   pop.classList.remove('arrow-l','arrow-r','arrow-t');
@@ -430,6 +431,7 @@ document.querySelectorAll('#arch .blk').forEach(b=>b.addEventListener('click',()
   }
   pop.style.left=left+'px';pop.style.top=top+'px';
 }));
+addEventListener('scroll',()=>{document.getElementById('arch-pop').classList.remove('open');},{passive:true});
 document.getElementById('arch-pop-x').addEventListener('click',()=>{
   document.getElementById('arch-pop').classList.remove('open');
   document.querySelectorAll('#arch .blk').forEach(x=>x.classList.remove('sel'));
