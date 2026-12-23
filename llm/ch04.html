@@ -181,7 +181,7 @@ canvas.plot{width:100%;height:240px;background:#0b101c;border:1px solid var(--li
 .cfg label{font-size:14px;color:var(--sec);display:flex;flex-direction:column;gap:6px}
 .cfg input[type=range]{width:100%}
 @media(max-width:640px){.cfg{grid-template-columns:1fr}}
-</style>
+.step-doing{background:rgba(255,150,50,.08);border-left:3px solid #f59e0b;padding:.55em .9em;border-radius:0 8px 8px 0;margin:.6em 0 1em;font-size:.95em}.step-doing b{color:#d97706}</style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -208,7 +208,8 @@ canvas.plot{width:100%;height:240px;background:#0b101c;border:1px solid var(--li
   </div>
 
   <section id="s41">
-    <div class="sec-head"><span class="sec-num">4.1</span><h2>整体架构：一张图看懂 GPT</h2></div>
+    <div class="sec-head"><span class="sec-num">4.1</span><h2>整体架构：一张图看懂 GPT</h2>
+<p class="step-doing"><b>这一步在做什么</b>：看整机结构：词向量+位置向量过 N 层 Transformer，最后给词表每个词打分。</p></div>
     <p>GPT 的结构其实很规整：输入向量进入一摞结构相同的 Transformer 块，每块做两件事——注意力（词与词交流）加前馈网络（每个词独立加工）——最后把向量映射回词表分数，预测下一个词。</p>
     <div class="card">
       <div class="arch" id="arch">
@@ -243,7 +244,8 @@ canvas.plot{width:100%;height:240px;background:#0b101c;border:1px solid var(--li
   </section>
 
   <section id="s42">
-    <div class="sec-head"><span class="sec-num">4.2</span><h2>LayerNorm：给向量做“数值体检”</h2></div>
+    <div class="sec-head"><span class="sec-num">4.2</span><h2>LayerNorm：给向量做“数值体检”</h2>
+<p class="step-doing"><b>这一步在做什么</b>：把忽大忽小的向量拉回标准幅度（均值0、方差1），相对关系保留，让每层输入可控。</p></div>
     <p>向量在几十层里反复运算，数值容易越滚越大或缩到接近 0，训练就会不稳定。<span class="term" tabindex="0" data-tip="LayerNorm（层归一化）：把一个向量减去均值、除以标准差，拉回均值0、方差1，再乘可学习的缩放 γ、加平移 β。">LayerNorm</span> 在每个子层前把向量“体检”一遍：先减均值、除以<span class="term" tabindex="0" data-tip="标准差：衡量一组数字离均值有多分散。方差是它的平方。">标准差</span>，让它均值为 0、分散程度为 1；再乘一个可学习的缩放、加一个可学习的平移，让模型保留表达自由。</p>
     <div class="card">
       <h3>动手试：看一个向量被归一化</h3>
@@ -260,7 +262,8 @@ canvas.plot{width:100%;height:240px;background:#0b101c;border:1px solid var(--li
   </section>
 
   <section id="s43">
-    <div class="sec-head"><span class="sec-num">4.3</span><h2>GELU：每个数字的“智能阀门”</h2></div>
+    <div class="sec-head"><span class="sec-num">4.3</span><h2>GELU：每个数字的“智能阀门”</h2>
+<p class="step-doing"><b>这一步在做什么</b>：对每个特征得分做软筛选，成立的保留、不成立的压掉。</p></div>
     <p><strong>它在哪：</strong>前馈网络 FFN 中间。FFN 先把向量扩宽 4 倍（768 → 3072 个数字），每个数字过一遍 GELU，再压回 768。GELU 不看其他数字，<strong>对每个数字单独做一次变换</strong>。</p>
     <p><strong>它做什么：</strong>像一个按数值大小自动调节的阀门——数字越大越放行，数字越负越关小：</p>
     <table>
@@ -282,7 +285,8 @@ canvas.plot{width:100%;height:240px;background:#0b101c;border:1px solid var(--li
   </section>
 
   <section id="s44">
-    <div class="sec-head"><span class="sec-num">4.4</span><h2>残差连接：给梯度修一条高速公路</h2></div>
+    <div class="sec-head"><span class="sec-num">4.4</span><h2>残差连接：给梯度修一条高速公路</h2>
+<p class="step-doing"><b>这一步在做什么</b>：原信号直通相加，信息不丢、梯度能传回深层，几十层才训得动。</p></div>
     <p>层数一深，训练信号（<span class="term" tabindex="0" data-tip="梯度：损失对每个参数的敏感度，告诉参数往哪改、改多少。反向传播时逐层往回传。">梯度</span>）要穿过几十层才能传回前面，每穿一层就衰减一点，传到前面几乎为 0——前面的层学不动，这叫<span class="term" tabindex="0" data-tip="梯度消失：梯度逐层衰减到接近 0，深层网络前面的层几乎收不到学习信号。">梯度消失</span>。</p>
     <p><span class="term" tabindex="0" data-tip="残差连接（shortcut）：输出 = 输入 + 子层变换。梯度可以绕过子层直接回传，信号不再逐层衰减。">残差连接</span>的解法简单粗暴：每个子层的输出 = 输入 + 子层算出的增量。梯度回传时有一条直达通道，不必穿过子层。再深的网络也能训。</p>
     <div class="card">
@@ -298,7 +302,8 @@ canvas.plot{width:100%;height:240px;background:#0b101c;border:1px solid var(--li
   </section>
 
   <section id="s45">
-    <div class="sec-head"><span class="sec-num">4.5</span><h2>Transformer 块：注意力负责交流，FFN 负责思考</h2></div>
+    <div class="sec-head"><span class="sec-num">4.5</span><h2>Transformer 块：注意力负责交流，FFN 负责思考</h2>
+<p class="step-doing"><b>这一步在做什么</b>：一层打包交流（注意力）+消化（FFN），串联多层逐步提炼语义。</p></div>
     <p>一块 Transformer 由两个子层组成，分工明确：</p>
     <ul>
       <li><strong>注意力子层</strong>：词与词之间交流信息（第3章）。这是唯一让 token 之间发生信息交换的地方。</li>
@@ -317,7 +322,8 @@ canvas.plot{width:100%;height:240px;background:#0b101c;border:1px solid var(--li
   </section>
 
   <section id="s46">
-    <div class="sec-head"><span class="sec-num">4.6</span><h2>GPT 配置：几个数字决定模型大小</h2></div>
+    <div class="sec-head"><span class="sec-num">4.6</span><h2>GPT 配置：几个数字决定模型大小</h2>
+<p class="step-doing"><b>这一步在做什么</b>：维度、层数、头数、词表决定容量和成本，规格先定、代码照规格造。</p></div>
     <p>拼好的 GPT 由几个结构参数描述：词表大小、向量维度、层数、注意力头数、上下文长度。这些都是真实的结构参数——改它们就是在改模型本身。拖动看看参数量怎么变：</p>
     <div class="card">
       <div class="cfg">
@@ -332,7 +338,8 @@ canvas.plot{width:100%;height:240px;background:#0b101c;border:1px solid var(--li
   </section>
 
   <section id="s47">
-    <div class="sec-head"><span class="sec-num">4.7</span><h2>文本生成：一个词一个词往外蹦</h2></div>
+    <div class="sec-head"><span class="sec-num">4.7</span><h2>文本生成：一个词一个词往外蹦</h2>
+<p class="step-doing"><b>这一步在做什么</b>：推理循环：给词表打分、挑一个拼回去、再算下一个；训练只要求正确答案分数够高。</p></div>
     <p>训练好的 GPT 生成文本的方式叫<span class="term" tabindex="0" data-tip="自回归生成：每次预测一个 token，把它拼到输入末尾，再预测下一个，循环往复。">自回归</span>：给一段开头，模型输出词表上每个词的分数，转成概率后选一个词拼上去，再把整段喂回去预测下一个。聊天时你看到的逐字输出，就是这个循环。</p>
     <p>“选一个词”有讲究，两个真实的推理参数控制它：<span class="term" tabindex="0" data-tip="温度（temperature）：缩放分数再算概率。温度低→概率集中、输出保守确定；温度高→概率摊平、输出多样但容易胡说。">温度</span>控制随机程度，<span class="term" tabindex="0" data-tip="top-k 采样：只在概率最高的 k 个词里选，其余直接排除，防止选到离谱的词。">top-k</span> 把候选限制在最可能的 k 个词内。</p>
     <div class="card">
