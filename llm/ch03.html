@@ -441,7 +441,7 @@ renderTrain();
 // 3.2 多指代演示：每个位置一行权重
 const MULTI=['猫','追','蝴蝶','，','它','累了','；','狗','在','旁边','，','它','看着'];
 const multiW={
- 4:[0.56,0.11,0.15,0.01,0.08,0.09,0,0,0,0,0,0,0],
+ 4:[0.60,0.12,0.16,0.01,0.11,0,0,0,0,0,0,0,0],
  11:[0.06,0.03,0.04,0.01,0.05,0.03,0.01,0.54,0.04,0.10,0.01,0.08,0]
 };
 const multiBox=document.getElementById('multi-sent');
@@ -451,7 +451,7 @@ MULTI.forEach((w,i)=>{
     [...multiBox.children].forEach((c,j)=>c.classList.toggle('sel',j===i));
     bars(document.getElementById('multi-bars'),multiW[i],MULTI);
     document.getElementById('multi-note').textContent=i===4
-      ?'第一个“它”（位置4）权重最高的是“猫”——它指猫。注意它看不到后面的“狗”（因果掩码）。'
+      ?'第一个“它”（位置4）权重最高的是“猫”——它指猫。注意它看不到后面的“累了”和“狗”（因果掩码）。'
       :'第二个“它”（位置11）权重最高的是“狗”——同是“它”这个词、同一个 id，位置不同、上下文不同，算出的权重完全不同。';
   });}else{d.style.cursor='default';d.style.opacity='.75';}
   multiBox.appendChild(d);
