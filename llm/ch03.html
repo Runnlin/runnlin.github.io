@@ -148,6 +148,7 @@ footer{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 clamp
 .sent .w:hover{border-color:var(--amber)}
 .sent .w.sel{border-color:var(--amber);background:rgba(232,160,69,.16);color:#ffe1c2}
 .sent .w.att{border-color:rgba(91,155,213,.8);background:rgba(91,155,213,.18)}
+.sent .w.clickable{border-color:rgba(232,160,69,.65);box-shadow:0 0 0 1px rgba(232,160,69,.25)}
 .qkv{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
 .qkv .box{background:#0b101c;border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
 .qkv .box .big{font-family:var(--mono);font-size:30px;font-weight:800}
@@ -217,8 +218,8 @@ footer{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 clamp
       <p class="hint">示意数值。真实训练里这一步要在几十亿条文本上重复，权重分布才慢慢稳定成 3.2 上面那样的样子。</p>
     </div>
     <div class="card">
-      <h3>动手试：一段话里两个“它”，各指各的</h3>
-      <p class="hint">每个 token 位置都有自己的一行注意力权重，互不干扰。点两个“它”对比：</p>
+      <h3>一段话里两个“它”，各指各的</h3>
+      <p class="hint">每个 token 位置都有自己的一行注意力权重，互不干扰。</p>
       <div class="sent" id="multi-sent"></div>
       <div id="multi-bars"></div>
       <p class="hint" style="margin-top:12px" id="multi-note"></p>
@@ -440,19 +441,19 @@ renderTrain();
 // 3.2 多指代演示：每个位置一行权重
 const MULTI=['猫','追','蝴蝶','，','它','累了','；','狗','在','旁边','，','它','看着'];
 const multiW={
- 4:[0.52,0.10,0.14,0.01,0.08,0.10,0.01,0.01,0.01,0.01,0.00,0.00,0.01],
- 12:[0.06,0.03,0.04,0.01,0.05,0.03,0.01,0.50,0.04,0.10,0.01,0.08,0.04]
+ 4:[0.56,0.11,0.15,0.01,0.08,0.09,0,0,0,0,0,0,0],
+ 11:[0.06,0.03,0.04,0.01,0.05,0.03,0.01,0.54,0.04,0.10,0.01,0.08,0]
 };
 const multiBox=document.getElementById('multi-sent');
 MULTI.forEach((w,i)=>{
   const d=document.createElement('span');d.className='w';d.textContent=w;
-  if(multiW[i])d.addEventListener('click',()=>{
+  if(multiW[i]){d.classList.add('clickable');d.addEventListener('click',()=>{
     [...multiBox.children].forEach((c,j)=>c.classList.toggle('sel',j===i));
     bars(document.getElementById('multi-bars'),multiW[i],MULTI);
     document.getElementById('multi-note').textContent=i===4
       ?'第一个“它”（位置4）权重最高的是“猫”——它指猫。注意它看不到后面的“狗”（因果掩码）。'
-      :'第二个“它”（位置12）权重最高的是“狗”——同是“它”这个词、同一个 id，位置不同、上下文不同，算出的权重完全不同。';
-  });
+      :'第二个“它”（位置11）权重最高的是“狗”——同是“它”这个词、同一个 id，位置不同、上下文不同，算出的权重完全不同。';
+  });}else{d.style.cursor='default';d.style.opacity='.75';}
   multiBox.appendChild(d);
 });
 multiBox.children[4].click();
