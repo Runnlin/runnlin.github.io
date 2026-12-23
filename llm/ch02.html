@@ -164,8 +164,8 @@ footer{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 clamp
   </div>
 
   <section id="s21">
-    <div class="sec-head"><span class="sec-num">2.1</span><h2>先有个直觉：词可以是一组坐标</h2>
-<p class="step-doing"><b>这一步在做什么</b>：建立直觉：词的意思可以用一组数字（向量）表示，意思相近的词数字也相近。</p></div>
+    <div class="sec-head"><span class="sec-num">2.1</span><h2>先有个直觉：词可以是一组坐标</h2></div>
+    <p class="step-doing"><b>这一步在做什么</b>：建立直觉：词的意思可以用一组数字（向量）表示，意思相近的词数字也相近。</p>
     <p>模型理解文字的方式，不是查字典，而是给每个<span class="term" tabindex="0" data-tip="token：文字被切开后的最小单位，可以是一个汉字、一个英文单词，或单词的一截。模型输入输出的都是 token。">token</span>分配一组数字，叫<span class="term" tabindex="0" data-tip="embedding（嵌入）：把一个 token 映射成一串数字（向量）。意思相近的 token，数字也相近。">embedding</span>。你可以把它想成地图坐标：意思相近的词，坐标靠得近；意思无关的词，离得远。</p>
     <p>真实模型里这组坐标有几千维（Qwen2.5-7B 是 3584 维），没法画出来。下面是压到二维的示意：<strong>移动鼠标，橙色圆圈就是“关联范围”</strong>，圈里的词就是和圆心意思相近的词；把鼠标停在某个词上，圆心会吸附到那个词。</p>
     <div class="card">
@@ -184,8 +184,8 @@ footer{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 clamp
   </section>
 
   <section id="s22">
-    <div class="sec-head"><span class="sec-num">2.2</span><h2>第一步：把文字切成 token</h2>
-<p class="step-doing"><b>这一步在做什么</b>：把原始文字切成模型能处理的小块（token），这是所有后续计算的输入单位。</p></div>
+    <div class="sec-head"><span class="sec-num">2.2</span><h2>第一步：把文字切成 token</h2></div>
+    <p class="step-doing"><b>这一步在做什么</b>：把原始文字切成模型能处理的小块（token），这是所有后续计算的输入单位。</p>
     <p><span class="term" tabindex="0" data-tip="分词器（tokenizer）：负责把文字切成 token、再把 token 还原成文字的工具。每家模型的切法不同，必须和模型配对使用。">分词器</span>做的第一件事是切分。最朴素的切法：按空格和标点切。英文天然有空格，中文没有，所以中文常按字或词组切。</p>
     <div class="card">
       <h3>动手试：输入一句话，看它怎么被切开</h3>
@@ -197,8 +197,8 @@ footer{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 clamp
   </section>
 
   <section id="s23">
-    <div class="sec-head"><span class="sec-num">2.3</span><h2>第二步：给每个 token 编号</h2>
-<p class="step-doing"><b>这一步在做什么</b>：把每个 token 换成词表里的编号 id，文字从此变成纯数字序列。</p></div>
+    <div class="sec-head"><span class="sec-num">2.3</span><h2>第二步：给每个 token 编号</h2></div>
+    <p class="step-doing"><b>这一步在做什么</b>：把每个 token 换成词表里的编号 id，文字从此变成纯数字序列。</p>
     <p>切好之后，把所有出现过的 token 收集起来排序，编上号，这张表叫<span class="term" tabindex="0" data-tip="词表（vocabulary）：分词器认识的全部 token 及其编号。Qwen 的词表约 15 万个 token，GPT-2 约 5 万个。">词表</span>。之后文字就只用编号表示了：</p>
     <div class="card">
       <h3>词表长这样（节选）</h3>
@@ -216,8 +216,8 @@ footer{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 clamp
   </section>
 
   <section id="s24">
-    <div class="sec-head"><span class="sec-num">2.4</span><h2>特殊标记：给文本加“控制字符”</h2>
-<p class="step-doing"><b>这一步在做什么</b>：给文本加开始/结束/填充等控制标记，让模型知道边界在哪。</p></div>
+    <div class="sec-head"><span class="sec-num">2.4</span><h2>特殊标记：给文本加“控制字符”</h2></div>
+    <p class="step-doing"><b>这一步在做什么</b>：给文本加开始/结束/填充等控制标记，让模型知道边界在哪。</p>
     <p>除了普通 token，词表里还预留了几个特殊标记，相当于文本里的控制字符：</p>
     <table>
       <tr><th>标记</th><th>作用</th><th>你在哪见过</th></tr>
@@ -231,8 +231,8 @@ footer{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 clamp
   </section>
 
   <section id="s25">
-    <div class="sec-head"><span class="sec-num">2.5</span><h2>BPE：让词表自己长出来</h2>
-<p class="step-doing"><b>这一步在做什么</b>：从语料里统计高频组合，自动学出一套子词词表，平衡词表大小和覆盖率。</p></div>
+    <div class="sec-head"><span class="sec-num">2.5</span><h2>BPE：让词表自己长出来</h2></div>
+    <p class="step-doing"><b>这一步在做什么</b>：从语料里统计高频组合，自动学出一套子词词表，平衡词表大小和覆盖率。</p>
     <p><span class="term" tabindex="0" data-tip="BPE（Byte Pair Encoding，字节对编码）：一种子词切分算法。反复把最常相邻出现的两个碎片合并成一个新 token，直到词表达到目标大小。">BPE</span> 的想法很朴素：从最小碎片（单个字符）开始，统计哪两个碎片最常挨在一起出现，就把它们合并成一个新 token；重复这个过程，词表就一步步长大。常见词最终会合并成整块，罕见词停留在碎片状态，但永远切得开、不会出现未知词。</p>
     <div class="card">
       <h3>动手试：一步步看合并发生</h3>
@@ -249,8 +249,8 @@ footer{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 clamp
   </section>
 
   <section id="s26">
-    <div class="sec-head"><span class="sec-num">2.6</span><h2>滑动窗口：把长文本切成训练题</h2>
-<p class="step-doing"><b>这一步在做什么</b>：把长文本切成一道道“看前文猜下一个词”的题；答案就是原文的下一个 token，没有预设的答案向量。</p></div>
+    <div class="sec-head"><span class="sec-num">2.6</span><h2>滑动窗口：把长文本切成训练题</h2></div>
+    <p class="step-doing"><b>这一步在做什么</b>：把长文本切成一道道“看前文猜下一个词”的题；答案就是原文的下一个 token，没有预设的答案向量。</p>
     <p>模型训练的本质是“猜下一个 token”。怎么把一篇文章变成很多道练习题？用一个固定长度的窗口在 token 序列上滑动：窗口里的内容是<strong>输入</strong>，窗口整体右移一位就是<strong>标准答案</strong>——每个位置的答案，都是它后面的那个 token。</p>
     <div class="card">
       <h3>动手试：输入和答案是同一段文字错开一位</h3>
@@ -272,8 +272,8 @@ footer{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 clamp
   </section>
 
   <section id="s27">
-    <div class="sec-head"><span class="sec-num">2.7</span><h2>查表：编号变成向量</h2>
-<p class="step-doing"><b>这一步在做什么</b>：按 id 查嵌入表，把编号换成向量；初始是随机的，训练中靠预测纠错慢慢挪到有语义的位置。</p></div>
+    <div class="sec-head"><span class="sec-num">2.7</span><h2>查表：编号变成向量</h2></div>
+    <p class="step-doing"><b>这一步在做什么</b>：按 id 查嵌入表，把编号换成向量；初始是随机的，训练中靠预测纠错慢慢挪到有语义的位置。</p>
     <p>编号只是下标，不能直接计算。模型内部有一张大表，叫<span class="term" tabindex="0" data-tip="嵌入矩阵（embedding matrix）：词表大小 × 向量维度的参数表。每个 token 对应一行，查表就是按编号取那一行。">嵌入矩阵</span>：词表里每个 token 占一行，每行是一串数字。拿到编号，查表取出那一行，就是这个 token 的向量。</p>
     <div class="card">
       <h3>动手试：点一个 token，看它查出的向量</h3>
@@ -296,8 +296,8 @@ footer{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 clamp
   </section>
 
   <section id="s28">
-    <div class="sec-head"><span class="sec-num">2.8</span><h2>加上位置：同一个词，坐在不同座位意思不同</h2>
-<p class="step-doing"><b>这一步在做什么</b>：把位置向量加到词向量上，让模型区分同一个词出现在不同位置。</p></div>
+    <div class="sec-head"><span class="sec-num">2.8</span><h2>加上位置：同一个词，坐在不同座位意思不同</h2></div>
+    <p class="step-doing"><b>这一步在做什么</b>：把位置向量加到词向量上，让模型区分同一个词出现在不同位置。</p>
     <p>先看一个最简单的例子。“猫追狗”和“狗追猫”用的三个词完全一样，谁追谁却反了。如果模型只查词表拿向量，它看到的是同一组向量，分不清谁是主语。</p>
     <p>解法像给每个座位编号：<strong>词向量说明“你是谁”，位置向量说明“你坐在第几号座位”</strong>，两者相加，模型拿到的就是“坐在 0 号位的猫”和“坐在 2 号位的猫”——两个不同的输入。</p>
     <div class="card">
